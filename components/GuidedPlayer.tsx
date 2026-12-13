@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { asset, cues, type Voice } from "@/lib/guided";
 import type { GuidedSession } from "@/lib/session";
@@ -155,11 +154,6 @@ export default function GuidedPlayer({
                 </button>
               ))}
             </div>
-            {mood !== null && mood <= 2 && (
-              <p className="small" style={{ margin: 0 }}>
-                {t("If it is especially hard,")} <Link href="/help/" style={{ color: "#fff" }}>{t("there is someone to talk to")}</Link>.
-              </p>
-            )}
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
               <button className="btn" style={{ background: "#fff", color: "#1b1b38" }} onClick={close}>
                 {t("Finish")}

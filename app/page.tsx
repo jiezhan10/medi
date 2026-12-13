@@ -196,7 +196,6 @@ export default function Landing() {
         <div className="lp-wrap lp-footer-in">
           <span>{t("{brand} is a personal wellbeing app and is not a substitute for medical or mental health care.", { brand })}</span>
           <LangSwitcher />
-          <Link href="/help/">{t("Struggling right now? There is someone to talk to")}</Link>
         </div>
       </footer>
     </div>

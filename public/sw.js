@@ -14,7 +14,6 @@ const SHELL = [
   "./breathe/",
   "./sleep/",
   "./progress/",
-  "./help/",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./img/hero-day.webp",

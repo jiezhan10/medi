@@ -197,7 +197,7 @@ export function stats(state: State) {
   };
 }
 
-export function lastDays(state: State, days = 7, locale = "he-IL") {
+export function lastDays(state: State, days = 7, locale = "zh-CN") {
   const byDay = minutesByDay(state.sessions);
   const out: { key: string; label: string; minutes: number }[] = [];
   for (let i = days - 1; i >= 0; i--) {

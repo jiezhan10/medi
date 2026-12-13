@@ -34,9 +34,6 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </svg>
             </Link>
             )}
-            <Link href="/help/" className="help-link">
-              {t("Help now")}
-            </Link>
           </span>
         </header>
         {langOpen && (

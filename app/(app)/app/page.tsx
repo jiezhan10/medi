@@ -166,8 +166,7 @@ export default function Home() {
             </div>
             {todayMood && todayMood.mood <= 2 && (
               <p className="small muted" style={{ margin: 0 }}>
-                {t("A tough day. Maybe")} <Link href="/meditate/calm/?min=5">{t("Five minutes of calm")}</Link> {t("would help. And if it is very hard,")}{" "}
-                <Link href="/help/">{t("there is someone to talk to")}</Link>.
+                {t("A tough day. Maybe")} <Link href="/meditate/calm/?min=5">{t("Five minutes of calm")}</Link> {t("would help.")}
               </p>
             )}
           </div>
@@ -193,7 +192,6 @@ export default function Home() {
             <Link href="/" style={{ color: "var(--muted)" }}>
               {t("About {brand}", { brand })}
             </Link>
-            <Link href="/help/">{t("Need help now?")}</Link>
           </span>
         </footer>
       </div>

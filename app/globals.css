@@ -123,16 +123,6 @@ button {
   box-shadow: 0 0 0 6px var(--accent-soft);
 }
 
-.help-link {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--warn);
-  text-decoration: none;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  padding: 4px 12px;
-}
-
 .content {
   flex: 1;
   padding: 8px 18px calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px);
@@ -661,37 +651,6 @@ input[type="range"] {
   border-bottom: 1px solid var(--line);
 }
 
-/* ---------- help ---------- */
-.hotline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.hotline:last-child {
-  border-bottom: none;
-}
-
-.hotline a.btn {
-  min-height: 44px;
-  padding: 0 18px;
-  font-size: 0.95rem;
-  white-space: nowrap;
-  direction: ltr;
-  unicode-bidi: isolate;
-  flex-shrink: 0;
-}
-
-.notice {
-  border-inline-start: 4px solid var(--warn);
-  background: var(--card);
-  padding: 14px 16px;
-  border-radius: 12px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .breath-orb,
   .eq i {
@@ -739,13 +698,6 @@ body {
   color: #fff;
 }
 
-.shell:has(.home) .help-link {
-  color: #fff;
-  background: rgba(20, 20, 40, 0.28);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-color: rgba(255, 255, 255, 0.45);
-}
 
 .brand-dot {
   background: radial-gradient(circle at 35% 35%, #fff, transparent 55%), linear-gradient(135deg, var(--peach), var(--lavender));

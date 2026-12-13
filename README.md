@@ -2,7 +2,7 @@
 
 A web app for breathing, meditation and sleep. The interface is in Chinese (default) and English, reads left to right, and can be installed on your phone like a native app (PWA).
 
-**URL:** https://<your-github-username>.github.io/medi/
+**URL:** https://jiezhan10.github.io/medi/
 
 ## What's in this version
 
@@ -12,7 +12,6 @@ A web app for breathing, meditation and sleep. The interface is in Chinese (defa
 - **Silent timer:** opening and closing bells, interval bells, and music or a background sound.
 - **Sleep:** rain, sea, wind and brown noise, with a sleep timer. It keeps playing with the screen off, and can be controlled from the lock screen.
 - **Progress:** day streak, minutes, a weekly chart, history and mood.
-- **Help now:** helplines in Israel and worldwide.
 - **Works offline** after the first visit.
 
 ## Languages
