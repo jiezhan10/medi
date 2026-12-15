@@ -4,7 +4,7 @@ import timeline from "./guided-timeline.json";
 export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const asset = (path: string) => `${BASE}/${path.replace(/^\//, "")}`;
 
-export type TopicId = "calm" | "body" | "sleep" | "focus" | "manifest";
+export type TopicId = "calm" | "body" | "sleep" | "focus" | "manifest" | "pregnancy";
 export type Voice = "f" | "m";
 export type Minutes = 5 | 10 | 15 | 20;
 
@@ -27,6 +27,8 @@ export interface Topic {
 }
 
 const META: Record<TopicId, { image: string; tint: string; music: MusicId; isNew?: boolean }> = {
+  // TODO: placeholder image, replace with a dedicated img/topic-pregnancy.webp
+  pregnancy: { image: "img/topic-calm.webp", tint: "#f0bfc8", music: "ocean", isNew: true },
   manifest: { image: "img/topic-manifest.webp", tint: "#f2c98f", music: "mantra", isNew: true },
   calm: { image: "img/topic-calm.webp", tint: "#e9b7a0", music: "ocean" },
   body: { image: "img/topic-body.webp", tint: "#c6b9f2", music: "tibetan" },
@@ -35,7 +37,7 @@ const META: Record<TopicId, { image: string; tint: string; music: MusicId; isNew
 };
 
 // Display order: the newest collection first.
-const ORDER: TopicId[] = ["manifest", "calm", "body", "sleep", "focus"];
+const ORDER: TopicId[] = ["pregnancy", "manifest", "calm", "body", "sleep", "focus"];
 
 export const TOPICS: Topic[] = script.topics.map((t) => {
   const id = t.id as TopicId;

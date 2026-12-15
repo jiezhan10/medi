@@ -10,4 +10,6 @@ export const EN: Record<string, string> = {
   "清醒、专注、当下地开启一天": "Start the day clear, focused and present",
   "启动与显化": "Priming and manifesting",
   "准备好心神，想象你想要的，现在就去感受它": "Prepare your mind, imagine what you want and feel it already now",
+  "温柔转身，与爱同行": "Turning gently, walking with love",
+  "孕晚期正念与显化冥想": "Late-pregnancy mindfulness and manifestation meditation",
 };
