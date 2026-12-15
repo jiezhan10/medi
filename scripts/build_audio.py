@@ -11,7 +11,10 @@ Outputs:
   lib/guided-timeline.json                            phrase start times, for captions
 
 Usage:
-  python -I scripts/build_audio.py guided CLIPS_DIR [f|m]   (voice label, default f; Callirrhoe is a female voice)
+  python -I scripts/build_audio.py guided CLIPS_DIR [f|m] [TOPIC_ID ...]
+                                   (voice label, default f; Callirrhoe is a female voice.
+                                    With topic ids, only those topics are built; either way the timeline
+                                    file is merged, so other topics and the other voice keep their cues.)
   python -I scripts/build_audio.py music RAW_DIR
 """
 
@@ -83,17 +86,24 @@ def bell(freq=196.0, seconds=7.0, gain=0.22) -> np.ndarray:
     return (out * attack / np.max(np.abs(out)) * gain).astype(np.float32)
 
 
-def build_guided(clips_dir: pathlib.Path, voice: str = "f"):
-    """Builds every duration for one voice from a flat folder of per-phrase clips."""
+def build_guided(clips_dir: pathlib.Path, voice: str = "f", only: list[str] | None = None):
+    """Builds every duration for one voice from a flat folder of per-phrase clips.
+
+    only: topic ids to build; None builds all. Existing timeline entries for anything not built are kept."""
     voices = [voice]
     out_dir = ROOT / "public" / "audio" / "guided"
     timeline_path = ROOT / "lib" / "guided-timeline.json"
     data = json.loads((ROOT / "content" / "guided.json").read_text(encoding="utf-8"))
-    timeline = {}
+    known = {t["id"] for t in data["topics"]}
+    if only and set(only) - known:
+        raise SystemExit(f"unknown topic(s) {sorted(set(only) - known)}; known: {sorted(known)}")
+    timeline = json.loads(timeline_path.read_text(encoding="utf-8")) if timeline_path.exists() else {}
     report = []
     open_bell, close_bell = bell(220.0), bell(196.0, 9.0)
     for topic in data["topics"]:
         tid = topic["id"]
+        if only and tid not in only:
+            continue
         sleep_end = bool(topic.get("endsInSleep"))
         for voice in voices:
             clips = {}
@@ -167,7 +177,7 @@ def build_music(raw: pathlib.Path):
 
 
 if __name__ == "__main__":
-    usage = "usage: build_audio.py guided CLIPS_DIR [f|m]  |  build_audio.py music RAW_DIR"
+    usage = "usage: build_audio.py guided CLIPS_DIR [f|m] [TOPIC_ID ...]  |  build_audio.py music RAW_DIR"
     if len(sys.argv) < 3 or sys.argv[1] not in ("guided", "music"):
         raise SystemExit(usage)
     folder = pathlib.Path(sys.argv[2])
@@ -177,4 +187,4 @@ if __name__ == "__main__":
         voice = sys.argv[3] if len(sys.argv) > 3 else "f"
         if voice not in VOICES:
             raise SystemExit("voice must be f or m")
-        build_guided(folder, voice)
+        build_guided(folder, voice, sys.argv[4:] or None)
