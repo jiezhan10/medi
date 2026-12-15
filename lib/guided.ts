@@ -27,8 +27,7 @@ export interface Topic {
 }
 
 const META: Record<TopicId, { image: string; tint: string; music: MusicId; isNew?: boolean }> = {
-  // TODO: placeholder image, replace with a dedicated img/topic-pregnancy.webp
-  pregnancy: { image: "img/topic-calm.webp", tint: "#f0bfc8", music: "ocean", isNew: true },
+  pregnancy: { image: "img/topic-pregnancy.webp", tint: "#f0bfc8", music: "ocean", isNew: true },
   manifest: { image: "img/topic-manifest.webp", tint: "#f2c98f", music: "mantra", isNew: true },
   calm: { image: "img/topic-calm.webp", tint: "#e9b7a0", music: "ocean" },
   body: { image: "img/topic-body.webp", tint: "#c6b9f2", music: "tibetan" },
