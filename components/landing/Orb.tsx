@@ -79,9 +79,9 @@ export default function Orb() {
       ctx.clearRect(0, 0, cv.width, cv.height);
 
       const glow = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 2.3);
-      glow.addColorStop(0, `rgba(255,190,160,${0.22 + 0.18 * e})`);
-      glow.addColorStop(0.5, "rgba(140,120,255,0.10)");
-      glow.addColorStop(1, "rgba(18,18,42,0)");
+      glow.addColorStop(0, `rgba(169,177,227,${0.22 + 0.18 * e})`);
+      glow.addColorStop(0.5, "rgba(110,91,170,0.12)");
+      glow.addColorStop(1, "rgba(28,31,48,0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, cv.width, cv.height);
 
@@ -102,9 +102,9 @@ export default function Orb() {
         const q = proj(p.x * wob, p.y * wob, p.z * wob);
         const d = (q.z + 1) / 2;
         const m = (p.y + 1) / 2;
-        const r = 255 - m * 95;
-        const gg = 205 - m * 55;
-        const bb = 185 + m * 70;
+        const r = 245 - m * 76;
+        const gg = 242 - m * 65;
+        const bb = 234 - m * 7;
         ctx.fillStyle = `rgba(${r | 0},${gg | 0},${bb | 0},${0.12 + 0.78 * d})`;
         const sz = (0.7 + d * 1.7 + p.s * 0.6) * dpr * q.f;
         ctx.beginPath();
@@ -120,7 +120,7 @@ export default function Orb() {
           const z = z0 * Math.cos(p.tilt);
           const q = proj(x, y, z);
           const d = (q.z + 1.7) / 3.4;
-          ctx.fillStyle = `rgba(200,190,255,${0.08 + 0.5 * d})`;
+          ctx.fillStyle = `rgba(169,177,227,${0.08 + 0.5 * d})`;
           ctx.beginPath();
           ctx.arc(q.sx, q.sy, (0.6 + d * 1.3) * dpr, 0, 6.2832);
           ctx.fill();

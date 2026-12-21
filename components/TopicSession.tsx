@@ -8,6 +8,7 @@ import { GuidedSession } from "@/lib/session";
 import { setLastGuided, updateSettings, useStore } from "@/lib/store";
 import GuidedPlayer from "./GuidedPlayer";
 import OfflineButton from "./OfflineButton";
+import Icon from "./Icon";
 import { sessionUrl, musicUrl } from "@/lib/guided";
 
 export default function TopicSession({ topicId }: { topicId: TopicId }) {
@@ -36,16 +37,11 @@ export default function TopicSession({ topicId }: { topicId: TopicId }) {
 
   return (
     <>
-      <section className="page-hero" style={{ minHeight: 280 }}>
-        <img src={asset(t.image)} alt="" />
-        <div className="ph-copy">
-          <Link href="/meditate/" className="pill" style={{ textDecoration: "none", marginBottom: 10 }}>
-            {"←"} {tt("All meditations")}
-          </Link>
-          <h1>{tt(t.title)}</h1>
-          <p>{tt(t.subtitle)}</p>
-        </div>
-      </section>
+      <Link href="/practice/" className="back-link">
+        {"←"} {tt("All meditations")}
+      </Link>
+      <h1>{tt(t.title)}</h1>
+      <p className="lead">{tt(t.subtitle)}</p>
 
       <div className="setup">
         <div>
@@ -99,9 +95,7 @@ export default function TopicSession({ topicId }: { topicId: TopicId }) {
         </div>
 
         <button className="btn big block" onClick={start}>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden>
-            <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
-          </svg>
+          <Icon name="play" size={22} />
           {tt("Start · {n} minutes", { n: minutes })}
         </button>
 

@@ -28,7 +28,7 @@ export default function AccountPage() {
 
   async function saveName() {
     if (!user) return;
-    const lang = document.documentElement.lang || "zh";
+    const lang = document.documentElement.lang.startsWith("zh") ? "zh" : "en";
     await supabase.from("nasma_profiles").upsert({ user_id: user.id, display_name: name.trim(), lang });
     setSaved(true);
     window.setTimeout(() => setSaved(false), 1500);

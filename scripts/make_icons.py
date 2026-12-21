@@ -1,67 +1,80 @@
-"""Draws the Medi app icons as PNG with the standard library only (no Pillow needed).
+"""Builds the Fieldnote app icons (design system section 14, concept A).
 
-The mark is a soft glowing circle on a night-blue background, the same orb used in the breathing screen.
-Usage: python3 -I scripts/make_icons.py public/icons
+Concept A: the hour's default flower head on the hour's ground. On a 100 x 100 canvas the head is drawn at
+x 10, y 8, 80 x 80, with no outline and no extra shapes. The flower symbols come from lib/flower-symbols.ts
+(the exact symbols of the design system appendix), so the icon and the app always match.
+
+Morning (poppy on sage) is the default and goes to public/icons. Noon (sweet pea) and night (iris) are the
+alternates; they go to design/icons because the web cannot switch the icon by hour (native apps can).
+SVG sources are written next to the PNGs. PNGs are rendered with headless Chrome (set CHROME to override the path).
+
+Usage: python3 -I scripts/make_icons.py
 """
-import math
 import os
-import struct
+import re
+import subprocess
 import sys
-import zlib
+import tempfile
 
-BG_TOP = (21, 28, 52)
-BG_BOTTOM = (11, 15, 28)
-ORB = (108, 196, 178)
-ORB_DEEP = (44, 108, 134)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
-
-def mix(a, b, t):
-    return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
-
-
-def pixel(x, y, size, orb_ratio):
-    u, v = x / size, y / size
-    color = mix(BG_TOP, BG_BOTTOM, v)
-    cx = cy = 0.5
-    r = orb_ratio / 2
-    d = math.hypot(u - cx, v - cy)
-    # Outer glow.
-    glow = max(0.0, 1 - (d - r) / (r * 0.55)) if d > r else 0.0
-    color = mix(color, ORB, 0.35 * glow**2)
-    if d <= r:
-        # Body of the orb, darker toward the edge, with a highlight up and to the left.
-        edge = d / r
-        body = mix(ORB, ORB_DEEP, edge**1.6)
-        hl = math.hypot(u - (cx - r * 0.3), v - (cy - r * 0.35)) / (r * 0.75)
-        body = mix(body, (255, 255, 255), max(0.0, 1 - hl) ** 2 * 0.55)
-        aa = min(1.0, (r - d) * size)  # anti-aliased rim
-        color = mix(color, body, aa)
-    return tuple(int(max(0, min(255, c))) for c in color)
+ICONS = {
+    "morning": {"ground": "#BCCEAE", "symbol": "poppy", "vars": "--p:#C03C10;--c:#E6C85C"},
+    "noon": {"ground": "#F9D88A", "symbol": "sweet", "vars": "--p:#EE9A1A;--c:#D4561A"},
+    "night": {"ground": "#26293A", "symbol": "iris", "vars": "--p:#6B5BA8;--p2:#8A7AC8;--c:#EBD27A"},
+}
 
 
-def write_png(path, size, orb_ratio):
-    rows = bytearray()
-    for y in range(size):
-        rows.append(0)
-        for x in range(size):
-            rows.extend(pixel(x + 0.5, y + 0.5, size, orb_ratio))
-
-    def chunk(tag, data):
-        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
-
-    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0))
-    png += chunk(b"IDAT", zlib.compress(bytes(rows), 9)) + chunk(b"IEND", b"")
-    with open(path, "wb") as f:
-        f.write(png)
+def symbols():
+    src = open(os.path.join(ROOT, "lib", "flower-symbols.ts"), encoding="utf-8").read()
+    return src.split("`")[1]
 
 
-def main(out_dir):
-    os.makedirs(out_dir, exist_ok=True)
-    write_png(os.path.join(out_dir, "icon-192.png"), 192, 0.56)
-    write_png(os.path.join(out_dir, "icon-512.png"), 512, 0.56)
-    write_png(os.path.join(out_dir, "maskable-512.png"), 512, 0.44)  # stays inside the maskable safe zone
-    write_png(os.path.join(out_dir, "apple-touch-icon.png"), 180, 0.56)
+def svg(hour, size, scale=1.0):
+    i = ICONS[hour]
+    t = f' transform="translate(50 50) scale({scale}) translate(-50 -50)"' if scale != 1.0 else ""
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="{size}" height="{size}">'
+        f"<defs>{symbols()}</defs>"
+        f'<rect width="100" height="100" fill="{i["ground"]}"/>'
+        f'<g{t}><g style="{i["vars"]}"><use href="#{i["symbol"]}" x="10" y="8" width="80" height="80"/></g></g></svg>'
+    )
+
+
+def render(svg_text, size, out):
+    """Rasterise one SVG to a square PNG with headless Chrome."""
+    with tempfile.TemporaryDirectory() as d:
+        page = os.path.join(d, "i.html")
+        with open(page, "w", encoding="utf-8") as f:
+            f.write(f'<!doctype html><meta charset="utf-8"><style>html,body{{margin:0;background:#fff}}svg{{display:block}}</style>{svg_text}')
+        subprocess.run(
+            [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+             f"--window-size={size},{size}", f"--screenshot={out}", "file://" + page],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+
+
+def main():
+    pub = os.path.join(ROOT, "public", "icons")
+    alt = os.path.join(ROOT, "design", "icons")
+    os.makedirs(pub, exist_ok=True)
+    os.makedirs(alt, exist_ok=True)
+    for hour in ICONS:
+        with open(os.path.join(alt, f"icon_{hour}.svg"), "w", encoding="utf-8") as f:
+            f.write(svg(hour, 1024))
+    # Default (morning) icon for the web app.
+    render(svg("morning", 192), 192, os.path.join(pub, "icon-192.png"))
+    render(svg("morning", 512), 512, os.path.join(pub, "icon-512.png"))
+    render(svg("morning", 512, 0.85), 512, os.path.join(pub, "maskable-512.png"))  # flower stays inside the maskable safe zone
+    render(svg("morning", 180), 180, os.path.join(pub, "apple-touch-icon.png"))
+    # iOS store icon: square, no transparency, no rounded corners (the system adds the mask).
+    render(svg("morning", 1024), 1024, os.path.join(pub, "icon-1024.png"))
+    # Alternate icons (iOS / Android alternate icons; not used by the web app).
+    for hour in ("noon", "night"):
+        render(svg(hour, 1024), 1024, os.path.join(alt, f"icon-1024-{hour}.png"))
+    print("icons written to", pub, "and", alt)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "public/icons")
+    sys.exit(main())

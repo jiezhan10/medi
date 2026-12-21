@@ -1,6 +1,6 @@
 "use client";
 
-import { LANGS, setLang, useLang } from "@/lib/i18n";
+import { htmlLang, LANGS, setLang, useLang } from "@/lib/i18n";
 
 export default function LangSwitcher({ onChange }: { onChange?: (l: "zh" | "en") => void }) {
   const lang = useLang();
@@ -9,7 +9,7 @@ export default function LangSwitcher({ onChange }: { onChange?: (l: "zh" | "en")
       {LANGS.map((l) => (
         <button
           key={l.id}
-          lang={l.id}
+          lang={htmlLang(l.id)}
           aria-pressed={lang === l.id}
           onClick={() => {
             setLang(l.id);

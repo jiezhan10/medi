@@ -15,12 +15,18 @@ export interface BreathPattern {
   phases: Phase[];
 }
 
-const IN = (s: number): Phase => ({ label: "Inhale", seconds: s, scale: 1, cue: "in" });
-const OUT = (s: number): Phase => ({ label: "Exhale", seconds: s, scale: 0.55, cue: "out" });
+const IN = (s: number): Phase => ({ label: "Breathe in", seconds: s, scale: 1, cue: "in" });
+const OUT = (s: number): Phase => ({ label: "Breathe out", seconds: s, scale: 0.55, cue: "out" });
 const HOLD_FULL = (s: number): Phase => ({ label: "Hold", seconds: s, scale: 1, cue: "hold" });
 const HOLD_EMPTY = (s: number): Phase => ({ label: "Hold", seconds: s, scale: 0.55, cue: "hold" });
 
 export const BREATH_PATTERNS: BreathPattern[] = [
+  {
+    id: "slow",
+    name: "Slow breath",
+    description: "Six slow counts in, six slow counts out. The Fieldnote rhythm, one steady wave.",
+    phases: [IN(6), OUT(6)],
+  },
   {
     id: "calm",
     name: "Calming",

@@ -1,5 +1,5 @@
 // One place for the product name. Change here to rename the app everywhere.
-export const BRAND = { zh: "此刻", en: "Medi" } as const;
+export const BRAND = { zh: "Fieldnote", en: "Fieldnote" } as const;
 
 // When true, the app screens require a signed-in account (and accounts, sync and community are shown).
 // When false the app is fully local: no login, and the account and community screens are hidden.

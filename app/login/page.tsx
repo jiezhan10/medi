@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import FlowerMark from "@/components/FlowerMark";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth";
@@ -70,7 +71,7 @@ export default function LoginPage() {
       <img className="auth-bg" src={asset("img/hero-night.webp")} alt="" />
       <div className="auth-card">
         <Link href="/" className="brand" aria-label={brand}>
-          <span className="brand-dot" aria-hidden />
+          <FlowerMark className="brand-dot" />
           {brand}
         </Link>
         <h1>{title}</h1>

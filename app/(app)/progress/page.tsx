@@ -5,8 +5,8 @@ import { clearAll, lastDays, stats, useStore } from "@/lib/store";
 import { report } from "@/lib/report";
 import { useI18n } from "@/lib/i18n";
 import { REQUIRE_LOGIN } from "@/lib/brand";
-
-const MOOD_FACE = ["", "😣", "😕", "😐", "🙂", "😌"];
+import MoodDot from "@/components/MoodDot";
+import { moodDef } from "@/lib/flowers";
 
 // Session titles are stored in English. Translate the known shapes when showing them.
 function historyTitle(title: string, t: (k: string, v?: Record<string, string | number>) => string): string {
@@ -52,13 +52,14 @@ export default function ProgressPage() {
 
   return (
     <>
+      <Link href="/you/" className="back-link">{"←"} {t("You")}</Link>
       <h1>{t("Progress")}</h1>
       <p className="lead">{t("Your personal report, synced across devices.")}</p>
 
       <div className="stat-row">
         <div className="stat">
-          <b>{s.streak}</b>
-          <span>{t("day streak")}</span>
+          <b>{r.activeDays30}</b>
+          <span>{t("Active days")}</span>
         </div>
         <div className="stat">
           <b>{s.sessionsCount}</b>
@@ -95,8 +96,8 @@ export default function ProgressPage() {
             <span>{t("Active days")}</span>
           </div>
           <div>
-            <b>{r.longest}</b>
-            <span>{t("Longest streak")}</span>
+            <b>{s.todayMinutes}</b>
+            <span>{t("minutes today")}</span>
           </div>
         </div>
 
@@ -138,13 +139,13 @@ export default function ProgressPage() {
       {state.moods.length > 0 && (
         <>
           <h2>{t("Latest mood")}</h2>
-          <div className="card" style={{ fontSize: "1.6rem", letterSpacing: "0.2em" }}>
+          <div className="card mood-strip">
             {state.moods
               .slice(0, 10)
               .reverse()
               .map((m) => (
-                <span key={m.id} title={when(m.at)}>
-                  {MOOD_FACE[m.mood]}
+                <span key={m.id} title={`${t(moodDef(m.mood).name)} · ${when(m.at)}`}>
+                  <MoodDot color={moodDef(m.mood).color} size={28} />
                 </span>
               ))}
           </div>

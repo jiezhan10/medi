@@ -38,11 +38,16 @@ export function dirOf(_lang: Lang) {
   return "ltr";
 }
 
+/** The language tag for the page: Simplified Chinese picks the mainland glyph forms and the Chinese type rules. */
+export function htmlLang(lang: Lang) {
+  return lang === "zh" ? "zh-Hans" : "en";
+}
+
 export function applyDocument(lang: Lang) {
   const el = document.documentElement;
-  el.lang = lang;
+  el.lang = htmlLang(lang);
   el.dir = dirOf(lang);
-  document.title = `${BRAND[lang]} · ${BRAND.en}`;
+  document.title = BRAND[lang];
 }
 
 export function setLang(lang: Lang) {

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import "@fontsource/bellefair/400.css";
+import FlowerMark from "@/components/FlowerMark";
 import "./landing.css";
 import { asset, DURATIONS, TOPICS } from "@/lib/guided";
 import BreathDemo from "@/components/landing/BreathDemo";
@@ -31,7 +31,7 @@ export default function Landing() {
       <header className="lp-nav">
         <div className="lp-wrap lp-nav-in">
           <Link href="/" className="lp-brand" aria-label={brand}>
-            <span className="lp-brand-dot" aria-hidden />
+            <FlowerMark className="lp-brand-dot" kind="iris" />
             {brand}
           </Link>
           <nav aria-label={t("Page navigation")} className="lp-links">
@@ -86,8 +86,7 @@ export default function Landing() {
 
       <section className="lp-names" aria-label={brand}>
         <div className="lp-wrap lp-names-in">
-          <Reveal className="lp-name zh"><b lang="zh">此刻</b><span lang="zh">片刻宁静</span></Reveal>
-          <Reveal className="lp-name en" delay={120}><b lang="en">Medi</b><span lang="en">A moment of calm</span></Reveal>
+          <Reveal className="lp-name en"><b lang="en">Fieldnote</b><span>{t("Practice that grows")}</span></Reveal>
         </div>
       </section>
 

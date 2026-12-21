@@ -17,6 +17,7 @@ function trackInfo(id: TrackId) {
   return { name: sc.name, url: soundscapeUrl(sc.id) };
 }
 import { addSession } from "@/lib/store";
+import PlantFlow from "@/components/PlantFlow";
 import { useI18n } from "@/lib/i18n";
 
 const TIMERS = [
@@ -33,6 +34,7 @@ export default function SleepPage() {
   const [timer, setTimer] = useState(30);
   const [volume, setVolume] = useState(0.6);
   const [remaining, setRemaining] = useState<number | null>(null);
+  const [plant, setPlant] = useState<{ title: string; seconds: number } | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const endsAtRef = useRef<number | null>(null);
@@ -48,7 +50,13 @@ export default function SleepPage() {
       if (!a || endsAtRef.current === null) return;
       const left = (endsAtRef.current - Date.now()) / 1000;
       setRemaining(left);
-      if (left <= 0) stop();
+      if (left <= 0) {
+        // The timer ran its full length: that is a finished session.
+        const secs = (Date.now() - startedAtRef.current) / 1000;
+        const title = `Sleep: ${titleRef.current}`;
+        stop();
+        setPlant({ title, seconds: secs });
+      }
       else if (left < FADE_SECONDS) a.volume = volume * (left / FADE_SECONDS);
     }, 500);
     return () => window.clearInterval(id);
@@ -84,6 +92,11 @@ export default function SleepPage() {
   function stop() {
     audioRef.current?.pause();
     logListening();
+    // Stopped by hand at or after the halfway mark of a set timer: counts as finished. Earlier: nothing planted.
+    if (endsAtRef.current !== null && timer > 0) {
+      const secs = (Date.now() - startedAtRef.current) / 1000;
+      if (secs >= (timer * 60) / 2 && secs < timer * 60 - 1) setPlant({ title: `Sleep: ${titleRef.current}`, seconds: secs });
+    }
     endsAtRef.current = null;
     setRemaining(null);
     setPlaying(null);
@@ -105,13 +118,8 @@ export default function SleepPage() {
 
   return (
     <>
-      <section className="page-hero">
-        <img src={asset("img/hero-night.webp")} alt="" />
-        <div className="ph-copy">
-          <h1>{t("Sleep")}</h1>
-          <p>{t("Choose a sound or music, put the phone down and it switches off by itself. It keeps playing with the screen off.")}</p>
-        </div>
-      </section>
+      <h1>{t("Sleep")}</h1>
+      <p className="lead">{t("Choose a sound or music, put the phone down and it switches off by itself. It keeps playing with the screen off.")}</p>
 
       <Link href="/meditate/sleep/?min=15" className="topic-row" style={{ marginBottom: 8 }}>
         <img src={asset("img/topic-sleep.webp")} alt="" />
@@ -188,6 +196,7 @@ export default function SleepPage() {
       <div className="card small">
         {t("Try the")} <Link href="/breathe/">{t("4-7-8 breathing")}</Link> {t("for three minutes, then start a sound here with a 30 minute timer. Lower the screen brightness too.")}
       </div>
+      {plant && <PlantFlow kind="sleep" title={plant.title} seconds={plant.seconds} onDone={() => setPlant(null)} />}
     </>
   );
 }

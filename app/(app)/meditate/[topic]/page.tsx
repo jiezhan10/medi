@@ -11,7 +11,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }): Promise<Metadata> {
   const t = findTopic((await params).topic);
-  return { title: t ? `${t.title} | 此刻` : "此刻", description: t?.subtitle };
+  return { title: t ? `${t.title} | Fieldnote` : "Fieldnote", description: t?.subtitle };
 }
 
 export default async function TopicPage({ params }: { params: Promise<{ topic: string }> }) {
