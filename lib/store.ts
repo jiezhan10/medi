@@ -20,6 +20,18 @@ export interface MoodRecord {
   at: string; // ISO
 }
 
+/** One flower in the field. x and y are 0 to 1 inside the field; the flower stands with its base at that point. */
+export interface Planting {
+  id: string;
+  flower: string; // FlowerId
+  x: number;
+  y: number;
+  at: string; // ISO, the moment it was planted (the end of the session)
+  kind: SessionKind;
+  title: string; // stored in English, translated when shown
+  seconds: number;
+}
+
 export interface Settings {
   sound: boolean;
   haptics: boolean;
@@ -37,6 +49,7 @@ export interface LastGuided {
 export interface State {
   sessions: SessionRecord[];
   moods: MoodRecord[];
+  plantings: Planting[];
   settings: Settings;
   lastGuided?: LastGuided;
 }
@@ -44,7 +57,7 @@ export interface State {
 const KEY = "nasma:v1";
 const LEGACY_KEY = "medi:v1";
 const CHANGE_EVENT = "medi:store";
-const EMPTY: State = { sessions: [], moods: [], settings: { sound: true, haptics: true, voice: "f", music: "flow", musicVolume: 0.5 } };
+const EMPTY: State = { sessions: [], moods: [], plantings: [], settings: { sound: true, haptics: true, voice: "f", music: "flow", musicVolume: 0.5 } };
 
 let cache: State | null = null;
 
@@ -67,6 +80,7 @@ function read(): State {
     cache = {
       sessions: parsed.sessions ?? [],
       moods: parsed.moods ?? [],
+      plantings: parsed.plantings ?? [],
       settings: { ...EMPTY.settings, ...parsed.settings },
       lastGuided: parsed.lastGuided,
     };
@@ -122,6 +136,14 @@ export function addMood(mood: MoodRecord["mood"]) {
   const record: MoodRecord = { id: newId(), mood, at: new Date().toISOString() };
   write({ ...s, moods: [record, ...s.moods].slice(0, 500) });
   syncer?.mood(record);
+}
+
+/** Plant one flower for a finished session. Local only for now (see README). */
+export function addPlanting(p: Omit<Planting, "id" | "at"> & { at?: string }): Planting {
+  const s = read();
+  const record: Planting = { ...p, id: newId(), at: p.at ?? new Date().toISOString() };
+  write({ ...s, plantings: [record, ...s.plantings] });
+  return record;
 }
 
 export function setLastGuided(topic: string, minutes: number) {

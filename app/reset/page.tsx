@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import FlowerMark from "@/components/FlowerMark";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
@@ -47,7 +48,7 @@ export default function ResetPage() {
       <img className="auth-bg" src={asset("img/hero-night.webp")} alt="" />
       <div className="auth-card">
         <Link href="/" className="brand">
-          <span className="brand-dot" aria-hidden />
+          <FlowerMark className="brand-dot" />
           {brand}
         </Link>
         <h1>{t("Choose a new password")}</h1>

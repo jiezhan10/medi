@@ -1,0 +1,1322 @@
+/* Fieldnote screens: Today, Practice, Field, You, the plant flow and the session players.
+   Uses the theme tokens from globals.css, so every screen follows morning, noon and night. */
+
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--muted);
+  margin: 0;
+}
+
+.linkbtn {
+  background: none;
+  border: none;
+  min-height: 48px;
+  padding: 0 16px;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.back-link {
+  display: inline-block;
+  margin: 4px 0 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.row-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.row-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.row-link b {
+  display: block;
+  font-weight: 500;
+}
+
+.row-link small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.row-link.static {
+  min-height: 48px;
+}
+
+.mood-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Today ---------- */
+.today .greet {
+  margin-top: 8px;
+}
+
+.hero-card {
+  background: var(--card);
+  border-radius: var(--radius-sheet);
+  overflow: hidden;
+  margin-top: 18px;
+}
+
+
+
+.bq {
+  position: absolute;
+  bottom: -8px;
+  width: 24cqw;
+}
+
+.bq0 { left: 6cqw; transform: scale(1.12); transform-origin: bottom; }
+.bq1 { left: 28cqw; }
+.bq2 { left: 50cqw; transform: scale(1.05); transform-origin: bottom; }
+.bq3 { left: 72cqw; }
+
+.hero-card-body {
+  padding: 18px 20px 22px;
+}
+
+.hero-card-body h2 {
+  font-size: 1.9rem;
+  margin: 4px 0 14px;
+  line-height: 1.1;
+}
+
+.btn.begin {
+  min-height: 48px;
+  padding: 0 28px;
+}
+
+.later-head {
+  margin: 26px 0 10px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.later-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.later {
+  display: flex;
+  align-items: flex-end;
+  min-height: 64px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--card);
+}
+
+.later1 { background: color-mix(in srgb, var(--hill) 85%, var(--text)); }
+.later2 { background: var(--text); color: var(--bg); }
+
+.week-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.week-dots {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.wd {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+}
+
+.wd.planted { background: var(--card); border-color: var(--line); }
+.wd.past { border-color: var(--line); }
+.wd.wd-today { border: 1.5px dashed var(--text); }
+.wd.future { border: 1px dashed var(--line); opacity: 0.5; }
+
+/* ---------- the field ---------- */
+.field {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  background: var(--bg-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+  user-select: none;
+}
+
+.field-flower {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: block;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: default;
+  line-height: 0;
+}
+
+button.field-flower {
+  cursor: pointer;
+}
+
+.field-ring {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -68%);
+  border: 1.5px dashed var(--text);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.field-flower.ghost {
+  pointer-events: none;
+}
+
+.field-flower.ghost.drop {
+  animation: drop 600ms ease-out;
+}
+
+@keyframes drop {
+  from { transform: translate(-50%, -150%); opacity: 0; }
+  to { transform: translate(-50%, -100%); opacity: 1; }
+}
+
+.field-ripple {
+  position: absolute;
+  width: 8cqw;
+  aspect-ratio: 1;
+  transform: translate(-50%, -60%);
+  border: 1.5px solid var(--text);
+  border-radius: 50%;
+  animation: ripple 900ms ease-out 1 forwards;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  from { transform: translate(-50%, -60%) scale(0.4); opacity: 0.7; }
+  to { transform: translate(-50%, -60%) scale(2.6); opacity: 0; }
+}
+
+.field-touch {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.field-wrap {
+  position: relative;
+  margin-top: 16px;
+}
+
+.field-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.field-count {
+  margin: 18px 0 6px;
+}
+
+.field-break {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.field-break span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sheet-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sheet {
+  width: min(100%, 560px);
+  background: var(--card);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  padding: 10px 20px calc(env(safe-area-inset-bottom) + 28px);
+  /* the planting sheet is the one place a shadow is allowed */
+  box-shadow: 0 -10px 30px -14px rgba(20, 20, 30, 0.35);
+  animation: sheet-up 0.3s ease-out;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+.sheet-grip {
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.sheet-head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.sheet-head h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.sheet-head p {
+  margin: 2px 0 0;
+}
+
+.sheet-flower {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.sheet-mood {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+
+.sheet-mood b {
+  display: block;
+  font-weight: 500;
+}
+
+.sheet-mood .eyebrow {
+  display: block;
+  margin: 0;
+}
+
+/* ---------- plant flow (after a finished session) ---------- */
+.plant {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+  animation: fadein 0.5s ease;
+}
+
+.plant-in {
+  width: min(100%, 440px);
+  margin: 0 auto;
+  min-height: 100%;
+  padding: calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plant-in h1 {
+  margin: 0;
+}
+
+.flower-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.flower-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: 188px;
+  padding: 14px 8px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+}
+
+.flower-opt[aria-checked="true"],
+.mood-opt[aria-checked="true"] {
+  border-color: var(--text);
+  box-shadow: 0 0 0 1px var(--text);
+}
+
+.plant-meta {
+  margin: 0;
+  text-align: center;
+}
+
+.plant-actions {
+  margin-top: auto;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.plant-actions .btn {
+  width: 100%;
+}
+
+.plant-note {
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.mood-list {
+  display: grid;
+  gap: 8px;
+}
+
+.mood-opt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--card);
+  text-align: start;
+  cursor: pointer;
+}
+
+.mood-opt b {
+  display: block;
+  font-weight: 500;
+}
+
+.mood-opt small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.plant-field {
+  aspect-ratio: 4 / 4.6;
+}
+
+/* ---------- session screens ---------- */
+.breath-orb-wrap {
+  aspect-ratio: auto;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.breath-flower {
+  display: grid;
+  place-items: center;
+  transform: scale(0.75);
+  transition-property: transform;
+  transition-timing-function: ease-in-out;
+  will-change: transform;
+}
+
+.breath-label {
+  position: static;
+  color: var(--text);
+  text-shadow: none;
+}
+
+:root[data-theme="night"] .breath-label {
+  color: var(--text);
+}
+
+.breath-label b {
+  font-size: 2rem;
+}
+
+.timebar {
+  width: min(320px, 80%);
+  height: 2px;
+  background: var(--line);
+  margin-top: 8px;
+}
+
+.timebar i {
+  display: block;
+  height: 100%;
+  background: var(--text);
+}
+
+.player.plain {
+  color: var(--text);
+  background: var(--bg);
+  animation: fadein 0.6s ease;
+}
+
+.player.plain::after {
+  display: none;
+}
+
+.player.plain .icon-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.player.plain .player-top {
+  position: relative;
+}
+
+.player-hand {
+  position: absolute;
+  inset-inline: 0;
+  text-align: center;
+  pointer-events: none;
+}
+
+.player.plain .player-stage {
+  position: relative;
+  gap: 6px;
+  text-align: center;
+}
+
+.sunmoon {
+  position: absolute;
+  top: 6px;
+  inset-inline-end: 26px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.player-flower {
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+}
+
+.player-name {
+  margin: 0;
+  font-size: 2.2rem;
+}
+
+.player-sub {
+  margin: 0;
+  color: var(--muted);
+}
+
+.player.plain .caption {
+  text-shadow: none;
+  color: var(--text);
+  min-height: 3.6em;
+  font-size: 1rem;
+}
+
+.player.plain .scrub input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--text) var(--p, 0%), var(--line) var(--p, 0%));
+  accent-color: var(--text);
+}
+
+.player.plain .scrub input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.player.plain .scrub input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.player.plain .scrub .times,
+.player.plain .mixer {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.player.plain .mixer input {
+  accent-color: var(--text);
+}
+
+.player.plain .transport .skip {
+  width: 52px;
+  height: 52px;
+  font-size: 0.9rem;
+}
+
+.player.plain .transport .skip span {
+  font-size: 0.9rem;
+}
+
+.player.plain .transport .main {
+  width: 72px;
+  height: 72px;
+}
+
+/* ---------- breath preview (before the session starts) ---------- */
+.breath-preview {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px 0 8px;
+}
+
+.breath-preview b {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 1.6rem;
+  margin-top: 8px;
+}
+
+.breath-preview .btn {
+  margin-top: 10px;
+}
+
+/* ---------- Today hero meadow (spec 12) ---------- */
+.hero-card {
+  container-type: inline-size;
+  border-radius: var(--radius-sheet);
+}
+
+.meadow {
+  position: relative;
+  height: calc(190 / 342 * 100cqw);
+  overflow: hidden;
+}
+
+.mf {
+  position: absolute;
+  bottom: 0;
+  transform-origin: 50% 100%;
+  display: block;
+}
+
+.mf .flower {
+  width: 100%;
+  height: 100%;
+}
+
+.leaf-l,
+.leaf-r {
+  position: absolute;
+  z-index: 3;
+}
+
+.leaf-l svg,
+.leaf-r svg {
+  width: 100%;
+  height: 100%;
+}
+
+.leaf-l {
+  left: calc(-10 / 342 * 100cqw);
+  top: calc(122 / 342 * 100cqw);
+  width: calc(120 / 342 * 100cqw);
+  height: calc(75 / 342 * 100cqw);
+  transform: rotate(-18deg);
+}
+
+.leaf-r {
+  left: calc(262 / 342 * 100cqw);
+  top: calc(132 / 342 * 100cqw);
+  width: calc(104 / 342 * 100cqw);
+  height: calc(65 / 342 * 100cqw);
+  transform: rotate(200deg);
+}
+
+.hero-card-body {
+  padding: 8px 20px 22px;
+  position: relative;
+  z-index: 4;
+}
+
+.hero-card-body h2 {
+  font-size: 1.75rem;
+  margin: 6px 0 14px;
+  line-height: 1.1;
+}
+
+.hero-card-body .eyebrow {
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+.btn.begin {
+  min-height: 42px;
+  padding: 0 28px;
+  font-size: 0.95rem;
+}
+
+/* ---------- session screens: breath and meditation (spec 2) ---------- */
+.session {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  animation: fadein 0.6s ease;
+}
+
+.session-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.session-sky .sun {
+  position: absolute;
+  top: 100px;
+  right: 38px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.session-sky .moon {
+  position: absolute;
+  top: 104px;
+  right: 42px;
+  width: 40px;
+  height: 40px;
+}
+
+.session-sky .star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #f5f2ea;
+  opacity: 0.8;
+}
+
+.session-hill {
+  position: absolute;
+  left: -30%;
+  bottom: -150px;
+  width: 160%;
+  height: 380px;
+  border-radius: 50%;
+  background: var(--hill);
+  pointer-events: none;
+}
+
+.session-close,
+.session-right {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 40px);
+  z-index: 3;
+}
+
+.session-close {
+  inset-inline-start: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.session-right {
+  inset-inline-end: 24px;
+}
+
+.session-hand {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 54px);
+  inset-inline: 0;
+  text-align: center;
+  font-size: 1.75rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.session-body {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(env(safe-area-inset-top) + 96px) 24px 8px;
+}
+
+.session-foot {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 430px);
+  padding: 0 32px calc(env(safe-area-inset-bottom) + 34px);
+}
+
+.session-instruction {
+  margin: 28px 0 0;
+  font-size: 2.75rem;
+  line-height: 1.1;
+  font-weight: 300;
+}
+
+.session-title {
+  margin: 22px 0 0;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 300;
+}
+
+.session-sub {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.fade {
+  animation: fadein 0.3s ease;
+}
+
+.breath-stage-flower {
+  display: grid;
+  place-items: center;
+  min-height: 380px;
+}
+
+.breath-flower2 {
+  transition-property: transform;
+  will-change: transform;
+}
+
+.med-flower {
+  display: grid;
+  place-items: center;
+  min-height: 238px;
+}
+
+.session-caption {
+  margin-top: 12px;
+  min-height: 3.4em;
+  font-size: 1rem;
+  text-shadow: none;
+  color: var(--text);
+}
+
+.tbar-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--track);
+}
+
+.tbar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+.tbar-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.session-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  margin-top: 28px;
+}
+
+.session-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.session-icon.small {
+  border: 1px solid var(--line);
+}
+
+.session-icon[aria-pressed="false"] {
+  opacity: 0.55;
+}
+
+.session-skip {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  font: 500 1rem var(--font-body);
+  cursor: pointer;
+}
+
+.session-main {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: none;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+.session-mixer {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@media (max-height: 780px) {
+  .breath-stage-flower { zoom: 0.78; }
+  .med-flower { zoom: 0.85; }
+  .session-instruction, .session-title { font-size: 2.2rem; margin-top: 12px; }
+}
+
+@media (max-height: 680px) {
+  .breath-stage-flower { zoom: 0.6; }
+  .med-flower { zoom: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session, .fade { animation: none; }
+}
+
+/* ---------- splash (spec 13) ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  background: var(--bg);
+  transition: opacity 0.5s ease;
+}
+
+.splash.out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-stage {
+  position: relative;
+  width: min(100vw, 480px);
+  height: 100dvh;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.sun-dot,
+.moon-dot {
+  position: absolute;
+  top: 100px;
+  right: 38px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.moon-dot {
+  width: 40px;
+  height: 40px;
+  right: 42px;
+  top: 104px;
+}
+
+.splash-mark {
+  position: absolute;
+  top: 250px;
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.splash-word {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 3.5rem;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.splash-mark .hand {
+  font-size: 1.6rem;
+}
+
+.splash-f {
+  position: absolute;
+  bottom: 8.77dvh;
+  transform-origin: 50% 100%;
+  display: block;
+}
+
+.splash-f .flower {
+  height: 100%;
+  width: auto;
+}
+
+.splash-hill {
+  position: absolute;
+  left: -60px;
+  top: 84.8%;
+  width: calc(100% + 120px);
+  height: 300px;
+  border-radius: 50%;
+  background: var(--hill);
+}
+
+.session-mixer input { accent-color: var(--text); }
+
+/* =====================================================================
+   Simplified Chinese (zh-Hans): typography
+   Latin letters and digits keep Fraunces / DM Sans / Caveat; Chinese characters fall back to
+   Noto Serif SC (display), the phone's own sans (body) and Jason Handwriting 7 (hand notes).
+   Chinese fills the whole em box, so it is set a little smaller with more line height. No negative tracking.
+   ===================================================================== */
+:root:lang(zh-Hans) {
+  --font-display: "Fraunces Variable", "Fraunces", "Noto Serif SC Variable", "Noto Serif SC", "Songti SC", "Source Han Serif SC", serif;
+  --font-body: "DM Sans", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  /* Caveat first, so "Alex" and digits keep the brand hand; Chinese characters use Jason Handwriting 7. */
+  --font-hand: "Caveat Variable", "Caveat", "JasonHandwriting7", "Xiaolai SC", "LXGW WenKai", "Kaiti SC", "KaiTi", cursive;
+}
+
+/* Jason Handwriting 7 (清松手寫體7, SIL OFL), subset to the characters in lib/dict-zh.ts. Hand notes only. */
+@font-face {
+  font-family: "JasonHandwriting7";
+  src: url("./fonts/JasonHandwriting7-subset.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:lang(zh-Hans) {
+  line-break: strict;
+  text-autospace: normal;
+  text-spacing-trim: trim-start;
+}
+
+:lang(zh-Hans) body {
+  font-size: 16px;
+  line-height: 1.65; /* body 16 / 26 */
+}
+
+:lang(zh-Hans) :is(h1, h2, h3, .hero-card-body h2, .session-instruction, .session-title, .hero-copy .greet) {
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+/* Display, title, heading */
+:lang(zh-Hans) h1 { font-size: 2.125rem; line-height: 1.41; font-weight: 300; } /* title 34 / 48 */
+:lang(zh-Hans) h2,
+:lang(zh-Hans) .section-head h2 { font-size: 1.5rem; line-height: 1.42; font-weight: 300; } /* heading 24 / 34 */
+:lang(zh-Hans) .today h1 { font-size: 1.75rem; line-height: 1.36; } /* home headline 28 / 38 */
+:lang(zh-Hans) .hero-card-body h2 { font-size: 1.625rem; line-height: 1.38; } /* hero card title 26 / 36 */
+:lang(zh-Hans) .session-instruction { font-size: 2.5rem; line-height: 1.3; letter-spacing: 0.04em; } /* 吸气 / 呼气 40 / 52 */
+:lang(zh-Hans) .session-title { font-size: 2.25rem; line-height: 1.33; } /* meditation title 36 / 48 */
+:lang(zh-Hans) .plant-in h1,
+:lang(zh-Hans) .sheet-head h2 { font-size: 2.125rem; line-height: 1.41; }
+:lang(zh-Hans) .sheet-head h2 { font-size: 1.5rem; line-height: 1.42; }
+:lang(zh-Hans) .breath-preview b { font-size: 1.5rem; line-height: 1.42; }
+
+/* Buttons, sub lines, captions */
+:lang(zh-Hans) .btn,
+:lang(zh-Hans) .chip,
+:lang(zh-Hans) .seg button,
+:lang(zh-Hans) .linkbtn {
+  font-size: 1rem;
+  line-height: 1.25; /* 16 / 20, explicit so the pill never clips */
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+:lang(zh-Hans) .session-sub,
+:lang(zh-Hans) .player-sub { font-size: 1rem; line-height: 1.5; }
+
+:lang(zh-Hans) .tbar-times,
+:lang(zh-Hans) .small,
+:lang(zh-Hans) .bottom-nav a { font-size: 0.8125rem; line-height: 1.55; } /* 13 / 20, never below 12 */
+
+:lang(zh-Hans) .bottom-nav a { letter-spacing: 0.02em; }
+
+/* Eyebrow: no uppercase, 12 / 16, +0.08em */
+:lang(zh-Hans) .eyebrow {
+  text-transform: none;
+  font-size: 0.75rem;
+  line-height: 1.33;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+/* Hand note: Jason Handwriting 7, 30 / 40, never below 28 (the strokes are thin), theme ink, tracking 0.
+   Weight 500 keeps Caveat's Latin letters from being drawn heavier; the Chinese font has one weight. */
+:lang(zh-Hans) .hand {
+  font-size: 1.875rem;
+  line-height: 1.34;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--text);
+}
+
+:lang(zh-Hans) .session-hand { font-size: 1.875rem; }
+:lang(zh-Hans) .plant-note { font-size: 1.75rem; }
+:lang(zh-Hans) .splash-mark .hand { font-size: 1.875rem; }
+
+/* The splash tagline is Beibei, outlined as an SVG (fill follows the theme); 40 to 48 px tall. */
+.splash-tagline {
+  display: block;
+  height: 44px;
+  width: auto;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+/* Tabular figures for the clock and time bar stay in DM Sans; Latin digits come first in the stack. */
+:lang(zh-Hans) .tbar-times,
+:lang(zh-Hans) .stat b { font-variant-numeric: tabular-nums; }
+
+/* Landing page */
+:lang(zh-Hans) .lp-display { font-size: clamp(2.6rem, 10vw, 5rem); line-height: 1.25; letter-spacing: 0; }
+:lang(zh-Hans) .lp-display.small { font-size: clamp(2.2rem, 8vw, 4rem); }
+:lang(zh-Hans) .lp-h2 { line-height: 1.3; letter-spacing: 0; font-size: clamp(1.7rem, 5vw, 2.6rem); }
+:lang(zh-Hans) .lp-text,
+:lang(zh-Hans) .lp-lead { line-height: 1.7; }
+:lang(zh-Hans) .lp { --display: "Fraunces Variable", "Fraunces", "Noto Serif SC Variable", "Noto Serif SC", "Songti SC", "Source Han Serif SC", serif; --body: "DM Sans", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+
+
+/* =====================================================================
+   Spacing (design system K3, K4, T3), measured on the 390 x 844 phone.
+   No header: the first thing on a page sits at top 60 (Home: greeting at 58). Side margin 24.
+   ===================================================================== */
+.content {
+  padding: max(60px, calc(env(safe-area-inset-top) + 16px)) 24px calc(88px + env(safe-area-inset-bottom) + 24px);
+}
+
+/* Home: greeting at 58, headline at 96, hero card at 200 (364 high), later label at 592, tiles at 620, week row at 708. */
+.content:has(> .today) {
+  padding-top: 0;
+  padding-inline: 0;
+}
+
+.today {
+  padding-top: max(58px, calc(env(safe-area-inset-top) + 12px));
+}
+
+.today .greet {
+  margin: 0;
+  padding-inline: 28px;
+  font-size: 1.75rem;
+  line-height: 38px;
+  height: 38px;
+}
+
+.today h1 {
+  margin: 0;
+  padding: 0 40px 0 28px;
+  height: 104px; /* 96 to 200: the card stays at 200 whether the headline takes one line or two */
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+:lang(zh-Hans) .today h1 { font-size: 1.75rem; line-height: 38px; letter-spacing: 0; }
+
+.today .hero-card {
+  margin: 0 24px;
+  height: auto;
+  min-height: 364px; /* 364 at the 390 phone; on a wider screen the meadow grows and the card grows with it, never crops */
+  border-radius: 28px;
+  overflow: visible;
+}
+
+.today .meadow {
+  border-radius: 28px 28px 0 0;
+}
+
+.today .hero-card-body {
+  padding: 26px 24px 12px; /* eyebrow at card y 216; 12 below Begin, as drawn */
+}
+
+.today .hero-card-body .eyebrow {
+  height: 16px;
+  line-height: 16px;
+  margin: 0 0 8px; /* title at 240 */
+}
+
+.today .hero-card-body h2 {
+  margin: 0 0 8px; /* Begin at 310 */
+  height: 62px; /* room for two lines, so Begin always sits at 310 */
+  max-width: 60%;
+  text-wrap: balance;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+:lang(zh-Hans) .today .hero-card-body h2 { font-size: 1.625rem; line-height: 31px; max-width: 80%; }
+
+.today .btn.begin {
+  min-height: 42px;
+  height: 42px;
+  border-radius: 22px;
+  padding: 0 28px;
+  font-size: 0.9375rem;
+}
+
+.today .later-head {
+  margin: 28px 0 8px; /* card ends 564, label at 592 */
+  padding-inline: 28px;
+  font-size: 0.9375rem;
+  line-height: 20px;
+}
+
+.today .later-row {
+  margin-inline: 24px;
+  gap: 10px;
+}
+
+.today .later {
+  height: 64px;
+  min-height: 64px;
+  padding: 0 0 12px 12px;
+  border-radius: 16px;
+  font-size: 0.875rem;
+}
+
+.today .week-row {
+  margin: 24px 28px 0; /* tiles end 684, row at 708 */
+  padding: 0;
+  height: 26px;
+  border-top: 0;
+}
+
+.today .week-row .small { font-size: 0.8125rem; }
+.today .week-dots { gap: 6px; }
+
+.today .footer-note {
+  margin: 40px 28px 0;
+}
+
+/* Tab bar (K3): 88 high with the 1 px top border, 12 px above the icons, icon 24 over a 12 px label, 4 apart.
+   Active: ink, label 600. Inactive: soft ink. */
+:root { --nav-h: 87px; }
+.bottom-nav ul { padding-top: 0; max-width: 480px; }
+.bottom-nav a {
+  justify-content: flex-start;
+  padding-top: 12px;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.bottom-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+
+.wd { flex: none; }
+
+/* Icons (T5): inherit the text colour; the check on a selected picker tile is a 22 px ink circle, 10 px in from the corner. */
+.flower-opt { position: relative; }
+.opt-check {
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--text);
+  color: var(--bg);
+}
+.row-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.row-link > svg { flex: none; color: var(--muted); }

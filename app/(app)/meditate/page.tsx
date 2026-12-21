@@ -8,16 +8,9 @@ export default function MeditateHub() {
   const { t, lang } = useI18n();
   return (
     <>
-      <section className="page-hero">
-        <img src={asset("img/hero-day.webp")} alt="" />
-        <div className="ph-copy">
-          <p className="eyebrow" style={{ color: "#fff", opacity: 0.85 }}>
-            {t("Guided meditation")}
-          </p>
-          <h1>{t("Slow down, breathe, come back to yourself")}</h1>
-          <p>{t("Five journeys in a soft voice, with original music underneath. Pick a length and begin.")}</p>
-        </div>
-      </section>
+      <p className="eyebrow">{t("Guided meditation")}</p>
+      <h1>{t("Slow down, breathe, come back to yourself")}</h1>
+      <p className="lead">{t("Five journeys in a soft voice, with original music underneath. Pick a length and begin.")}</p>
 
       <div className="topic-list">
         {TOPICS.map((x) => (

@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
+  // Lets a phone on the same Wi-Fi load the dev server (dev only, ignored in the static build).
+  allowedDevOrigins: ["192.168.2.167", "*.local"],
 };
 
 export default nextConfig;

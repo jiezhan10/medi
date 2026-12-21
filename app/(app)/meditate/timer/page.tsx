@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { formatClock, SOUNDSCAPES } from "@/lib/content";
 import { keepScreenOn, playBell, setMediaSession, soundscapeUrl, type SoundscapeId } from "@/lib/audio";
 import { addSession } from "@/lib/store";
-import { asset, MUSIC, musicUrl } from "@/lib/guided";
+import { MUSIC, musicUrl } from "@/lib/guided";
+import PlantFlow from "@/components/PlantFlow";
 import { useI18n } from "@/lib/i18n";
 
 const DURATIONS = [3, 5, 10, 15, 20, 30];
@@ -23,6 +24,7 @@ export default function MeditatePage() {
   const [ambient, setAmbient] = useState<SoundscapeId | `music:${string}` | "none">("music:flow");
   const [status, setStatus] = useState<Status>("idle");
   const [elapsed, setElapsed] = useState(0);
+  const [plant, setPlant] = useState<{ title: string; seconds: number } | null>(null);
 
   // Elapsed time is accumulated across pauses: banked seconds plus the current running stretch.
   const bankedRef = useRef(0);
@@ -102,12 +104,15 @@ export default function MeditatePage() {
   function stopEarly() {
     const t = status === "running" ? bankedRef.current + (performance.now() - resumedAtRef.current) / 1000 : bankedRef.current;
     end(t);
+    // Halfway or more counts as finished; earlier plants nothing and says nothing.
+    if (t >= total / 2) setPlant({ title: `Timer ${minutes} min`, seconds: t });
   }
 
   function complete() {
     playBell();
     window.setTimeout(() => playBell(196, 0.25), 2500);
     end(total);
+    setPlant({ title: `Timer ${minutes} min`, seconds: total }); // only a finished session plants a flower
   }
 
   function end(seconds: number) {
@@ -125,13 +130,8 @@ export default function MeditatePage() {
 
   return (
     <>
-      <section className="page-hero" style={{ minHeight: 180 }}>
-        <img src={asset("img/card-timer.webp")} alt="" />
-        <div className="ph-copy">
-          <h1>{t("Silent timer")}</h1>
-          <p>{t("Sit comfortably, eyes closed or with a soft gaze. When your thoughts wander, simply return to the breath.")}</p>
-        </div>
-      </section>
+      <h1>{t("Silent timer")}</h1>
+      <p className="lead">{t("Sit comfortably, eyes closed or with a soft gaze. When your thoughts wander, simply return to the breath.")}</p>
 
       <div className="timer-face" role="timer" aria-live="off">
         <svg viewBox="0 0 100 100" aria-hidden>
@@ -218,6 +218,7 @@ export default function MeditatePage() {
           </div>
         </>
       )}
+      {plant && <PlantFlow kind="meditate" title={plant.title} seconds={plant.seconds} onDone={() => setPlant(null)} />}
     </>
   );
 }
