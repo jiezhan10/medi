@@ -21,11 +21,11 @@ function readCaptionsPref() {
 
 // Meditation opens in five calm stages over the whole session and is completely still in between (spec 4.2).
 // Each change takes 1.2 s, ease-in-out. The start times are 0, 25, 50 and 75 percent; the full bloom comes at the end.
-const STAGES = [0.12, 0.4, 0.7, 0.9, 1.0];
+export const STAGES = [0.12, 0.4, 0.7, 0.9, 1.0];
 const KIND: Record<Part, SessionKind> = { morning: "poppy", noon: "sweetpea", night: "iris" };
 const HAND: Record<Part, string> = { morning: "morning, guided", noon: "midday, guided", night: "evening, guided" };
 
-function stageAt(progress: number) {
+export function stageAt(progress: number) {
   if (progress >= 1) return 4;
   if (progress >= 0.75) return 3;
   if (progress >= 0.5) return 2;
@@ -36,7 +36,7 @@ function stageAt(progress: number) {
 const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 
 /** Moves `value` to `target` over `ms` with ease-in-out, once per change. Nothing moves in between. */
-function useTween(target: number, ms: number) {
+export function useTween(target: number, ms: number) {
   const [value, setValue] = useState(target);
   const from = useRef(target);
   const cur = useRef(target);
@@ -126,8 +126,12 @@ export default function GuidedPlayer({
 
   function close() {
     if (!session.snapshot.ended && !logged.current) addSession("meditate", `${topic.title} · ${minutes} min`, session.listenedSeconds);
-    session.destroy();
-    onClose();
+    // Close with X: everything fades out over 1 s, then stops (K21). Already silent (paused or finished): stop at once.
+    if (session.snapshot.playing) session.fadeOutAndDestroy(onClose);
+    else {
+      session.destroy();
+      onClose();
+    }
   }
 
   function toggleCaptions() {

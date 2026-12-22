@@ -16,6 +16,7 @@ import AuthProvider from "@/lib/auth";
 import "./globals.css";
 import "./nasma.css";
 import "./fieldnote.css";
+import "./practice.css";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 

@@ -207,7 +207,7 @@ export function setMediaSession(title: string, onPlay: () => void, onPause: () =
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   navigator.mediaSession.metadata = new MediaMetadata({
     title,
-    artist: "Moment",
+    artist: "Fieldnote",
     artwork: [{ src: `${base}/icons/icon-512.png`, sizes: "512x512", type: "image/png" }],
   });
   navigator.mediaSession.setActionHandler("play", onPlay);

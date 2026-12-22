@@ -1,5 +1,5 @@
 // Offline support for Fieldnote. Paths are relative to this file, so it works under any base path.
-const CACHE = "nasma-v1";
+const CACHE = "nasma-v2";
 const MEDIA_CACHE = "nasma-media-v1"; // filled on demand by the "save offline" button and by plays
 const SHELL = [
   "./",
@@ -11,8 +11,13 @@ const SHELL = [
   "./meditate/body/",
   "./meditate/sleep/",
   "./meditate/focus/",
+  "./meditate/pregnancy/",
+  "./practice/",
   "./breathe/",
   "./sleep/",
+  "./sleep/sounds/",
+  "./field/",
+  "./you/",
   "./progress/",
   "./manifest.webmanifest",
   "./icons/icon-192.png",

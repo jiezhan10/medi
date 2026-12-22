@@ -2,7 +2,7 @@
 
 The single source of truth for building Fieldnote: brand, tokens, components, motion, illustration, app icon, English and Simplified Chinese typography, tone of voice and wording. Keep this file in the repo (suggested path `docs/design-system.md`) and treat it as the contract with design.
 
-Source: boards E1 to E7 in the Fieldnote design file. The numbers were checked against the live boards (Exercises, Home, Splash) on 21 Dec 2026.
+Source: boards E1 to E11 in the Fieldnote design file (E8 to E11 are the Practice screens, K12 to K24). The numbers were checked against the live boards (Exercises, Home, Splash) on 21 Dec 2026.
 
 **How to read it**
 - **Designed** = drawn on the boards. **Proposed** = a sensible default that is not drawn yet and needs a quick confirmation.
@@ -13,7 +13,7 @@ Source: boards E1 to E7 in the Fieldnote design file. The numbers were checked a
 |---|---|---|
 | F | Foundations: concept, rules, loop, edge cases | below |
 | T | Tokens: colour, type, spacing, radius, CSS variables, icons (T5) | below |
-| K | Components and screens | below |
+| K | Components and screens, including Practice (K12 to K24) | below |
 | M | Motion: breath and meditation animation (sections 1 to 8) | below |
 | I | Illustration, flowers, app icon (concept A), wordmark, assets (sections 9 to 17) | below |
 | Z | Simplified Chinese: typography, tone of voice, wording | below |
@@ -68,7 +68,7 @@ The hour is taken from when the **session ends**. A session keeps its theme even
 | Tab | Contents |
 |---|---|
 | Today | Greeting and the hour's flower, one suggested session, programmes for later today, this week as a one-line strip |
-| Practice | Breath exercises by length, guided meditations and programmes, sleep and wind-down at night, recently used |
+| Practice | Recently used (last 3, automatic), then Practices: Breathe, Meditate, Sleep. Each opens its own list (K12 to K24) |
 | Field | Week, month and all-time field, tap a flower for its card (date, time, session, mood that day) |
 | You | Reminders by time of day, mood record (read-only), sound and haptics, account and privacy |
 
@@ -172,7 +172,7 @@ Native apps: map the same names to asset-catalog or theme tokens (for example `F
 
 ## T5. Iconography
 
-19 line icons on one 24 x 24 grid. Designed on board E7, section 07. Delivered as one SVG sprite, `fieldnote-icons.svg` (source below; the file is in the repo at `design/icons/fieldnote-icons.svg`). Flowers, moods and the app icon are illustrations (Part I), not icons. The -15 and +15 skip buttons are text labels.
+24 line icons on one 24 x 24 grid. Designed on board E7, section 07; the five added for Practice (download states, vibration) are drawn on board E11 and in this file. Updated 22 Dec 2026. Delivered as one SVG sprite, `fieldnote-icons.svg` (source below). Flowers, moods and the app icon are illustrations (Part I), not icons. The -15 and +15 skip buttons are text labels.
 
 | Name | Used for | Style | Stroke |
 |---|---|---|---|
@@ -181,11 +181,11 @@ Native apps: map the same names to asset-catalog or theme tokens (for example `F
 | `field` | Tab: Field | line | 1.7 |
 | `you` | Tab: You | line | 1.7 |
 | `close` | Close session, close sheet (drawn at 20 px) | line | 2 |
-| `pause` | Pause (filled, drawn at 28 px) | filled | 0 |
-| `play` | Resume (filled, drawn at 28 px) | filled | 0 |
+| `pause` | Pause: session screens (28 px in a 72 round button), Sleep sounds player (round button), playing row (three bars are CSS, not an icon) | filled | 0 |
+| `play` | Resume, and Play on the Meditate top card and the player (filled, 28 px; 18 px in the 44 px round button of the top card) | filled | 0 |
 | `replay` | Start the session over | line | 1.8 |
 | `sound-on` | Guide sound on | line | 1.8 |
-| `sound-off` | Guide sound off | line | 1.8 |
+| `sound-off` | Sound off (cross on the speaker), shown at 50 % opacity in the Breathe top bar | line | 1.8 |
 | `check` | Selected flower dot, done states | line | 2 |
 | `chevron-left` | Back | line | 1.8 |
 | `chevron-right` | Row opens a screen (You tab) | line | 1.8 |
@@ -195,11 +195,18 @@ Native apps: map the same names to asset-catalog or theme tokens (for example `F
 | `globe` | Language (You tab) | line | 1.8 |
 | `shield` | Account and privacy (You tab) | line | 1.8 |
 | `share` | Share a picture of the field (optional) | line | 1.8 |
+| `download` | Offline: not saved (Meditate program, top right) | line | 1.8 |
+| `download-saving` | Offline: saving. The ring (`.ring`) animates: stroke-dasharray 56, offset turning, 1.2 s linear loop | line | 1.8 |
+| `download-done` | Offline: saved (check in a circle) | line | 1.8 |
+| `vibrate` | Vibration on (Breathe top bar). Hidden where the Vibration API is missing | line | 1.8 |
+| `vibrate-off` | Vibration off (same icon with a slash), shown at 50 % opacity | line | 1.8 |
 
 **Rules**
 - Grid: 24 x 24 box, drawn inside a 2 px margin. Round caps and joins. No fills except Pause and Play. Never mix outline and fill in one icon.
 - Stroke: 1.7 for the four tab icons, 1.8 for the others, 2 for Close and Check. Scale the stroke with the icon, do not leave it fixed.
 - Sizes: 24 default, 20 inside rows and for Close, 28 for Pause and Play. Pause and Play sit inside a 72 round button, Replay and Sound inside 48 round buttons.
+- No star icon exists. The old shortcut star was removed with the shortcut idea (Recently used is automatic). Do not add one.
+- Off states in the Breathe top bar use 50 % opacity (not the 40 % of disabled).
 - Colour: always `currentColor`. Use theme ink when active, soft ink when inactive or secondary. On a primary button use the button text colour. Disabled is 40 % opacity.
 - Tap target: at least 48 x 48, even for a 20 px glyph.
 - Accessibility: every icon that acts as a button needs an accessible name (for example "Pause", "Close", "Sound on"). Decorative icons next to a text label are hidden from screen readers.
@@ -228,6 +235,11 @@ Native apps: map the same names to asset-catalog or theme tokens (for example `F
   <symbol id="icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>globe</title><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
   <symbol id="icon-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>shield</title><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/></symbol>
   <symbol id="icon-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>share</title><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v6h14v-6"/></symbol>
+  <symbol id="icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>download</title><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></symbol>
+  <symbol id="icon-download-saving" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>download-saving</title><circle class="ring" cx="12" cy="12" r="9"/><path d="M12 7.5v8M8.8 12.8l3.2 3.2 3.2-3.2"/></symbol>
+  <symbol id="icon-download-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>download-done</title><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+  <symbol id="icon-vibrate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>vibrate</title><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4.5 8v8M19.5 8v8M2 10.5v3M22 10.5v3"/></symbol>
+  <symbol id="icon-vibrate-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><title>vibrate-off</title><rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4.5 8v8M19.5 8v8M2 10.5v3M22 10.5v3"/><path d="M3.5 3.5l17 17"/></symbol>
 </svg>
 ```
 
@@ -308,6 +320,241 @@ Tap a flower in the field. The sheet is 380 high at the bottom, radius 28 28 0 0
 ## K11. Splash
 
 Spec in section 13. Shown about one second, then Home. No spinner, no sound.
+
+## K12. Practice: the three levels
+
+Designed on boards E8 to E11. The Practice tab has three levels. Phone layouts only; the wide-screen layout is **not designed yet**. For now centre a 390 px column on wide screens and keep the theme background behind it.
+
+| Level | Screen | Board |
+|---|---|---|
+| 1 | Practice: Recently used and Practices (Breathe, Meditate, Sleep) | E8 |
+| 2 | Breathe (the exercise screen) | E9 |
+| 2 | Meditate (program list) | E9 |
+| 2 | Sleep (two doors: Falling asleep, Sleep sounds) | E10 |
+| 3 | Sleep sounds (list, player, timer sheet) | E10 |
+| 3 | Meditate program (length, Voice and music, Start) | E11 |
+| 3 | Voice and music (drawer) | E11 |
+
+All three themes (Morning, Noon, Night) are drawn for every screen. The theme follows the clock (F4), as everywhere else.
+
+## K13. Practice, Level 1
+
+- Title "Practice". Two sections, each with a small caps label.
+- **Recently used.** Top section. The last 3 **different** sessions, newest first, as 3 tiles. Fully automatic: no stars, no pinning, nothing for the user to manage. Tapping a tile starts that session with its last length and choices. When nothing has been used yet the whole section is hidden and the three cards below grow taller.
+- **Practices.** Three cards: Breathe, Meditate, Sleep. Each card shows a **flower** instead of an icon, growing from the bottom edge of the card. The flower follows the hour (index 0, 1, 2 = Breathe, Meditate, Sleep):
+
+| Hour | Breathe | Meditate | Sleep |
+|---|---|---|---|
+| Morning | Poppy | Cornflower | Anemone |
+| Noon | Sweet pea | Scabious | Hollyhock |
+| Night | Iris | Lavender | Moon lily |
+
+| Card | Description (EN) |
+|---|---|
+| Breathe | 4 breathing exercises |
+| Meditate | 5 guided programs |
+| Sleep | Falling asleep, or sounds |
+
+Note: the Breathe card says "4 breathing exercises" but Level 2 lists five (Slow breath, Calming, Box, 4-7-8, Coherent). **Open: align the number** (change the card to "5 breathing exercises" or confirm that one of the five is not counted).
+
+## K14. Breathe (Level 2)
+
+- Top bar: back arrow on the left. On the right two icon buttons: **sound** (`sound-on` / `sound-off`) and **vibration** (`vibrate` / `vibrate-off`). Off state: the icon is dimmed to 50 % and carries a cross (sound) or a slash (vibration). The vibration button is **hidden** where the Vibration API is not supported (all iPhone browsers).
+- Title "Breathe". Under it the hour's flower on a short stem (Poppy / Sweet pea / Iris).
+- **Exercise pills**, one row, swipe sideways. The selected pill is filled `ink`. The next pill peeks at the right edge on purpose (clipped, not a bug).
+- Pattern line and purpose line under the pills (table below), one line each.
+- **Length chips:** 1, 3, 5, 10 min. One selected.
+- **Start** (primary button) fixed at the bottom, above the safe area. No tab bar on this screen.
+- Opens with the last exercise and length used. First time: **Slow breath, 3 min**.
+
+| Exercise | Pattern line | Purpose line |
+|---|---|---|
+| Slow breath (default) | Breathe in for 6, out for 6. | The Fieldnote rhythm, one steady wave. |
+| Calming | Breathe in for 4, out for 6. | A longer breath out helps you settle. |
+| Box | In 4, hold 4, out 4, hold 4. | For focus, and before a stressful moment. |
+| 4-7-8 | In 4, hold 7, out 8. | Good before sleep. |
+| Coherent | In 5½ seconds, out 5½ seconds. | An even, pleasant rhythm. |
+
+The timings drive the breathing animation in Part M (section 3).
+
+## K15. Meditate, Level 2 (program list)
+
+- Back arrow, title "Meditate", sub line "Guided programs, or sit in silence."
+- **Top card** (suggested for the hour): fill `hill`, 120 high at top 188, radius 24, a leaf shape as decoration at the right, title in Fraunces 26 on **one line**, a 44 px round play button. **No eyebrow text** (the "Good for now" title was removed on purpose). The card follows the hour:
+
+| Hour | Title | Line |
+|---|---|---|
+| Morning | Focus and morning start | Begin the day clear and present |
+| Noon | Calm and stress release | Let go of tension, bit by bit |
+| Night | Body scan | Rest your attention from feet to head |
+
+  Play on this card starts the program **directly** at the last length used for that program (first time 10 min, **to confirm**). Tapping the card body (not the play button) opens that program's Level 3. The same program also stays in the list below.
+- Label "Programs" on the left, "5 to 20 min each" on the right (top 330).
+- **Five equal rows** (62 high, gap 8, from top 358, same card style, no star, no sorting). Silent timer is a normal row, not a special card. Each row: a 44 px flower **head** (see K22), name, one line, chevron-right.
+
+| Row | Line | Morning | Noon | Night |
+|---|---|---|---|---|
+| Turning gently | Gentle attention for late pregnancy | Poppy | Sweet pea | Iris |
+| Priming and manifesting | Picture what you want, feel it now | Cornflower | Scabious | Moon lily |
+| Body scan | Rest your attention from feet to head | Anemone | Lily | Scabious |
+| Focus and morning start | Begin the day clear and present | Scabious | Poppy | Anemone |
+| Silent timer | Sit in silence, at your own length | Lily | Iris | Cornflower |
+
+- Tap a row to open its Level 3 (K18). Tab bar stays visible.
+
+## K16. Sleep, Level 2
+
+Title "Sleep", sub line "Wind down, or just sound." Two large doors (cards):
+
+| Door | Tag | Line | Opens |
+|---|---|---|---|
+| Falling asleep | Guided · 5 to 20 min | Let the day go and sink slowly into deep sleep. | The program screen (K18) with eyebrow "Sleep" and lengths 5, 10, 15, 20 min. **Not drawn yet.** |
+| Sleep sounds | Sound only | Choose a sound, put the phone down. It switches off by itself. | The sound list (K17) |
+
+## K17. Sleep sounds (Level 3)
+
+- Title "Sleep sounds", line "Pick one, then put the phone down." A two-way switch **Nature | Music**. Under it one list of rows (62 high, flower head on the left, name, one line).
+- **Nature:** Rain "Soft rain on the roof", Sea "Waves coming and going", Wind "Wind in the trees", Brown noise "A deep, even noise".
+- **Music:** Tibetan bowls "Singing bowls and a distant gong", Mantra "Om in deep voices", Soft piano "Slow chords and space", Garden "Gentle kalimba and marimba".
+- **Row states:** default; pressed (card darkens slightly); **playing** (2 px `ink` outline and three small animated bars at the right); **paused** (outline stays, bars frozen low).
+- **Tab bar is hidden** on this screen. At the bottom sits the **player**, 132 high: sound name, a status line ("Paused" or a line about the sound), a round pause/play button, a chip "Timer · 30 min", and the small note "Plays with the screen off". **No volume slider** (the device volume is used). No tip text.
+- **Nothing playing:** the player is not shown; a one-line hint sits at the bottom ("Choose a sound. It switches off by itself.").
+- **Timer chip** opens the Sleep timer sheet (K19): title "Sleep timer", line "The sound fades out when the time is up.", chips 15 min, 30 min (default), 1 hour, No limit.
+- Going back: **open decision**. Suggested: the sound keeps playing and the player stays reachable from the Sleep door.
+
+## K18. Meditate program, Level 3 (and Voice and music)
+
+Example: Body scan. Same layout for every program and for Falling asleep.
+
+- Top bar: back arrow left; **offline icon** right (K18.1).
+- Eyebrow "Meditate" (or "Sleep"), title (Fraunces), one line, e.g. "A slow journey of attention from the feet to the head."
+- The program's flower **head**, large (150 px). It is the head used in the list row (K15 table): Body scan = Anemone (morning), Lily (noon), Scabious (night).
+- Label "Length", chips **5 / 10 / 15 / 20 min**, one selected (default 10 min the first time, **to confirm**).
+- One row **Voice and music**, value "Female voice · Tibetan bowls", chevron-right. Opens the drawer (K19).
+- Line: "Headphones help. It also works with the screen off."
+- **Start** (primary) fixed at the bottom. No tab bar.
+
+**Drawer "Voice and music"**
+- Section **Voice**: two chips, Female voice / Male voice.
+- Section **Background music**: rows with a flower head, name and line: Tibetan bowls (default), Mantra, Soft piano, Garden, and **No music** ("Just the voice and the silence") with an empty dashed circle instead of a head.
+- A **Done** button closes the drawer. Choices apply at once; Done only closes.
+
+**Not every program has every voice.** Program content (text, lengths, voices) is supplied per program; the screen must show only the lengths and voices that exist for the chosen program.
+
+### K18.1 Offline icon states
+
+| State | Icon | Meaning |
+|---|---|---|
+| Not saved | `download` (arrow into tray) | Tap to save this program for offline use |
+| Saving | ring around the arrow, ring animates | Downloading |
+| Saved | `check` in a circle | Available offline |
+
+A saved file belongs to one combination of length + voice + music. Changing any of the three returns the icon to **Not saved**. Offline saving in a browser needs a PWA with a service worker and cache storage; see K24.
+
+## K19. Sheet component (drawer) for the web
+
+One shared **Sheet** component for Voice and music and the Sleep timer. Use Vaul, Radix Dialog or a native `<dialog>`.
+
+| Aspect | Rule |
+|---|---|
+| Phone | Slides up from the bottom, grab handle on top, background dimmed (black at 40 %) |
+| Wide screen | Not designed yet. For now a centred panel of about 390 px |
+| Close | Esc, tap on the dim area, swipe down, and the **phone back button** (back closes the sheet, it must not leave the screen) |
+| Focus | Moves into the sheet on open, returns to the opener on close, Tab stays inside the sheet |
+| Safe area | Bottom padding `env(safe-area-inset-bottom)` |
+| Motion | Slide up about 250 ms (ease out). When reduced motion is on: fade only |
+| Scroll | The page behind does not scroll. If the content is taller, it scrolls inside the sheet |
+| Roles | `role="dialog"`, `aria-modal="true"`, labelled by the sheet title |
+
+## K20. Remembered choices
+
+| Choice | Scope | Default (first time) |
+|---|---|---|
+| Voice | One global choice for all programs | Female voice (to confirm) |
+| Background music | One global choice for all programs | Tibetan bowls (to confirm) |
+| Length | Remembered **per program** | 10 min (to confirm) |
+| Breathe exercise and length | Last used | Slow breath, 3 min |
+| Sleep timer | Remembered | 30 min (options 15 min, 30 min, 1 hour, No limit) |
+| Sleep sound | Last used (selected, not auto-played) | none |
+
+- Saved **when the session starts**, not when the drawer closes.
+- Stored in the account so it follows the user across devices. Without an account, use browser storage as a fallback.
+- If a stored voice or sound is no longer available, fall back to the default and let the **Voice and music row show what will really play**.
+- Offline copies: see K18.1.
+
+## K21. Audio fade rules
+
+The audio files already exist in the app. These rules only add fades. All fades use an **eased** curve (for example equal-power or ease-in-out), never linear.
+
+**Meditate (guided voice + music)**
+
+| Moment | Rule |
+|---|---|
+| Start | Music fades in over 3 s. The voice starts about 3 s later, without a fade |
+| End | Music fades out over 10 s and finishes exactly at the session end (confirm) |
+| Pause | Everything fades out over 0.3 s. Resume fades in over 0.3 s |
+| Skip -15 / +15 | Music keeps looping. The voice jumps, with a 0.3 s crossfade |
+| Close with X | Everything fades out over 1 s, then stops |
+
+**Sleep sounds**
+
+| Moment | Rule |
+|---|---|
+| Start | Fade in over 2 s |
+| Switch sound | Simultaneous crossfade, 2 s |
+| Pause / resume | 0.5 s |
+| Timer ends | Fade out over 20 s, then stop (confirm) |
+| No limit | No fade. Plays until the user stops it |
+
+**All audio**
+- Interruptions (phone call, another app): pause with a 0.3 s fade. **Do not resume by itself.**
+- If a loop file is not seamless, add a 1.5 s crossfade at the loop point.
+- The music level under the voice is not changed here: keep the app's current level.
+
+## K22. Flower head icon
+
+A small illustration, not a line icon. Only the **head** of a flower: no stem, no leaves, **no round background or edge**. Used in Practice list rows (44 px), Sleep sounds and Voice and music rows (44 px) and large on Level 3 (150 px).
+
+- Drawn from the flower symbols in Part I, cropped to the head: `<svg viewBox="0 0 100 100"><use href="#sym-<flower>"/></svg>`. Colours are CSS variables on the element (`--p` petal, `--p2` second petal where there is one, `--c` centre).
+- Colours per flower and hour:
+
+| Hour | Flower | `--p` | `--p2` | `--c` |
+|---|---|---|---|---|
+| Morning | Poppy | #C03C10 | | #E6C85C |
+| Morning | Cornflower | #5C74B8 | | #E6C85C |
+| Morning | Anemone | #FFFFFF | | #2B3224 |
+| Morning | Scabious | #8FA9E0 | | #E6C85C |
+| Morning | Lily | #E8A58A | | #C03C10 |
+| Noon | Sweet pea | #EE9A1A | | #D4561A |
+| Noon | Scabious | #F7D774 | | #E56F2C |
+| Noon | Lily | #F8C25A | | #E56F2C |
+| Noon | Poppy | #F29A2E | | #D4561A |
+| Noon | Iris | #C9742A | #E0A040 | #EBD27A |
+| Night | Iris | #6B5BA8 | #8A7AC8 | #EBD27A |
+| Night | Moon lily | #E8E4FA | | #EBD27A |
+| Night | Scabious | #A9B1E3 | | #EBD27A |
+| Night | Anemone | #F5F2EA | | #EBD27A |
+| Night | Cornflower | #8A7AC8 | | #EBD27A |
+
+## K23. Open decisions (Practice)
+
+| # | Question | Suggestion |
+|---|---|---|
+| 1 | First-time defaults: 10 min, Female voice, Tibetan bowls | Confirm |
+| 2 | Going back from the sound list: does the sound keep playing? | Yes |
+| 3 | Fade at end of timer (20 s) and end of meditation (10 s) | Use the numbers in K21 |
+| 4 | Silent timer screen (not drawn) | Use K18 with length chips and no voice or music |
+| 5 | Falling asleep Level 3 (not drawn) | Use K18, eyebrow "Sleep", lengths 5, 10, 15, 20 |
+| 6 | Program content: exact text, lengths and voices for programs other than Body scan | To be supplied |
+| 7 | "4 breathing exercises" on the Breathe card versus five exercises | Align the number |
+| 8 | Wide-screen layout | Not designed; centre a 390 px column |
+
+## K24. Web notes for developers
+
+- **Plays with the screen off, switches off by itself, offline saving:** limited in mobile browsers, most of all iPhone Safari. Check what a PWA can do on each platform before promising it in the UI. Use the Media Session API for lock-screen controls and keep the audio element alive when the screen locks.
+- **Vibration API:** not supported on iPhone browsers. The vibration button is hidden when `navigator.vibrate` is missing.
+- **Back button:** a sheet or a Level 3 screen must push a history entry, so back closes it.
+- **Reduced motion:** the playing bars freeze at a low height; the sheet fades instead of sliding.
 
 ---
 
@@ -668,7 +915,7 @@ Latin font first, so digits and Latin letters keep the brand look; only Chinese 
 4. **Beibei delivery:** its licence is confirmed by the owner (free commercial use). Still do **not** bundle the full 10 MB font: it has only about 5,000 characters, no Latin letters and gaps in punctuation. Convert the 7 characters of the tagline to **SVG outlines** (fill = `currentColor`, so it follows the theme), or subset to those 7 characters. Keep the licence text with the font file in `design/fonts/`.
 5. **Jason 7 gaps:** the middle dot (·) and, in 7 only, full-width parentheses （）are missing; they fall back to the body font. Avoid them in hand notes.
 6. **Subset** Jason 7 (9.3 MB) to the characters used in the app strings and regenerate when copy changes. Keep the unsubsetted OFL font in the repo's `design/fonts/` for regeneration, with the OFL text.
-7. **Fallback order** (Caveat first so Latin letters and digits stay in the brand hand): Caveat, Jason Handwriting 7, Xiaolai SC, LXGW WenKai, Kaiti SC.
+7. **Fallback order** (Caveat first so digits stay in the brand hand): Caveat, Jason Handwriting 7, Xiaolai SC, LXGW WenKai, Kaiti SC.
 
 ### Z1.3 Type scale (use these instead of the English values in T2)
 
@@ -901,6 +1148,119 @@ These are not in the boards yet but will be needed. Same voice rules apply.
 | Generic error | Something went wrong. Please try again. | 出了点小问题，请再试一次。 |
 | Settings: language | Language | 语言 |
 | Settings: notifications | Reminders | 提醒 |
+
+### Z3.4b Practice strings (draft for native review)
+
+For the Practice screens (boards E8 to E11, design system K12 to K24). Same voice rules. "Program" is 课程 (not 程序). Keep lines to one line where the English is one line; Chinese is usually shorter, so no box changes.
+
+**Level 1 and Breathe**
+
+| English | 简体中文 |
+|---|---|
+| Practice | 练习 |
+| Recently used | 最近练习 |
+| Practices | 练习类型 |
+| Breathe | 呼吸 |
+| Meditate | 冥想 |
+| Sleep | 睡眠 |
+| 4 breathing exercises (see open point 7 in K23) | 4 种呼吸练习 |
+| 5 guided programs | 5 个引导课程 |
+| Falling asleep, or sounds | 入睡引导，或只听声音 |
+| Slow breath | 慢呼吸 |
+| Calming | 安定 |
+| Box | 方块呼吸 |
+| 4-7-8 | 4-7-8 呼吸 |
+| Coherent | 平稳呼吸 |
+| Breathe in for 6, out for 6. | 吸气 6 秒，呼气 6 秒。 |
+| The Fieldnote rhythm, one steady wave. | Fieldnote 的节奏，一道平稳的浪。 |
+| Breathe in for 4, out for 6. | 吸气 4 秒，呼气 6 秒。 |
+| A longer breath out helps you settle. | 呼气拉长一点，人会慢慢安定下来。 |
+| In 4, hold 4, out 4, hold 4. | 吸 4，停 4，呼 4，停 4。 |
+| For focus, and before a stressful moment. | 适合专注，也适合紧张时刻之前。 |
+| In 4, hold 7, out 8. | 吸 4，停 7，呼 8。 |
+| Good before sleep. | 睡前很合适。 |
+| In 5½ seconds, out 5½ seconds. | 吸气 5.5 秒，呼气 5.5 秒。 |
+| An even, pleasant rhythm. | 均匀、舒服的节奏。 |
+| 1 / 3 / 5 / 10 min | 1 / 3 / 5 / 10 分钟 |
+| Start | 开始 |
+
+**Meditate list**
+
+| English | 简体中文 |
+|---|---|
+| Guided programs, or sit in silence. | 跟着引导练习，或安静地坐一会儿。 |
+| Programs | 课程 |
+| 5 to 20 min each | 每个 5 到 20 分钟 |
+| Turning gently | 轻轻转身 |
+| Gentle attention for late pregnancy | 孕晚期的温柔关注 |
+| Priming and manifesting | 唤醒与显化 |
+| Picture what you want, feel it now | 想象你想要的，现在就感受它 |
+| Body scan | 身体扫描 |
+| Rest your attention from feet to head | 把注意力从脚慢慢移到头 |
+| Focus and morning start | 专注与晨间开启 |
+| Begin the day clear and present | 清醒、专注地开始新的一天 |
+| Calm and stress release | 平静与减压 |
+| Let go of tension, bit by bit | 一点一点，放下紧绷 |
+| Silent timer | 静默计时 |
+| Sit in silence, at your own length | 安静坐着，时长由你决定 |
+
+**Sleep**
+
+| English | 简体中文 |
+|---|---|
+| Wind down, or just sound. | 慢慢放松，或只听声音。 |
+| Falling asleep | 入睡引导 |
+| Guided · 5 to 20 min | 语音引导 · 5 到 20 分钟 |
+| Let the day go and sink slowly into deep sleep. | 放下这一天，慢慢沉入深睡。 |
+| Sleep sounds | 助眠声音 |
+| Sound only | 只有声音 |
+| Choose a sound, put the phone down. It switches off by itself. | 选一个声音，放下手机，它会自己关掉。 |
+| Pick one, then put the phone down. | 选一个，然后放下手机。 |
+| Nature / Music | 自然 / 音乐 |
+| Rain | 雨声 |
+| Soft rain on the roof | 轻轻落在屋顶的雨 |
+| Sea | 海浪 |
+| Waves coming and going | 浪来了，又退去 |
+| Wind | 风声 |
+| Wind in the trees | 风吹过树林 |
+| Brown noise | 棕色噪音 |
+| A deep, even noise | 低沉、均匀的噪音 |
+| Tibetan bowls | 藏式颂钵 |
+| Singing bowls and a distant gong | 颂钵声和远处的锣声 |
+| Mantra | 梵唱 |
+| Om in deep voices | 低沉的“嗡”声 |
+| Soft piano | 轻柔钢琴 |
+| Slow chords and space | 缓慢的和弦，和留白 |
+| Garden | 花园 |
+| Gentle kalimba and marimba | 轻柔的卡林巴和马林巴 |
+| Choose a sound. It switches off by itself. | 选一个声音，它会自己关掉。 |
+| Paused | 已暂停 |
+| Plays with the screen off | 熄屏后也会继续播放 |
+| Timer · 30 min | 定时 · 30 分钟 |
+| Sleep timer | 睡眠定时 |
+| The sound fades out when the time is up. | 时间到了，声音会慢慢变小直到停止。 |
+| 15 min / 30 min / 1 hour / No limit | 15 分钟 / 30 分钟 / 1 小时 / 不限时 |
+
+**Meditate program**
+
+| English | 简体中文 |
+|---|---|
+| A slow journey of attention from the feet to the head. | 把注意力慢慢从脚带到头顶。 |
+| Length | 时长 |
+| 5 / 10 / 15 / 20 min | 5 / 10 / 15 / 20 分钟 |
+| Voice and music | 声音与音乐 |
+| Female voice · Tibetan bowls | 女声 · 藏式颂钵 |
+| Headphones help. It also works with the screen off. | 戴上耳机更好。熄屏后也能继续。 |
+| Voice | 声音 |
+| Female voice / Male voice | 女声 / 男声 |
+| Background music | 背景音乐 |
+| No music | 无音乐 |
+| Just the voice and the silence | 只有声音和安静 |
+| Done | 完成 |
+| Save for offline / Saving / Saved (accessible names) | 保存到离线 / 正在保存 / 已保存 |
+| Vibration on / off (accessible names) | 开启震动 / 关闭震动 |
+
+Notes: 慢呼吸、颂钵、梵唱 are the common terms; confirm 梵唱 against the actual audio (if it is “嗡” chanting, 嗡声 is also fine). “Turning gently” refers to turning a baby in late pregnancy; confirm the Chinese program name with the content owner.
 
 ### Z3.5 Accessibility labels
 
