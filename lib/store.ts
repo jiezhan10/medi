@@ -32,12 +32,43 @@ export interface Planting {
   seconds: number;
 }
 
+/** One entry of "Recently used" (K13): what was started, and with which length. */
+export interface RecentItem {
+  kind: SessionKind;
+  /** Breathe exercise id, meditate program id, or sleep sound id. */
+  id: string;
+  minutes?: number;
+  at: string; // ISO
+}
+
+/**
+ * Remembered choices (K20). Saved when a session starts. They live inside Settings, so they are mirrored to the
+ * account like the other settings (lib/sync.ts) and follow the user across devices; without an account they stay in this browser.
+ * A missing value means "first time": the defaults in lib/choices.ts apply.
+ */
+export interface Choices {
+  /** Background music for guided programs (global). */
+  music?: string;
+  /** Length in minutes, remembered per program id. */
+  lengths?: Record<string, number>;
+  breathe?: { exercise: string; minutes: number };
+  /** Sleep timer in minutes, 0 = no limit. */
+  sleepTimer?: number;
+  sleepSound?: string;
+  /** Silent timer: length, interval bell and background sound. */
+  silent?: { minutes: number; interval: number; ambient: string };
+  recent?: RecentItem[];
+}
+
 export interface Settings {
   sound: boolean;
   haptics: boolean;
+  /** Guide voice (global). */
   voice: "f" | "m";
-  music: "none" | "ocean" | "tibetan" | "indian" | "mantra" | "flow" | "dawn" | "garden" | "night";
+  /** Not used any more: the music choice is in `choices.music`. Kept so older saved data still loads. */
+  music?: string;
   musicVolume: number;
+  choices?: Choices;
 }
 
 export interface LastGuided {
@@ -57,7 +88,7 @@ export interface State {
 const KEY = "nasma:v1";
 const LEGACY_KEY = "medi:v1";
 const CHANGE_EVENT = "medi:store";
-const EMPTY: State = { sessions: [], moods: [], plantings: [], settings: { sound: true, haptics: true, voice: "f", music: "flow", musicVolume: 0.5 } };
+const EMPTY: State = { sessions: [], moods: [], plantings: [], settings: { sound: true, haptics: true, voice: "f", musicVolume: 0.5, choices: {} } };
 
 let cache: State | null = null;
 
@@ -149,6 +180,20 @@ export function addPlanting(p: Omit<Planting, "id" | "at"> & { at?: string }): P
 export function setLastGuided(topic: string, minutes: number) {
   const s = read();
   write({ ...s, lastGuided: { topic, minutes, at: new Date().toISOString() } });
+}
+
+/** Save remembered choices. Call it when a session starts, not when a sheet closes (K20). */
+export function updateChoices(patch: (c: Choices) => Choices) {
+  const s = read();
+  const settings = { ...s.settings, choices: patch(s.settings.choices ?? {}) };
+  write({ ...s, settings });
+  syncer?.settings(settings);
+}
+
+/** Put a started session at the top of Recently used: the last 3 different sessions, newest first. */
+export function pushRecent(c: Choices, item: Omit<RecentItem, "at">): Choices {
+  const rest = (c.recent ?? []).filter((r) => !(r.kind === item.kind && r.id === item.id));
+  return { ...c, recent: [{ ...item, at: new Date().toISOString() }, ...rest].slice(0, 3) };
 }
 
 export function updateSettings(patch: Partial<Settings>) {

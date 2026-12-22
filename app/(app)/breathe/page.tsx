@@ -4,6 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BREATH_PATTERNS, formatClock, type BreathPattern } from "@/lib/content";
 import { keepScreenOn, playBell, playBreathCue, vibrate } from "@/lib/audio";
 import { addSession, updateSettings, useStore } from "@/lib/store";
+import { BREATHE_LENGTHS, rememberBreatheStart, resolveBreathe } from "@/lib/choices";
+import PageBar from "@/components/PageBar";
+import Icon from "@/components/Icon";
 import { useI18n } from "@/lib/i18n";
 import Flower from "@/components/Flower";
 import PlantFlow from "@/components/PlantFlow";
@@ -11,7 +14,6 @@ import SessionFrame, { PauseButton, ReplayIcon, SoundIcon, TimeBar } from "@/com
 import { BreathFlower, type SessionKind } from "@/components/SessionFlowers";
 import { HERO, partOfHour, type Part } from "@/lib/flowers";
 
-const DURATIONS = [1, 3, 5, 10];
 
 // Breath loop (spec 3.2): the flower scales between 0.84 (breathed out) and 1.05 (breathed in) with ease-in-out.
 const OUT_SCALE = 0.84;
@@ -36,8 +38,15 @@ function phaseAt(pattern: BreathPattern, elapsed: number) {
 export default function BreathePage() {
   const { t } = useI18n();
   const { settings } = useStore();
-  const [patternId, setPatternId] = useState(BREATH_PATTERNS[0].id);
-  const [minutes, setMinutes] = useState(3);
+  // Opens with the last exercise and length used. First time: Slow breath, 3 min (K14).
+  const saved = resolveBreathe(settings.choices);
+  const [pick, setPick] = useState<{ id?: string; minutes?: number }>({});
+  const patternId = pick.id ?? saved.exercise;
+  const minutes = pick.minutes ?? saved.minutes;
+  const setPatternId = (id: string) => setPick((p) => ({ ...p, id }));
+  const setMinutes = (m: number) => setPick((p) => ({ ...p, minutes: m }));
+  const [canVibrate, setCanVibrate] = useState(false); // the Vibration API is missing on iPhone browsers: the button is hidden there
+  const [ready, setReady] = useState(false);
   // The theme is decided by the clock when the session starts and stays for the whole session.
   const [theme, setTheme] = useState<Part | null>(null);
   const [part, setPart] = useState<Part>("morning");
@@ -64,7 +73,20 @@ export default function BreathePage() {
   useEffect(() => {
     setPart(partOfHour(new Date().getHours()));
     setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setCanVibrate(typeof navigator !== "undefined" && "vibrate" in navigator);
+    setReady(true);
   }, []);
+
+  // Recently used opens this screen with ?go=1: start at once with the remembered exercise and length.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!ready || autoStarted.current) return;
+    if (new URLSearchParams(window.location.search).get("go") === "1") {
+      autoStarted.current = true;
+      void start();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready]);
 
   // Clock: banked seconds plus the current running stretch, so pausing does not lose time.
   useEffect(() => {
@@ -100,6 +122,7 @@ export default function BreathePage() {
   useEffect(() => () => releaseWake.current(), []);
 
   async function start() {
+    rememberBreatheStart(patternId, minutes); // saved when the session starts (K20)
     setTheme(partOfHour(new Date().getHours()));
     reset();
     releaseWake.current = await keepScreenOn();
@@ -163,53 +186,55 @@ export default function BreathePage() {
       ? { transform: `scale(${frozen})`, transitionDuration: "0s" }
       : { transform: `scale(${anim.scale})`, transitionDuration: `${anim.dur}s` };
 
+  const soundOn = settings.sound;
+  const vibeOn = settings.haptics;
+
   return (
     <>
-      <h1>{t("Breathing")}</h1>
-      <p className="lead">{t("Pick an exercise and a length, and let the flower lead.")}</p>
+      <div className="pcol breathe-screen">
+        <PageBar
+          back="/practice/"
+          right={
+            <>
+              <button className={`pbar-btn ${soundOn ? "" : "off"}`} onClick={() => updateSettings({ sound: !soundOn })} aria-label={soundOn ? t("Sound off") : t("Sound on")}>
+                <Icon name={soundOn ? "sound-on" : "sound-off"} size={24} />
+              </button>
+              {canVibrate && (
+                <button className={`pbar-btn ${vibeOn ? "" : "off"}`} onClick={() => updateSettings({ haptics: !vibeOn })} aria-label={vibeOn ? t("Vibration off") : t("Vibration on")}>
+                  <Icon name={vibeOn ? "vibrate" : "vibrate-off"} size={24} />
+                </button>
+              )}
+            </>
+          }
+        />
+        <h1>{t("Breathe")}</h1>
+        <div className="breathe-flower" aria-hidden>
+          <Flower id={HERO[part]} height={250} />
+        </div>
 
-      <div className="breath-preview">
-        <Flower id={HERO[part]} height={150} stemless />
-        <b>{t(pattern.name)}</b>
-        <span className="muted">{t("{n} minutes", { n: minutes })}</span>
-        <button className="btn" onClick={start}>
+        <div className="pill-row" role="group" aria-label={t("Exercise")}>
+          {BREATH_PATTERNS.map((p) => (
+            <button key={p.id} className="pill" aria-pressed={p.id === patternId} onClick={() => setPatternId(p.id)}>
+              {t(p.name)}
+            </button>
+          ))}
+        </div>
+        <p className="pattern-line">{t(pattern.pattern)}</p>
+        <p className="purpose-line">{t(pattern.purpose)}</p>
+
+        <h2 className="label">{t("Length")}</h2>
+        <div className="chips-row" role="group" aria-label={t("Length")}>
+          {BREATHE_LENGTHS.map((m) => (
+            <button key={m} className="chip" aria-pressed={m === minutes} onClick={() => setMinutes(m)}>
+              {t("{n} min", { n: m })}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="start-bar">
+        <button className="btn big block" onClick={start}>
           {t("Start")}
         </button>
-      </div>
-
-      <h2>{t("Exercise")}</h2>
-      <div className="pattern-list">
-        {BREATH_PATTERNS.map((p) => (
-          <button key={p.id} className="pattern" aria-pressed={p.id === patternId} onClick={() => setPatternId(p.id)}>
-            <b>{t(p.name)}</b>
-            <span>{t(p.description)}</span>
-          </button>
-        ))}
-      </div>
-
-      <h2>{t("Length")}</h2>
-      <div className="chips">
-        {DURATIONS.map((m) => (
-          <button key={m} className="chip" aria-pressed={m === minutes} onClick={() => setMinutes(m)}>
-            {t("{n} min", { n: m })}
-          </button>
-        ))}
-      </div>
-
-      <h2>{t("Settings")}</h2>
-      <div className="card">
-        <div className="toggle-row">
-          <span>{t("Guide sound")}</span>
-          <button className="switch" role="switch" aria-checked={settings.sound} aria-label={t("Guide sound")} onClick={() => updateSettings({ sound: !settings.sound })} />
-        </div>
-        <div className="toggle-row">
-          <span>
-            {t("Vibration")}
-            <br />
-            <span className="small muted">{t("Android only")}</span>
-          </span>
-          <button className="switch" role="switch" aria-checked={settings.haptics} aria-label={t("Vibration")} onClick={() => updateSettings({ haptics: !settings.haptics })} />
-        </div>
       </div>
 
       {running && theme && (

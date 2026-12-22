@@ -27,11 +27,11 @@ export interface Topic {
 }
 
 const META: Record<TopicId, { image: string; tint: string; music: MusicId; isNew?: boolean }> = {
-  pregnancy: { image: "img/topic-pregnancy.webp", tint: "#f0bfc8", music: "ocean", isNew: true },
+  pregnancy: { image: "img/topic-pregnancy.webp", tint: "#f0bfc8", music: "flow", isNew: true },
   manifest: { image: "img/topic-manifest.webp", tint: "#f2c98f", music: "mantra", isNew: true },
-  calm: { image: "img/topic-calm.webp", tint: "#e9b7a0", music: "ocean" },
+  calm: { image: "img/topic-calm.webp", tint: "#e9b7a0", music: "flow" },
   body: { image: "img/topic-body.webp", tint: "#c6b9f2", music: "tibetan" },
-  sleep: { image: "img/topic-sleep.webp", tint: "#8f9ad8", music: "night" },
+  sleep: { image: "img/topic-sleep.webp", tint: "#8f9ad8", music: "tibetan" },
   focus: { image: "img/topic-focus.webp", tint: "#b4d4c8", music: "garden" },
 };
 
@@ -67,17 +67,13 @@ export function cues(t: TopicId, minutes: Minutes, voice: Voice): [number, numbe
 
 // ---------- background music (original pieces generated with Lyria) ----------
 
-export type MusicId = "ocean" | "tibetan" | "indian" | "mantra" | "flow" | "dawn" | "garden" | "night";
+export type MusicId = "tibetan" | "mantra" | "flow" | "garden";
 
 export const MUSIC: { id: MusicId; name: string; description: string; image: string }[] = [
-  { id: "ocean", name: "Ocean waves", description: "Soft waves and a warm pad", image: "img/music-ocean.webp" },
   { id: "tibetan", name: "Tibetan bowls", description: "Singing bowls and a distant gong", image: "img/music-tibetan.webp" },
-  { id: "indian", name: "Indian raga", description: "Tanpura, sitar and flute", image: "img/music-indian.webp" },
   { id: "mantra", name: "Mantra", description: "Om in deep voices", image: "img/music-mantra.webp" },
   { id: "flow", name: "Soft piano", description: "Slow chords and space", image: "img/card-breathe.webp" },
-  { id: "dawn", name: "Dawn", description: "Long, airy tones", image: "img/hero-day.webp" },
   { id: "garden", name: "Garden", description: "Gentle kalimba and marimba", image: "img/topic-focus.webp" },
-  { id: "night", name: "Night", description: "A deep, quiet drone for sleep", image: "img/topic-sleep.webp" },
 ];
 
 export const musicUrl = (id: MusicId) => asset(`audio/music/${id}.mp3`);

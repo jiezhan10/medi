@@ -8,9 +8,9 @@ A web app for breathing, meditation and sleep. The interface is in Chinese (defa
 
 - **Breathing:** 4 exercises (calming, box, 4-7-8, coherent) with a guiding circle, sound and vibration.
 - **Landing page** at the root URL, with the app itself under `/app/`.
-- **Guided meditation:** 5 topics (priming and manifesting, calm and stress, body scan, falling asleep, focus and morning), each in 5, 10, 15 and 20 minutes, with a female or male voice, synced captions and original background music.
-- **Silent timer:** opening and closing bells, interval bells, and music or a background sound.
-- **Sleep:** rain, sea, wind and brown noise, with a sleep timer. It keeps playing with the screen off, and can be controlled from the lock screen.
+- **Practice (Recently used, Breathe, Meditate, Sleep):** screens K13 to K22 of `docs/design-system.md`. Five breathing exercises; guided programs of 5, 10, 15 and 20 minutes with a female or male voice, synced captions and four background pieces; a Voice and music sheet; remembered choices (K20); eased audio fades (`lib/audio-fades.ts`). Program text, lengths and voices come from `lib/programs.ts`.
+- **Silent timer:** the program layout with length chips, a bell at the start and at the end.
+- **Sleep:** Falling asleep (a guided program), and Sleep sounds: rain, sea, wind, brown noise and four music pieces, with a sleep timer and a player that keeps playing when you go back. Screen-off playback and lock-screen controls: see `docs/practice-web-notes.md`.
 - **Progress:** day streak, minutes, a weekly chart, history and mood.
 - **Works offline** after the first visit.
 
@@ -34,7 +34,7 @@ Fieldnote is "practice that grows": a meditation app that keeps a field. The bra
 ## Content and assets
 
 - **Voice:** Gemini TTS (`gemini-2.5-pro-preview-tts`, voices Sulafat and Algieba). The scripts are in `content/guided.json`.
-- **Music:** 8 original pieces generated with Google's Lyria (ocean waves, Tibetan bowls, Indian raga, mantra, piano, dawn, garden, night), each stitched from 4 segments into a seamless loop.
+- **Music:** 4 original pieces generated with Google's Lyria (Tibetan bowls, mantra, piano, garden), each stitched from 4 segments into a seamless loop.
 - **Images:** Gemini 3 Pro Image, in `public/img`.
 - Nature sounds are still generated in the browser (Web Audio).
 - The raw files (one voice clip per sentence, music segments and original images) live in the `assets-raw` branch. To rebuild after a script change: `npm run audio -- <raw folder>`. The script stretches the silences so each meditation comes out at exactly its target length, and generates the timing file for the captions.

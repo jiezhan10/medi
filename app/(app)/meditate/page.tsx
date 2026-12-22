@@ -1,40 +1,61 @@
 "use client";
 
 import Link from "next/link";
-import { asset, DURATIONS, TOPICS } from "@/lib/guided";
+import { useEffect, useState } from "react";
+import FlowerHead from "@/components/FlowerHead";
+import Icon from "@/components/Icon";
+import PageBar from "@/components/PageBar";
+import { partOfHour, type Part } from "@/lib/flowers";
 import { useI18n } from "@/lib/i18n";
+import { LIST_PROGRAMS, program, SUGGESTED } from "@/lib/programs";
 
-export default function MeditateHub() {
-  const { t, lang } = useI18n();
+/** Meditate, level 2 (K15): a card that follows the hour, then five equal program rows. */
+export default function MeditatePage() {
+  const { t } = useI18n();
+  const [part, setPart] = useState<Part>("morning");
+  useEffect(() => setPart(partOfHour(new Date().getHours())), []);
+  const top = program(SUGGESTED[part])!;
+  const href = (id: string) => (id === "silent" ? "/meditate/timer/" : `/meditate/${id}/`);
+
   return (
-    <>
-      <p className="eyebrow">{t("Guided meditation")}</p>
-      <h1>{t("Slow down, breathe, come back to yourself")}</h1>
-      <p className="lead">{t("Five journeys in a soft voice, with original music underneath. Pick a length and begin.")}</p>
+    <div className="pcol">
+      <PageBar back="/practice/" />
+      <h1>{t("Meditate")}</h1>
+      <p className="lead">{t("Guided programs, or sit in silence.")}</p>
 
-      <div className="topic-list">
-        {TOPICS.map((x) => (
-          <Link key={x.id} href={`/meditate/${x.id}/`} className="topic-row">
-            <img src={asset(x.image)} alt="" loading="lazy" />
-            <div>
-              <b>{t(x.title)}</b>
-              <span>{t(x.subtitle)}</span>
-              <div className="durs">{t("{list} minutes · female or male voice", { list: DURATIONS.join(" · ") })}</div>
-            </div>
-          </Link>
-        ))}
-      </div>
-
-      <div className="section-head">
-        <h2>{t("No guidance")}</h2>
-      </div>
-      <Link href="/meditate/timer/" className="topic-row">
-        <img src={asset("img/card-timer.webp")} alt="" loading="lazy" />
-        <div>
-          <b>{t("Silent timer")}</b>
-          <span>{t("Silence, opening and closing bells, interval bells and music or a background sound of your choice.")}</span>
+      {/* No eyebrow text on this card, on purpose (K15). Tapping the card opens the program; Play starts it at the last length. */}
+      <div className="top-card">
+        <Link href={href(top.id)} className="top-card-link" aria-label={t(top.name)} />
+        <svg className="top-card-leaf" viewBox="0 0 100 100" aria-hidden>
+          <use href="#leaf" width={100} height={100} style={{ "--p": "var(--track)", "--c": "var(--line)" } as React.CSSProperties} />
+        </svg>
+        <div className="tc-text">
+          <h2>{t(top.name)}</h2>
+          <p>{t(top.line)}</p>
         </div>
-      </Link>
-    </>
+        <Link href={`${href(top.id)}?go=1`} className="tc-play" aria-label={`${t("Play")} ${t(top.name)}`}>
+          <Icon name="play" size={18} />
+        </Link>
+      </div>
+
+      <div className="list-head">
+        <h2 className="label">{t("Programs")}</h2>
+        <span>{t("5 to 20 min each")}</span>
+      </div>
+      <ul className="prog-list">
+        {LIST_PROGRAMS.map((p) => (
+          <li key={p.id}>
+            <Link href={href(p.id)} className="list-row">
+              <FlowerHead head={p.head[part]} part={part} size={44} />
+              <span className="lr-text">
+                <b>{t(p.name)}</b>
+                <small>{t(p.line)}</small>
+              </span>
+              <Icon name="chevron-right" size={20} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

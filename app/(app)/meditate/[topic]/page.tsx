@@ -1,21 +1,22 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { TOPICS, topic as findTopic } from "@/lib/guided";
-import TopicSession from "@/components/TopicSession";
+import { PROGRAMS, program } from "@/lib/programs";
+import ProgramScreen from "@/components/ProgramScreen";
 
 export const dynamicParams = false;
 
+// Every guided program has its own page: /meditate/body/, /meditate/sleep/ (Falling asleep) and so on. The silent timer is /meditate/timer/.
 export function generateStaticParams() {
-  return TOPICS.map((t) => ({ topic: t.id }));
+  return PROGRAMS.filter((p) => p.topic).map((p) => ({ topic: p.id }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ topic: string }> }): Promise<Metadata> {
-  const t = findTopic((await params).topic);
-  return { title: t ? `${t.title} | Fieldnote` : "Fieldnote", description: t?.subtitle };
+  const p = program((await params).topic);
+  return { title: p ? `${p.name} | Fieldnote` : "Fieldnote", description: p?.intro };
 }
 
 export default async function TopicPage({ params }: { params: Promise<{ topic: string }> }) {
-  const t = findTopic((await params).topic);
-  if (!t) notFound();
-  return <TopicSession topicId={t.id} />;
+  const p = program((await params).topic);
+  if (!p || !p.topic) notFound();
+  return <ProgramScreen programId={p.id} />;
 }

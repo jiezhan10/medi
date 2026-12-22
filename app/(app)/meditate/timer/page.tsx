@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { formatClock, SOUNDSCAPES } from "@/lib/content";
 import { keepScreenOn, playBell, setMediaSession, soundscapeUrl, type SoundscapeId } from "@/lib/audio";
-import { addSession } from "@/lib/store";
+import { addSession, updateChoices, useStore } from "@/lib/store";
 import { MUSIC, musicUrl } from "@/lib/guided";
 import PlantFlow from "@/components/PlantFlow";
 import { useI18n } from "@/lib/i18n";
@@ -19,6 +19,7 @@ type Status = "idle" | "running" | "paused" | "done";
 
 export default function MeditatePage() {
   const { t } = useI18n();
+  const saved = useStore().settings.choices?.silent;
   const [minutes, setMinutes] = useState(10);
   const [interval, setIntervalMin] = useState(0);
   const [ambient, setAmbient] = useState<SoundscapeId | `music:${string}` | "none">("music:flow");
@@ -74,7 +75,18 @@ export default function MeditatePage() {
     return a;
   }
 
+  // Remembered setup (K20): applied once when the stored value arrives, saved when the session starts.
+  const restored = useRef(false);
+  useEffect(() => {
+    if (restored.current || !saved) return;
+    restored.current = true;
+    if (DURATIONS.includes(saved.minutes)) setMinutes(saved.minutes);
+    if (INTERVALS.some((i) => i.value === saved.interval)) setIntervalMin(saved.interval);
+    setAmbient(saved.ambient as typeof ambient);
+  }, [saved]);
+
   async function start() {
+    updateChoices((c) => ({ ...c, silent: { minutes, interval, ambient } }));
     bankedRef.current = 0;
     lastBellRef.current = 0;
     resumedAtRef.current = performance.now();
