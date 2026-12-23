@@ -1,0 +1,58 @@
+/* You (board G15, proposal B). Only "You" is large; section headings are 20 px. */
+.you {
+  display: flex;
+  flex-direction: column;
+  /* Privacy sits at the bottom of the screen: the viewport minus the top 60 and the tab bar area. */
+  min-height: calc(100dvh - 60px - 112px - env(safe-area-inset-bottom));
+}
+.you h1 { font-size: 2.125rem; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 10px; }
+.you h2 { font-size: 1.25rem; line-height: 1.1; letter-spacing: -0.02em; margin: 30px 0 10px; }
+:lang(zh-Hans) .you h1 { line-height: 1.41; letter-spacing: 0; }
+:lang(zh-Hans) .you h2 { line-height: 1.4; letter-spacing: 0; }
+
+/* One quiet line: the mood flower, then "Today felt Bright · Dec 23". No card, no heading. */
+.you-mood { display: flex; align-items: center; gap: 10px; margin: -2px 0 -6px; font-size: 0.875rem; color: var(--muted); }
+.you-mood b { color: var(--text); font-weight: 600; }
+.you-mood .mood-dot { flex: none; }
+
+.you-card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+.you-progress { display: flex; align-items: center; justify-content: space-between; }
+.you-progress b { display: block; font-size: 1rem; font-weight: 500; }
+.you-progress small { display: block; font-size: 0.8125rem; color: var(--muted); margin-top: 3px; }
+.you-progress:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.you-card .toggle-row { padding: 12px 0; }
+.you-card .toggle-row:first-child { padding-top: 0; }
+.you-card .toggle-row:last-child { padding-bottom: 0; }
+
+/* Focus ring on the language switch: a soft ink ring, not the browser's blue. */
+.lang-seg button:focus-visible { outline: 2px solid color-mix(in srgb, var(--text) 55%, transparent); outline-offset: 2px; }
+
+.you-privacy { margin-top: auto; padding-top: 30px; }
+.you-privacy p { margin: 0 0 12px; font-size: 0.8125rem; color: var(--muted); }
+.you-delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.you-delete:focus-visible { outline: 2px solid color-mix(in srgb, var(--text) 55%, transparent); outline-offset: 3px; border-radius: 4px; }
+
+.you-confirm-text { margin: 0 0 18px; color: var(--text); }
+.you-confirm-actions { display: grid; gap: 10px; }

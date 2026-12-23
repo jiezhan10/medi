@@ -1,39 +1,52 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import MoodDot from "@/components/MoodDot";
 import LangSwitcher from "@/components/LangSwitcher";
 import Icon from "@/components/Icon";
+import Sheet from "@/components/Sheet";
 import { moodDef } from "@/lib/flowers";
-import { clearAll, updateSettings, useStore } from "@/lib/store";
+import { clearAll, dayKey, updateSettings, useStore } from "@/lib/store";
 import { useI18n } from "@/lib/i18n";
 import { REQUIRE_LOGIN } from "@/lib/brand";
 
+// You (board G15, proposal B): title, one quiet mood line, Your practice, Sound and haptics, Language, Privacy at the bottom.
 export default function YouPage() {
   const { t, locale } = useI18n();
   const { moods, settings, sessions, plantings } = useStore();
+  const [confirm, setConfirm] = useState(false);
   const day = (iso: string) => new Date(iso).toLocaleDateString(locale, { month: "short", day: "numeric" });
+
+  // The mood of the last session only. Read only, no history. Hidden when no mood was ever picked.
+  const last = moods[0];
+  const lastDef = last ? moodDef(last.mood) : null;
+  const isToday = last ? dayKey(new Date(last.at)) === dayKey(new Date()) : false;
+
   return (
-    <>
+    <div className="you">
       <h1>{t("You")}</h1>
 
-      <h2>{t("Mood record")}</h2>
-      <p className="small muted" style={{ marginTop: 0 }}>{t("Read only. It was how the day felt.")}</p>
-      {moods.length === 0 ? (
-        <p className="muted">{t("Nothing here yet. After a session you can say how you feel.")}</p>
-      ) : (
-        <ul className="row-list mood-record">
-          {moods.slice(0, 14).map((m) => (
-            <li key={m.id} className="row-link static">
-              <MoodDot color={moodDef(m.mood).color} size={26} />
-              <span><b>{t(moodDef(m.mood).name)}</b><small>{day(m.at)}</small></span>
-            </li>
-          ))}
-        </ul>
+      {last && lastDef && (
+        <p className="you-mood">
+          <MoodDot color={lastDef.color} size={20} />
+          <span>
+            {t(isToday ? "Today felt" : "Last felt")} <b>{t(lastDef.name)}</b> · {day(last.at)}
+          </span>
+        </p>
       )}
 
+      <h2>{t("Your practice")}</h2>
+      <Link href="/progress/" className="you-card you-progress">
+        <span>
+          <b>{t("Progress")}</b>
+          <small>{t("Minutes, weekly chart and history")}</small>
+        </span>
+        <Icon name="chevron-right" size={20} />
+      </Link>
+
       <h2>{t("Sound and haptics")}</h2>
-      <div className="card">
+      <div className="you-card">
         <div className="toggle-row">
           <span>{t("Guide sound")}</span>
           <button className="switch" role="switch" aria-checked={settings.sound} aria-label={t("Guide sound")} onClick={() => updateSettings({ sound: !settings.sound })} />
@@ -51,12 +64,6 @@ export default function YouPage() {
       <h2>{t("Language")}</h2>
       <LangSwitcher />
 
-      <h2>{t("Your practice")}</h2>
-      <Link href="/progress/" className="row-link">
-        <span><b>{t("Progress")}</b><small>{t("Minutes, weekly chart and history")}</small></span>
-        <Icon name="chevron-right" size={20} />
-      </Link>
-
       {REQUIRE_LOGIN && (
         <>
           <h2>{t("Account and privacy")}</h2>
@@ -67,18 +74,35 @@ export default function YouPage() {
         </>
       )}
 
-      <h2>{t("Privacy")}</h2>
-      <p className="small muted" style={{ marginTop: 0 }}>{t("Your field and mood stay on this device.")}</p>
-      {sessions.length + moods.length + plantings.length > 0 && (
-        <button
-          className="btn secondary block"
-          onClick={() => {
-            if (window.confirm(t("Delete all history from this device?"))) clearAll();
-          }}
-        >
-          {t("Delete history from this device")}
-        </button>
-      )}
-    </>
+      <div className="you-privacy">
+        <p>{t("Your field and mood stay on this device.")}</p>
+        {sessions.length + moods.length + plantings.length > 0 && (
+          <button className="you-delete" onClick={() => setConfirm(true)}>
+            {/* The icon set has no bin, so the board's small line bin is drawn here. */}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
+            </svg>
+            {t("Delete history from this device")}
+          </button>
+        )}
+      </div>
+
+      <Sheet open={confirm} onClose={() => setConfirm(false)} title={t("Delete history")}>
+        <p className="you-confirm-text">{t("Delete all flowers and moods from this device? This can't be undone.")}</p>
+        <div className="you-confirm-actions">
+          {/* Cancel comes first, so it is the focused, default action. */}
+          <button className="btn block" onClick={() => setConfirm(false)}>{t("Cancel")}</button>
+          <button
+            className="btn secondary block"
+            onClick={() => {
+              clearAll();
+              setConfirm(false);
+            }}
+          >
+            {t("Delete")}
+          </button>
+        </div>
+      </Sheet>
+    </div>
   );
 }

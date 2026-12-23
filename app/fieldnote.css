@@ -71,103 +71,6 @@
   gap: 8px;
 }
 
-/* ---------- Today ---------- */
-.today .greet {
-  margin-top: 8px;
-}
-
-.hero-card {
-  background: var(--card);
-  border-radius: var(--radius-sheet);
-  overflow: hidden;
-  margin-top: 18px;
-}
-
-
-
-.bq {
-  position: absolute;
-  bottom: -8px;
-  width: 24cqw;
-}
-
-.bq0 { left: 6cqw; transform: scale(1.12); transform-origin: bottom; }
-.bq1 { left: 28cqw; }
-.bq2 { left: 50cqw; transform: scale(1.05); transform-origin: bottom; }
-.bq3 { left: 72cqw; }
-
-.hero-card-body {
-  padding: 18px 20px 22px;
-}
-
-.hero-card-body h2 {
-  font-size: 1.9rem;
-  margin: 4px 0 14px;
-  line-height: 1.1;
-}
-
-.btn.begin {
-  min-height: 48px;
-  padding: 0 28px;
-}
-
-.later-head {
-  margin: 26px 0 10px;
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 1rem;
-}
-
-.later-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.later {
-  display: flex;
-  align-items: flex-end;
-  min-height: 64px;
-  padding: 10px 12px;
-  border-radius: var(--radius);
-  text-decoration: none;
-  font-size: 0.9rem;
-  color: var(--text);
-  background: var(--card);
-}
-
-.later1 { background: color-mix(in srgb, var(--hill) 85%, var(--text)); }
-.later2 { background: var(--text); color: var(--bg); }
-
-.week-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 22px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-
-.week-dots {
-  display: inline-flex;
-  gap: 8px;
-}
-
-.wd {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  border: 1px solid transparent;
-}
-
-.wd.planted { background: var(--card); border-color: var(--line); }
-.wd.past { border-color: var(--line); }
-.wd.wd-today { border: 1.5px dashed var(--text); }
-.wd.future { border: 1px dashed var(--line); opacity: 0.5; }
-
 /* ---------- the field ---------- */
 .field {
   position: relative;
@@ -639,83 +542,6 @@ button.field-flower {
   margin-top: 10px;
 }
 
-/* ---------- Today hero meadow (spec 12) ---------- */
-.hero-card {
-  container-type: inline-size;
-  border-radius: var(--radius-sheet);
-}
-
-.meadow {
-  position: relative;
-  height: calc(190 / 342 * 100cqw);
-  overflow: hidden;
-}
-
-.mf {
-  position: absolute;
-  bottom: 0;
-  transform-origin: 50% 100%;
-  display: block;
-}
-
-.mf .flower {
-  width: 100%;
-  height: 100%;
-}
-
-.leaf-l,
-.leaf-r {
-  position: absolute;
-  z-index: 3;
-}
-
-.leaf-l svg,
-.leaf-r svg {
-  width: 100%;
-  height: 100%;
-}
-
-.leaf-l {
-  left: calc(-10 / 342 * 100cqw);
-  top: calc(122 / 342 * 100cqw);
-  width: calc(120 / 342 * 100cqw);
-  height: calc(75 / 342 * 100cqw);
-  transform: rotate(-18deg);
-}
-
-.leaf-r {
-  left: calc(262 / 342 * 100cqw);
-  top: calc(132 / 342 * 100cqw);
-  width: calc(104 / 342 * 100cqw);
-  height: calc(65 / 342 * 100cqw);
-  transform: rotate(200deg);
-}
-
-.hero-card-body {
-  padding: 8px 20px 22px;
-  position: relative;
-  z-index: 4;
-}
-
-.hero-card-body h2 {
-  font-size: 1.75rem;
-  margin: 6px 0 14px;
-  line-height: 1.1;
-}
-
-.hero-card-body .eyebrow {
-  font-weight: 500;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  margin: 0;
-}
-
-.btn.begin {
-  min-height: 42px;
-  padding: 0 28px;
-  font-size: 0.95rem;
-}
-
 /* ---------- session screens: breath and meditation (spec 2) ---------- */
 .session {
   position: fixed;
@@ -1093,7 +919,7 @@ button.field-flower {
   line-height: 1.65; /* body 16 / 26 */
 }
 
-:lang(zh-Hans) :is(h1, h2, h3, .hero-card-body h2, .session-instruction, .session-title, .hero-copy .greet) {
+:lang(zh-Hans) :is(h1, h2, h3, .session-instruction, .session-title, .hero-copy .greet) {
   letter-spacing: 0;
   text-wrap: balance;
 }
@@ -1102,8 +928,6 @@ button.field-flower {
 :lang(zh-Hans) h1 { font-size: 2.125rem; line-height: 1.41; font-weight: 300; } /* title 34 / 48 */
 :lang(zh-Hans) h2,
 :lang(zh-Hans) .section-head h2 { font-size: 1.5rem; line-height: 1.42; font-weight: 300; } /* heading 24 / 34 */
-:lang(zh-Hans) .today h1 { font-size: 1.75rem; line-height: 1.36; } /* home headline 28 / 38 */
-:lang(zh-Hans) .hero-card-body h2 { font-size: 1.625rem; line-height: 1.38; } /* hero card title 26 / 36 */
 :lang(zh-Hans) .session-instruction { font-size: 2.5rem; line-height: 1.3; letter-spacing: 0.04em; } /* 吸气 / 呼气 40 / 52 */
 :lang(zh-Hans) .session-title { font-size: 2.25rem; line-height: 1.33; } /* meditation title 36 / 48 */
 :lang(zh-Hans) .plant-in h1,
@@ -1184,111 +1008,6 @@ button.field-flower {
   padding: max(60px, calc(env(safe-area-inset-top) + 16px)) 24px calc(88px + env(safe-area-inset-bottom) + 24px);
 }
 
-/* Home: greeting at 58, headline at 96, hero card at 200 (364 high), later label at 592, tiles at 620, week row at 708. */
-.content:has(> .today) {
-  padding-top: 0;
-  padding-inline: 0;
-}
-
-.today {
-  padding-top: max(58px, calc(env(safe-area-inset-top) + 12px));
-}
-
-.today .greet {
-  margin: 0;
-  padding-inline: 28px;
-  font-size: 1.75rem;
-  line-height: 38px;
-  height: 38px;
-}
-
-.today h1 {
-  margin: 0;
-  padding: 0 40px 0 28px;
-  height: 104px; /* 96 to 200: the card stays at 200 whether the headline takes one line or two */
-  font-size: 2rem;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-:lang(zh-Hans) .today h1 { font-size: 1.75rem; line-height: 38px; letter-spacing: 0; }
-
-.today .hero-card {
-  margin: 0 24px;
-  height: auto;
-  min-height: 364px; /* 364 at the 390 phone; on a wider screen the meadow grows and the card grows with it, never crops */
-  border-radius: 28px;
-  overflow: visible;
-}
-
-.today .meadow {
-  border-radius: 28px 28px 0 0;
-}
-
-.today .hero-card-body {
-  padding: 26px 24px 12px; /* eyebrow at card y 216; 12 below Begin, as drawn */
-}
-
-.today .hero-card-body .eyebrow {
-  height: 16px;
-  line-height: 16px;
-  margin: 0 0 8px; /* title at 240 */
-}
-
-.today .hero-card-body h2 {
-  margin: 0 0 8px; /* Begin at 310 */
-  height: 62px; /* room for two lines, so Begin always sits at 310 */
-  max-width: 60%;
-  text-wrap: balance;
-  font-size: 1.75rem;
-  line-height: 1.1;
-}
-
-:lang(zh-Hans) .today .hero-card-body h2 { font-size: 1.625rem; line-height: 31px; max-width: 80%; }
-
-.today .btn.begin {
-  min-height: 42px;
-  height: 42px;
-  border-radius: 22px;
-  padding: 0 28px;
-  font-size: 0.9375rem;
-}
-
-.today .later-head {
-  margin: 28px 0 8px; /* card ends 564, label at 592 */
-  padding-inline: 28px;
-  font-size: 0.9375rem;
-  line-height: 20px;
-}
-
-.today .later-row {
-  margin-inline: 24px;
-  gap: 10px;
-}
-
-.today .later {
-  height: 64px;
-  min-height: 64px;
-  padding: 0 0 12px 12px;
-  border-radius: 16px;
-  font-size: 0.875rem;
-}
-
-.today .week-row {
-  margin: 24px 28px 0; /* tiles end 684, row at 708 */
-  padding: 0;
-  height: 26px;
-  border-top: 0;
-}
-
-.today .week-row .small { font-size: 0.8125rem; }
-.today .week-dots { gap: 6px; }
-
-.today .footer-note {
-  margin: 40px 28px 0;
-}
-
 /* Tab bar (K3): 88 high with the 1 px top border, 12 px above the icons, icon 24 over a 12 px label, 4 apart.
    Active: ink, label 600. Inactive: soft ink. */
 :root { --nav-h: 87px; }
@@ -1302,7 +1021,6 @@ button.field-flower {
 }
 .bottom-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
 
-.wd { flex: none; }
 
 /* Icons (T5): inherit the text colour; the check on a selected picker tile is a 22 px ink circle, 10 px in from the corner. */
 .flower-opt { position: relative; }

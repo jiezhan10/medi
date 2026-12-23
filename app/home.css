@@ -1,0 +1,204 @@
+/* Home (Today), design system K4 and section 12. Replaces the old hero card.
+   Everything on the picture is placed in px of the 390 x 844 design and scaled with the column width:
+   --u is one design px. The column is at most 390 wide and centred (wide screens are not designed). */
+
+.content:has(> .home) { padding: 0; }
+/* The hill and the sun run past the 390 column, so the page clips sideways instead of the column. */
+html:has(.home), body:has(.home) { overflow-x: clip; }
+.content:has(> .home) { overflow-x: clip; }
+
+.home {
+  --u: calc(100cqw / 390);
+  --safe: max(0px, calc(env(safe-area-inset-top) - 46px));
+  position: relative;
+  container-type: inline-size;
+  max-width: 390px;
+  margin: 0 auto;
+  padding-top: var(--safe);
+  padding-bottom: calc(88px + env(safe-area-inset-bottom) + 16px);
+  /* Nothing of the look shows until the hour is known, so a night visitor never sees a flash of honey. */
+  visibility: hidden;
+}
+.home[data-ready="true"] { visibility: visible; }
+
+/* ---- backdrop: sun or moon, stars, meadow, hill ---- */
+.home-bg {
+  position: absolute;
+  inset: var(--safe) 0 0;
+  pointer-events: none;
+}
+.home-bg > * { position: absolute; display: block; }
+
+.home-sun { border-radius: 50%; }
+.home-sun.halo { opacity: 0.4; }
+.home-star { border-radius: 50%; background: #f5f2ea; }
+.home-moon { overflow: visible; }
+
+.home-flower {
+  transform-origin: 50% 100%;
+  transform: rotate(var(--r)) scaleX(var(--f));
+  animation: home-sway var(--sd) ease-in-out var(--sl) infinite alternate;
+}
+.home-flower svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* Wind: a slow lean around the bottom centre of the stem, 3.2 to 5.5 degrees, offset from left to right. */
+@keyframes home-sway {
+  0% { transform: rotate(calc(var(--r) - var(--sa) * 0.6)) scaleX(var(--f)); }
+  100% { transform: rotate(calc(var(--r) + var(--sa))) scaleX(var(--f)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-flower { animation: none; }
+}
+
+.home-hill {
+  /* 470 wide at left -40 on the 390 phone; on a wider screen it spans the whole width, so no edge shows. */
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(calc(var(--u) * 470), 100vw);
+  top: calc(var(--u) * 388);
+  bottom: 0;
+  border-radius: 50% 50% 0 0 / 70px 70px 0 0;
+  background: var(--hill);
+}
+
+/* ---- text and controls ---- */
+.home-stage {
+  position: relative;
+  height: calc(var(--u) * 730);
+}
+.home-stage > * { position: absolute; margin: 0; }
+
+.home-greet {
+  left: 24px;
+  top: calc(var(--u) * 58);
+  font-size: 1.75rem;
+  line-height: 38px;
+  color: var(--muted);
+}
+.home-title {
+  left: 24px;
+  right: calc(var(--u) * 110);
+  top: calc(var(--u) * 96);
+  font-size: 2.125rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 300;
+  color: var(--text);
+}
+:lang(zh-Hans) .home-title { font-size: 1.75rem; line-height: 38px; letter-spacing: 0; }
+
+.home .home-eyebrow {
+  left: 24px;
+  right: 24px;
+  top: calc(var(--u) * 434);
+  height: 16px;
+  line-height: 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text);
+  white-space: nowrap;
+}
+:lang(zh-Hans) .home .home-eyebrow { text-transform: none; letter-spacing: 0.08em; }
+
+.home .home-begin {
+  left: 24px;
+  right: 24px;
+  top: calc(var(--u) * 456);
+  height: 50px;
+  min-height: 50px;
+  border-radius: 25px;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+:lang(zh-Hans) .home .home-begin { letter-spacing: 0.02em; }
+
+.home-later {
+  left: 24px;
+  top: calc(var(--u) * 518);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--text);
+}
+
+.home-cards {
+  left: 24px;
+  right: 24px;
+  top: calc(var(--u) * 546);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--u) * 21);
+}
+.home-card {
+  aspect-ratio: 1;
+  border-radius: 20px;
+  padding: 11px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+.home-card svg { display: block; width: 30px; height: 30px; overflow: visible; }
+.home-card b { display: block; font-size: 0.875rem; line-height: 18px; font-weight: 500; }
+.home-card small { display: block; font-size: 0.75rem; line-height: 16px; color: var(--muted); }
+
+.home-divider {
+  left: 24px;
+  right: 24px;
+  top: calc(var(--u) * 670);
+  height: 1px;
+  background: var(--wk-soft);
+  opacity: 0.22;
+}
+
+/* "This week" colours (board G14): ink and soft text of the scene, written out so the strip matches the board exactly. */
+.home[data-look="honey"] { --wk-ink: #3a2336; --wk-soft: #5a2a45; }
+.home[data-look="sage"] { --wk-ink: #2b3224; --wk-soft: #3f5230; }
+.home[data-look="night"] { --wk-ink: #f5f2ea; --wk-soft: #a9b1e3; }
+
+/* "This week" (board G14). Divider at 670, strip at 686: a 28 px ring and an 11 px weekday letter 5 px below, 10 apart.
+   Planted: card-coloured circle with a 20 px flower. Today: 1.5 px ink ring (kept after planting) and a bold letter.
+   Future: dashed ring at .7. Past without a flower: a faint 1 px ring (4a), no alarm. */
+.home-week {
+  left: 24px;
+  right: 24px;
+  top: calc(var(--u) * 686);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.home-week > span { width: 70px; font-size: 0.8125rem; line-height: 18px; color: var(--wk-soft); }
+.home-days { display: flex; gap: 10px; }
+.home-day { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.home-day > i {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.home-day > i svg { width: 20px; height: 20px; display: block; overflow: visible; }
+.home-day u { text-decoration: none; font-size: 0.6875rem; line-height: 13px; font-weight: 400; color: var(--wk-soft); }
+.home-day.planted > i { background: var(--card); }
+.home-day.today > i { border: 1.5px solid var(--wk-ink); }
+.home-day.today.planted > i { border: 0; box-shadow: 0 0 0 1.5px var(--wk-ink); }
+.home-day.today u { font-weight: 600; color: var(--wk-ink); }
+.home-day.future > i { border: 1.5px dashed var(--wk-soft); opacity: 0.42; }
+.home-day.past > i { border: 1px solid var(--wk-soft); opacity: 0.26; }
+.home-day.planted.past > i { border: 0; opacity: 1; }
+
+/* Planting moment: the flower grows from 84% to 100% in today's ring in about 0.4 s. */
+@keyframes home-grow { from { transform: scale(0.84); } to { transform: scale(1); } }
+.home-day.fresh > i svg { animation: home-grow 0.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .home-day.fresh > i svg { animation: none; } }
+
+/* The disclaimer is not part of the designed screen: it sits far enough down that the first screen never shows it. */
+.home .footer-note { position: relative; margin: 48px 24px 0; }

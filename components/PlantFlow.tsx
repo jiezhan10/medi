@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import Flower from "./Flower";
 import FieldView, { clampSpot, randomSpot } from "./FieldView";
 import { flowersFor, MOODS, partOfHour, randomFlower, flowerById, type FlowerId } from "@/lib/flowers";
@@ -13,7 +14,7 @@ type Step = "choose" | "mood" | "place" | "done";
 
 /**
  * After a finished session: choose a flower, say how you feel (optional), plant it in the field.
- * One finished session plants exactly one flower. Closing the screen or tapping "Not now" plants a random
+ * One finished session plants exactly one flower, then you land on the field. Closing the screen or tapping "Not now" plants a random
  * one of the four for the hour, so nothing is lost.
  */
 export default function PlantFlow({
@@ -28,6 +29,7 @@ export default function PlantFlow({
   onDone: () => void;
 }) {
   const { t } = useI18n();
+  const router = useRouter();
   const { plantings } = useStore();
   // The hour the session ends decides which four flowers are offered.
   const part = useMemo(() => partOfHour(new Date().getHours()), []);
@@ -53,7 +55,11 @@ export default function PlantFlow({
     if (mood !== null) addMood(mood as 1 | 2 | 3 | 4 | 5);
     setGrown(id);
     setStep("done");
-    window.setTimeout(onDone, 1700);
+    // After the flower has grown, close the player and land on the field, where the new flower stands.
+    window.setTimeout(() => {
+      onDone();
+      router.push("/field/");
+    }, 1700);
   }
 
   function plantRandom() {
