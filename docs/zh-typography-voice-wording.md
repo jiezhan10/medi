@@ -175,7 +175,7 @@ Use common names. **Poppy is 虞美人, not 罂粟** (familiar flower name, avoi
 | Lavender | 薰衣草 |
 | Moon lily | 月百合 |
 
-Per time of day (same as English): 早晨 虞美人 · 矢车菊 · 银莲花 · 蜀葵; 正午 香豌豆 · 松虫草 · 蜀葵 · 百合; 夜晚 鸢尾 · 薰衣草 · 月百合 · 松虫草.
+Per time of day (same as English, after the 22 Dec swap): 早晨 香豌豆 · 松虫草 · 蜀葵 · 百合; 正午 虞美人 · 矢车菊 · 银莲花 · 蜀葵; 夜晚 鸢尾 · 薰衣草 · 月百合 · 松虫草.
 
 ## 3.3 String table (EN → 简体中文)
 
@@ -200,8 +200,8 @@ Per time of day (same as English): 早晨 虞美人 · 矢车菊 · 银莲花 ·
 
 | English | 简体中文 |
 |---|---|
-| Open like a poppy | 像虞美人一样绽开 |
 | Grow like a sweet pea | 像香豌豆一样生长 |
+| Open like a poppy | 像虞美人一样绽开 |
 | Close like an iris | 像鸢尾一样收拢 |
 | Breathe in / Breathe out | 吸气 / 呼气 |
 | four slow counts | 慢慢数四拍 |
@@ -283,7 +283,7 @@ For the Practice screens (boards E8 to E11, design system K12 to K24). Same voic
 | Breathe | 呼吸 |
 | Meditate | 冥想 |
 | Sleep | 睡眠 |
-| 4 breathing exercises (see open point 7 in K23) | 4 种呼吸练习 |
+| 5 breathing exercises | 5 种呼吸练习 |
 | 5 guided programs | 5 个引导课程 |
 | Falling asleep, or sounds | 入睡引导，或只听声音 |
 | Slow breath | 慢呼吸 |

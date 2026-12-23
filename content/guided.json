@@ -3,7 +3,7 @@
   "topics": [
     {
       "id": "calm",
-      "title": "放松与释放压力",
+      "title": "平静与减压",
       "subtitle": "放慢脚步，释放紧张，回到自己",
       "phrases": [
         {
@@ -262,7 +262,7 @@
     },
     {
       "id": "sleep",
-      "title": "入睡",
+      "title": "入睡引导",
       "subtitle": "放下这一天，慢慢沉入深度睡眠",
       "endsInSleep": true,
       "phrases": [
@@ -350,7 +350,7 @@
     },
     {
       "id": "focus",
-      "title": "专注与清晨开场",
+      "title": "专注与晨间开启",
       "subtitle": "清醒、专注、当下地开启一天",
       "phrases": [
         {
@@ -447,7 +447,7 @@
     },
     {
       "id": "manifest",
-      "title": "启动与显化",
+      "title": "唤醒与显化",
       "subtitle": "准备好心神，想象你想要的，现在就去感受它",
       "phrases": [
         {
@@ -579,7 +579,7 @@
     },
     {
       "id": "pregnancy",
-      "title": "温柔转身，与爱同行",
+      "title": "轻轻转身",
       "subtitle": "孕晚期正念与显化冥想",
       "phrases": [
         {

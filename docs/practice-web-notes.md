@@ -4,7 +4,7 @@ Written while building K13 to K22. Items marked **test on a device** could not b
 
 | Wish | Android Chrome | iPhone Safari / home-screen app | What the app does |
 |---|---|---|---|
-| Plays with the screen off | Yes | Yes for `<audio>` started by a tap. **Test on a device:** the fades route each `<audio>` through a Web Audio GainNode; if iOS stops it when the screen locks, set `USE_WEB_AUDIO_GAIN = false` in `lib/audio-fades.ts` (sound then plays, but fades do not work on iPhone because `audio.volume` is read-only there) | One `<audio>` element per sound, Media Session for lock-screen play and pause |
+| Plays with the screen off | Yes | **Tested on an iPhone (23 Dec 2026): audio routed through a Web Audio GainNode stops when the screen locks.** So on iOS `USE_WEB_AUDIO_GAIN` is off (`isIOS()` in `lib/audio-fades.ts`) and plain `<audio>` plays. Cost: `audio.volume` is read-only on iPhone, so there are no fades and the music slider does nothing there. A real fix needs fades baked into the audio files | One `<audio>` element per sound, Media Session for lock-screen play and pause |
 | Sleep timer with the screen off | Yes | Timers can freeze when the page is not active. The final 20 s fade is scheduled on the audio clock, so it still runs; the stop itself needs the page to wake once | `lib/sleep-player.ts` |
 | Fade (not linear) | Yes | Only through Web Audio gain (see above) | `lib/fader.ts`, times in `lib/audio-fades.ts` |
 | Vibration | Yes | **No**: the Vibration API does not exist on any iPhone browser | The vibration button is hidden when `navigator.vibrate` is missing |

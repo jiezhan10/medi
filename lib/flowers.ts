@@ -1,3 +1,5 @@
+import { SCENES, SCENE_OF_PART, sceneOfPart } from "./scenes";
+
 // The twelve flowers of Fieldnote: four for each time of day. The first of each hour is its default.
 // Colour tells you the time of day, so the hour a session ends decides which four are offered.
 
@@ -16,14 +18,16 @@ export interface FlowerDef {
 }
 
 export const FLOWERS: FlowerDef[] = [
-  { id: "poppy", name: "Poppy", part: "morning" },
-  { id: "cornflower", name: "Cornflower", part: "morning" },
-  { id: "anemone", name: "Anemone", part: "morning" },
-  { id: "hollyhock-m", name: "Hollyhock", part: "morning" },
-  { id: "sweetpea", name: "Sweet pea", part: "noon" },
-  { id: "scabious-n", name: "Scabious", part: "noon" },
-  { id: "hollyhock-n", name: "Hollyhock", part: "noon" },
-  { id: "lily", name: "Lily", part: "noon" },
+  // Morning (honey scene): Sweet pea family.
+  { id: "sweetpea", name: "Sweet pea", part: "morning" },
+  { id: "scabious-n", name: "Scabious", part: "morning" },
+  { id: "hollyhock-n", name: "Hollyhock", part: "morning" },
+  { id: "lily", name: "Lily", part: "morning" },
+  // Noon (sage scene): Poppy family.
+  { id: "poppy", name: "Poppy", part: "noon" },
+  { id: "cornflower", name: "Cornflower", part: "noon" },
+  { id: "anemone", name: "Anemone", part: "noon" },
+  { id: "hollyhock-m", name: "Hollyhock", part: "noon" },
   { id: "iris", name: "Iris", part: "night" },
   { id: "lavender", name: "Lavender", part: "night" },
   { id: "moonlily", name: "Moon lily", part: "night" },
@@ -32,15 +36,10 @@ export const FLOWERS: FlowerDef[] = [
 
 export const PART_LABEL: Record<Part, string> = { morning: "Morning", noon: "Noon", night: "Night" };
 
-/** Morning 6:00 to 11:00, noon 11:00 to 17:00, night 17:00 to 6:00. */
-export function partOfHour(hour: number): Part {
-  if (hour >= 6 && hour < 11) return "morning";
-  if (hour >= 11 && hour < 17) return "noon";
-  return "night";
-}
+export { partOfHour } from "./scenes";
 
 export function flowersFor(part: Part): FlowerDef[] {
-  return FLOWERS.filter((f) => f.part === part);
+  return sceneOfPart(part).family.map(flowerById);
 }
 
 export function flowerById(id: string): FlowerDef {
@@ -99,5 +98,9 @@ export const ART: Record<FlowerId, FlowerArt> = {
   "scabious-e": { symbol: "scab", vars: { "--p": "#A9B1E3", "--c": "#EBD27A" }, stem: "#7C9A78" },
 };
 
-/** The default (first) flower of each hour: poppy, sweet pea, iris. */
-export const HERO: Record<Part, FlowerId> = { morning: "poppy", noon: "sweetpea", night: "iris" };
+/** The default (first) flower of each hour: sweet pea (morning), poppy (noon), iris (night). Comes from the scene bundles. */
+export const HERO: Record<Part, FlowerId> = {
+  morning: SCENES[SCENE_OF_PART.morning].hero,
+  noon: SCENES[SCENE_OF_PART.noon].hero,
+  night: SCENES[SCENE_OF_PART.night].hero,
+};

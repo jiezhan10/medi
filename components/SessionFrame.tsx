@@ -2,6 +2,7 @@
 
 import { useI18n } from "@/lib/i18n";
 import type { Part } from "@/lib/flowers";
+import { sceneOfPart } from "@/lib/scenes";
 import Icon from "./Icon";
 
 // The frame shared by the breath and meditation screens: close button, hand label, sun or moon (stars at night),
@@ -25,7 +26,7 @@ export default function SessionFrame({
 }) {
   const { t } = useI18n();
   return (
-    <div className="session" data-theme={theme} role="dialog" aria-modal="true" aria-label={label}>
+    <div className="session" data-theme={sceneOfPart(theme).theme} role="dialog" aria-modal="true" aria-label={label}>
       <div className="session-sky" aria-hidden>
         {theme === "night" ? (
           <>

@@ -2,6 +2,12 @@
 
 Start here. Updated 22 Dec 2026. Phone layout only (390 px). **The wide-screen layout is not designed yet:** centre a 390 px column on wide screens for now.
 
+## Scene swap (decided 22 Dec 2026)
+
+Morning (06:00 to 11:00) is now the **yellow scene with the Sweet pea family** and Noon (11:00 to 17:00) is the **green scene with the Poppy family**. Night is unchanged. Colours, components, flowers, app icon, wordmark and splash all swap together. Words stay with the hour (greetings, "Morning breath", "Midday reset", Meditate suggestions). The F boards and every md file already show the new pairing. Saved flowers keep their flower id, so history does not change.
+
+Suggested order for code: job 1, the swap (scene bundles `honey` / `sage` / `night`, one hour to bundle function, tests at 05:59, 06:00, 10:59, 11:00, 16:59, 17:00). Job 2, the Practice redesign.
+
 ## Files and reading order
 
 | # | File | What it is |
@@ -14,24 +20,24 @@ Start here. Updated 22 Dec 2026. Phone layout only (390 px). **The wide-screen l
 | 6 | `JasonHandwriting7-subset.woff2` | Chinese hand-note font (main). Beibei is used only for one splash tagline line |
 | 7 | `Fieldnote-spec-zh.md` | Older Chinese-language copy of the spec. The design system file wins where they differ |
 
-Design file boards: E1 Brand, E2 Concept, E3 Home, E4 Exercises, E5 Flow, E6 Splash, E7 Design system, E8 Practice level 1, E9 Breathe and Meditate lists, E10 Sleep, E11 Meditate program and drawer.
+Reference boards (the F series, scene swap applied; the older E series is superseded): F1 Brand, F2 Concept, F3 Home, F4 Exercises, F5 Flow, F6 Splash, F7 Design system, F8 Practice level 1, F9 Breathe and Meditate lists, F10 Sleep, F11 Meditate program and drawer.
 
 ## Screens
 
 | Screen | Board | Spec |
 |---|---|---|
-| Splash | E6 | K11, section 13 |
-| Today (Home) | E3 | K4 |
-| Breath session, Meditation session | E4 | K5, Part M |
-| Flower picker, mood, Plant it | E5 | K6 to K8 |
-| Field and flower card | E5 | K9, K10 |
-| Practice (Recently used, Practices) | E8 | K13 |
-| Breathe | E9 | K14 |
-| Meditate list | E9 | K15 |
-| Sleep (two doors) | E10 | K16 |
-| Sleep sounds, player, timer sheet | E10 | K17, K19 |
-| Meditate program, Voice and music drawer | E11 | K18, K19 |
-| Remembered choices | E11 | K20 |
+| Splash | F6 | K11, section 13 |
+| Today (Home) | F3 | K4 |
+| Breath session, Meditation session | F4 | K5, Part M |
+| Flower picker, mood, Plant it | F5 | K6 to K8 |
+| Field and flower card | F5 | K9, K10 |
+| Practice (Recently used, Practices) | F8 | K13 |
+| Breathe | F9 | K14 |
+| Meditate list | F9 | K15 |
+| Sleep (two doors) | F10 | K16 |
+| Sleep sounds, player, timer sheet | F10 | K17, K19 |
+| Meditate program, Voice and music drawer | F11 | K18, K19 |
+| Remembered choices | F11 | K20 |
 
 ## Not designed yet (build with the suggestion, or ask)
 
@@ -42,16 +48,6 @@ Design file boards: E1 Brand, E2 Concept, E3 Home, E4 Exercises, E5 Flow, E6 Spl
 | Wide-screen layout | Centred 390 px column |
 | You tab | Rows and icons are listed (T5), screen not drawn |
 
-## Open decisions
-
-1. First-time defaults: 10 min, Female voice, Tibetan bowls (marked "to confirm").
-2. Back from the sound list: does the sound keep playing? Suggested: yes.
-3. Fade lengths at the end: 10 s (meditation music) and 20 s (sleep timer). Used as proposed.
-4. Program content: only Body scan has its exact text and lengths. Other programs need description, lengths and voices.
-5. The Breathe card says "4 breathing exercises", the Breathe screen has five. Align one of them.
-6. Early stop: F7 says a session stopped before the halfway mark plants nothing and at or after it plants as usual. Confirm this is what was meant by "the halfway mark does not plant a flower".
-7. Chinese copy is a draft for native review.
-
 ## Web risks to check first
 
 - Playing with the screen off, the sleep timer and offline saving are limited in mobile browsers, most of all iPhone Safari. Test a PWA early.
@@ -60,6 +56,5 @@ Design file boards: E1 Brand, E2 Concept, E3 Home, E4 Exercises, E5 Flow, E6 Spl
 
 ## Still to tidy on the design file (not done, needs a go-ahead)
 
-- E6 Splash board still marks app icon B as "chosen". The decision is A.
-- E8 board title still says "recently used and categories".
+- F8 board title still says "recently used and categories".
 - Concept and Flow boards still list "stopped early" as an open question.

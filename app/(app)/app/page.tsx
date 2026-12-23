@@ -7,6 +7,7 @@ import type { CSSProperties } from "react";
 import { dayKey, useStore } from "@/lib/store";
 import { ART, flowersFor, partOfHour, type FlowerId, type Part } from "@/lib/flowers";
 import { topic as findTopic, TOPICS, type TopicId } from "@/lib/guided";
+import { sceneOfPart } from "@/lib/scenes";
 import { useI18n } from "@/lib/i18n";
 
 /** What to suggest right now. */
@@ -21,7 +22,7 @@ const COPY: Record<Part, { greet: string; head: string; card: string; later: { l
   morning: {
     greet: "good morning",
     head: "Begin with one slow breath",
-    card: "Open like a poppy",
+    card: sceneOfPart("morning").heroLine,
     later: [
       { label: "Calm", href: "/meditate/calm/" },
       { label: "Breathe", href: "/breathe/" },
@@ -31,7 +32,7 @@ const COPY: Record<Part, { greet: string; head: string; card: string; later: { l
   noon: {
     greet: "good afternoon",
     head: "Take a steady pause",
-    card: "Grow like a sweet pea",
+    card: sceneOfPart("noon").heroLine,
     later: [
       { label: "Focus", href: "/meditate/focus/" },
       { label: "Calm", href: "/meditate/calm/" },
@@ -41,7 +42,7 @@ const COPY: Record<Part, { greet: string; head: string; card: string; later: { l
   night: {
     greet: "good evening",
     head: "Let the day go",
-    card: "Close like an iris",
+    card: sceneOfPart("night").heroLine,
     later: [
       { label: "Body scan", href: "/meditate/body/" },
       { label: "Breathe", href: "/breathe/" },

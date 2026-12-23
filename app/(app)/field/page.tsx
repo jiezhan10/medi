@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import FieldView from "@/components/FieldView";
 import Flower from "@/components/Flower";
 import MoodDot from "@/components/MoodDot";
-import { flowerById, moodDef, partOfHour, type Part } from "@/lib/flowers";
+import { flowerById, HERO, moodDef, partOfHour, type Part } from "@/lib/flowers";
 import { dayKey, useStore, type Planting } from "@/lib/store";
 import { useI18n } from "@/lib/i18n";
 
@@ -61,8 +61,8 @@ export default function FieldPage() {
 
       <h2 className="field-count">{heading}</h2>
       <p className="field-break">
-        <span><Flower id="poppy" height={20} stemless /> {t("{n} mornings", { n: count.morning })}</span>
-        <span><Flower id="sweetpea" height={20} stemless /> {t("{n} noons", { n: count.noon })}</span>
+        <span><Flower id={HERO.morning} height={20} stemless /> {t("{n} mornings", { n: count.morning })}</span>
+        <span><Flower id={HERO.noon} height={20} stemless /> {t("{n} noons", { n: count.noon })}</span>
         <span><Flower id="iris" height={20} stemless /> {t("{n} nights", { n: count.night })}</span>
       </p>
 

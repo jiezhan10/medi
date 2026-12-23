@@ -1,7 +1,8 @@
 "use client";
 
 import Flower from "./Flower";
-import type { FlowerId } from "@/lib/flowers";
+import { flowerById, type FlowerId } from "@/lib/flowers";
+import { useI18n } from "@/lib/i18n";
 import type { Planting } from "@/lib/store";
 
 export const X_MIN = 0.08;
@@ -42,6 +43,7 @@ export default function FieldView({
   className?: string;
   children?: React.ReactNode;
 }) {
+  const { t } = useI18n();
   // Flower height follows depth: lower flowers are bigger. For 14 or more flowers, multiply by 0.72.
   const crowd = plantings.length >= 14 ? 0.72 : 1;
   const hOf = (y: number) => `${(0.28 + 0.36 * y) * 0.42 * aspect * 100 * crowd * scale}cqw`;
@@ -52,7 +54,7 @@ export default function FieldView({
         const inner = <Flower id={p.flower as FlowerId} height={hOf(p.y)} />;
         const style = { left: `${p.x * 100}%`, top: `${p.y * 100}%`, zIndex: Math.round(p.y * 1000) };
         return onSelect ? (
-          <button key={p.id} className="field-flower" style={style} onClick={() => onSelect(p)} aria-label={p.flower}>
+          <button key={p.id} className="field-flower" style={style} onClick={() => onSelect(p)} aria-label={t(flowerById(p.flower).name)}>
             {inner}
           </button>
         ) : (

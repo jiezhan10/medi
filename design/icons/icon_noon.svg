@@ -22,4 +22,4 @@
 <symbol id="leaf" viewBox="0 0 100 100"><g filter="url(#wobble)"><path d="M12 88 C 8 40, 40 8, 90 10 C 92 58, 60 90, 12 88 Z" fill="var(--p)"/><path d="M14 86 C 40 60, 60 36, 86 14" stroke="var(--c)" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></symbol>
 
 <symbol id="bud" viewBox="0 0 100 100"><g filter="url(#wobble)"><ellipse cx="30" cy="86" rx="8" ry="18" fill="var(--s)" transform="rotate(-50 30 86)"/><ellipse cx="70" cy="86" rx="8" ry="18" fill="var(--s)" transform="rotate(50 70 86)"/><ellipse cx="38" cy="50" rx="16" ry="30" fill="var(--p2)" transform="rotate(-12 38 50)"/><ellipse cx="62" cy="50" rx="16" ry="30" fill="var(--p2)" transform="rotate(12 62 50)"/><ellipse cx="50" cy="48" rx="18" ry="34" fill="var(--p)"/></g></symbol>
-</defs><rect width="100" height="100" fill="#F9D88A"/><g><g style="--p:#EE9A1A;--c:#D4561A"><use href="#sweet" x="10" y="8" width="80" height="80"/></g></g></svg>
+</defs><rect width="100" height="100" fill="#BCCEAE"/><g><g style="--p:#C03C10;--c:#E6C85C"><use href="#poppy" x="10" y="8" width="80" height="80"/></g></g></svg>
