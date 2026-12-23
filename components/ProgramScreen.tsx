@@ -157,7 +157,7 @@ export default function ProgramScreen({ programId }: { programId: string }) {
         </Sheet>
       )}
 
-      {session && <GuidedPlayer session={session} voice={voice} musicVolume={settings.musicVolume} onClose={() => setSession(null)} />}
+      {session && <GuidedPlayer session={session} voice={voice} onClose={() => setSession(null)} />}
       {silent && <SilentSession minutes={minutes} onClose={() => setSilent(false)} />}
     </>
   );

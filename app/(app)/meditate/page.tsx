@@ -1,19 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import FlowerHead from "@/components/FlowerHead";
 import Icon from "@/components/Icon";
 import PageBar from "@/components/PageBar";
-import { partOfHour, type Part } from "@/lib/flowers";
+import { usePart } from "@/lib/use-hour";
+import type { Part } from "@/lib/flowers";
 import { useI18n } from "@/lib/i18n";
 import { LIST_PROGRAMS, program, SUGGESTED } from "@/lib/programs";
 
 /** Meditate, level 2 (K15): a card that follows the hour, then five equal program rows. */
 export default function MeditatePage() {
   const { t } = useI18n();
-  const [part, setPart] = useState<Part>("morning");
-  useEffect(() => setPart(partOfHour(new Date().getHours())), []);
+  const part = usePart();
   const top = program(SUGGESTED[part])!;
   const href = (id: string) => (id === "silent" ? "/meditate/timer/" : `/meditate/${id}/`);
 

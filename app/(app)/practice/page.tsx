@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import Flower from "@/components/Flower";
 import Icon from "@/components/Icon";
 import { BREATH_PATTERNS } from "@/lib/content";
@@ -9,6 +8,7 @@ import { recentItems, useChoices } from "@/lib/choices";
 import { partOfHour, type FlowerId, type Part } from "@/lib/flowers";
 import { useI18n } from "@/lib/i18n";
 import { CARD_FLOWER, program } from "@/lib/programs";
+import { usePart } from "@/lib/use-hour";
 import { sleepSound } from "@/lib/sleep-sounds";
 import type { RecentItem } from "@/lib/store";
 
@@ -16,8 +16,7 @@ import type { RecentItem } from "@/lib/store";
 export default function PracticePage() {
   const { t } = useI18n();
   const choices = useChoices();
-  const [part, setPart] = useState<Part>("morning");
-  useEffect(() => setPart(partOfHour(new Date().getHours())), []);
+  const part = usePart();
   const recent = recentItems(choices);
 
   const cards: { href: string; name: string; line: string; flower: FlowerId; key: string }[] = [
