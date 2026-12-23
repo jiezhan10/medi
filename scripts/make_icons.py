@@ -20,8 +20,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 ICONS = {
-    "morning": {"ground": "#BCCEAE", "symbol": "poppy", "vars": "--p:#C03C10;--c:#E6C85C"},
-    "noon": {"ground": "#F9D88A", "symbol": "sweet", "vars": "--p:#EE9A1A;--c:#D4561A"},
+    # Scene swap of 22 Dec 2026: morning is the honey scene (sweet pea), noon the sage scene (poppy). Same values as lib/scenes.ts.
+    "morning": {"ground": "#F9D88A", "symbol": "sweet", "vars": "--p:#EE9A1A;--c:#D4561A"},
+    "noon": {"ground": "#BCCEAE", "symbol": "poppy", "vars": "--p:#C03C10;--c:#E6C85C"},
     "night": {"ground": "#26293A", "symbol": "iris", "vars": "--p:#6B5BA8;--p2:#8A7AC8;--c:#EBD27A"},
 }
 

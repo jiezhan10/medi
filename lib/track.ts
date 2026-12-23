@@ -102,7 +102,8 @@ export class Track {
     this.clearStop();
     this.outAt = null;
     this.both((f) => f.fadeTo(0, fadeOut, "ease"));
-    this.stopTimer = window.setTimeout(() => this.both((f) => f.el.pause()), fadeOut * 1000 + 40);
+    if (fadeOut <= 0) this.both((f) => f.el.pause());
+    else this.stopTimer = window.setTimeout(() => this.both((f) => f.el.pause()), fadeOut * 1000 + 40);
   }
 
   /** Fade out, then stop and rewind. */
@@ -110,13 +111,15 @@ export class Track {
     this.clearStop();
     this.outAt = null;
     this.both((f) => f.fadeTo(0, fadeOut, shape));
-    this.stopTimer = window.setTimeout(() => {
+    const finish = () => {
       this.both((f) => {
         f.el.pause();
         f.el.currentTime = 0;
       });
       done?.();
-    }, fadeOut * 1000 + 40);
+    };
+    if (fadeOut <= 0) finish();
+    else this.stopTimer = window.setTimeout(finish, fadeOut * 1000 + 40);
   }
 
   /** Schedule a fade-out on the audio clock to begin after `delay` seconds. */

@@ -1,12 +1,18 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { ART, type FlowerId } from "@/lib/flowers";
+import { ART, type FlowerId, type Part } from "@/lib/flowers";
+import { sceneOfPart } from "@/lib/scenes";
 
 // The three session flowers, drawn for the breath and meditation screens (spec parts 3 and 4).
 // "poppy" and "iris" are centred heads; "sweetpea" is a stemmed hero (120 x 190, ratio 1 : 1.58).
 
 export type SessionKind = "poppy" | "sweetpea" | "iris";
+
+/** The session flower of a part: the hero flower of its scene (sweet pea, poppy or iris). */
+export function sessionKind(part: Part): SessionKind {
+  return sceneOfPart(part).hero as SessionKind;
+}
 
 const v = (id: FlowerId) => ART[id].vars as CSSProperties;
 

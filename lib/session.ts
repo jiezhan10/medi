@@ -128,7 +128,7 @@ export class GuidedSession {
     const withMusic = this.music !== null;
     if (this.music) this.music.play(FADE.meditate.musicIn);
     this.setupMediaSession();
-    if (!withMusic) {
+    if (!withMusic || FADE.meditate.voiceDelay <= 0) {
       void this.voice.play().catch(() => this.set({ playing: false, loading: false }));
       return;
     }
@@ -136,11 +136,13 @@ export class GuidedSession {
     // is "unlocked" now (a play and an immediate pause) and starts for real after the delay.
     this.unlocking = true;
     this.voiceFader.set(0);
+    this.voice.muted = true; // iOS ignores audio.volume, so mute the unlock blip instead
     void this.voice
       .play()
       .then(() => this.voice.pause())
       .catch(() => {})
       .finally(() => {
+        this.voice.muted = false;
         this.voice.currentTime = 0;
         window.setTimeout(() => (this.unlocking = false), 0);
       });
@@ -186,9 +188,11 @@ export class GuidedSession {
       this.set({ playing: false });
     } else {
       this.voiceFader.fadeTo(0, FADE.meditate.pause);
-      window.setTimeout(() => {
-        if (this.voiceFader.level === 0 && !this.destroyed) this.voice.pause();
-      }, FADE.meditate.pause * 1000 + 30);
+      if (FADE.meditate.pause <= 0) this.voice.pause();
+      else
+        window.setTimeout(() => {
+          if (this.voiceFader.level === 0 && !this.destroyed) this.voice.pause();
+        }, FADE.meditate.pause * 1000 + 30);
     }
     this.music?.pause(FADE.meditate.pause);
   }

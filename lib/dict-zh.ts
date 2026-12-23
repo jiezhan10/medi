@@ -486,6 +486,7 @@ export const ZH: Record<string, string> = {
   "Sound type": "声音类型",
   "Timer · {time}": "定时 · {time}",
   "Timer · No limit": "定时 · 不限时",
+  "Breathe, meditate, or sleep.": "呼吸、冥想，或睡眠。",
   "Sit comfortably. Nothing will play.": "舒适地坐好。不会有任何声音。",
   "morning, silence": "清晨，静坐",
   "midday, silence": "午间，静坐",

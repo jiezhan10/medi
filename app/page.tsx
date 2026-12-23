@@ -31,7 +31,7 @@ export default function Landing() {
       <header className="lp-nav">
         <div className="lp-wrap lp-nav-in">
           <Link href="/" className="lp-brand" aria-label={brand}>
-            <FlowerMark className="lp-brand-dot" kind="iris" />
+            <FlowerMark className="lp-brand-dot" kind="night" />
             {brand}
           </Link>
           <nav aria-label={t("Page navigation")} className="lp-links">

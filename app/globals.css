@@ -1,9 +1,51 @@
 /* Fieldnote design system: one palette per time of day.
    The three themes share one token structure, so a screen only swaps the values.
-   Morning 6:00 to 11:00, noon 11:00 to 17:00, night 17:00 to 6:00 (set on <html data-theme> by a small
-   script in the root layout). Without it, the morning palette is used. */
-[data-theme="morning"],
+   Three scenes: honey (yellow, morning), sage (green, noon) and night. Which one is on <html data-theme>
+   comes from lib/scenes.ts (a small script in the root layout). Without it, honey is used. */
+/* Not colours: shared by every scene. */
 :root {
+  --paper: #f4efe3;
+  --plum: #3a2336;
+  --shadow: none;
+  --radius: 14px; /* cards */
+  --radius-sheet: 28px;
+  --radius-phone: 44px;
+  --font-display: "Fraunces Variable", "Fraunces", "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+  --font-hand: "Caveat Variable", "Caveat", "Kaiti SC", "STKaiti", cursive;
+  --nav-h: 66px;
+  color-scheme: light;
+}
+
+/* Honey scene: the yellow look. Morning (06:00 to 11:00). Also the look without the head script. */
+[data-theme="honey"],
+:root {
+  --bg: #f9d88a;
+  --hill: #f0c566;
+  --bg-soft: #f3cf7e;
+  --card: #fcebc0;
+  --glass: rgba(252, 235, 192, 0.75);
+  --text: #3a2336;
+  --muted: #5a2a45;
+  --line: #c99a4a;
+  --accent: #3a2336;
+  --accent-text: #ffffff; /* ctafg */
+  --accent-soft: rgba(58, 35, 54, 0.12);
+  --sun: #fcefc4;
+  --peach: #d4521f;
+  --lavender: #7a5aa8;
+  --sage: #5a8a52;
+  --warn: #a8341a;
+  --glow: rgba(252, 239, 196, 0.6);
+  --flower: #ee9a1f;
+  --flower-2: #d4521f;
+  --track: #e6bc62;
+  --leaf: #5e8c5a;
+  color-scheme: light;
+}
+
+/* Sage scene: the green look. Noon (11:00 to 17:00). */
+[data-theme="sage"] {
   --bg: #bcceae; /* ground */
   --hill: #a9bda0;
   --bg-soft: #cad8b8; /* field */
@@ -25,41 +67,6 @@
   --flower-2: #e8c547;
   --track: #9db38f;
   --leaf: #6b8a5c;
-  --paper: #f4efe3;
-  --plum: #3a2336;
-  --shadow: none;
-  --radius: 14px; /* cards */
-  --radius-sheet: 28px;
-  --radius-phone: 44px;
-  --font-display: "Fraunces Variable", "Fraunces", "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
-  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
-  --font-hand: "Caveat Variable", "Caveat", "Kaiti SC", "STKaiti", cursive;
-  --nav-h: 66px;
-  color-scheme: light;
-}
-
-[data-theme="noon"] {
-  --bg: #f9d88a;
-  --hill: #f0c566;
-  --bg-soft: #f3cf7e;
-  --card: #fcebc0;
-  --glass: rgba(252, 235, 192, 0.75);
-  --text: #3a2336;
-  --muted: #5a2a45;
-  --line: #c99a4a;
-  --accent: #3a2336;
-  --accent-text: #fcebc0;
-  --accent-soft: rgba(58, 35, 54, 0.12);
-  --sun: #fcefc4;
-  --peach: #d4521f;
-  --lavender: #7a5aa8;
-  --sage: #5a8a52;
-  --warn: #a8341a;
-  --glow: rgba(252, 239, 196, 0.6);
-  --flower: #ee9a1f;
-  --flower-2: #d4521f;
-  --track: #e6bc62;
-  --leaf: #5e8c5a;
   color-scheme: light;
 }
 
@@ -1763,7 +1770,7 @@ html[dir="ltr"] .lp-brand {
   letter-spacing: -0.01em;
 }
 
-/* The mark: the hero flower of the hour. Shows the poppy by default, sweet pea at noon, iris at night. */
+/* The mark: the hero flower of the hour. Shows the sweet pea (honey) by default, the poppy on sage, iris at night. */
 .fm {
   display: inline-grid;
   place-items: center;
@@ -1775,18 +1782,18 @@ html[dir="ltr"] .lp-brand {
   height: 100%;
 }
 
-.fm:not(.fm-only) .fm-pea,
-.fm:not(.fm-only) .fm-iris {
+.fm:not(.fm-only) .fm-sage,
+.fm:not(.fm-only) .fm-night {
   display: none;
 }
 
-:root[data-theme="noon"] .fm:not(.fm-only) .fm-poppy,
-:root[data-theme="night"] .fm:not(.fm-only) .fm-poppy {
+:root[data-theme="sage"] .fm:not(.fm-only) .fm-honey,
+:root[data-theme="night"] .fm:not(.fm-only) .fm-honey {
   display: none;
 }
 
-:root[data-theme="noon"] .fm:not(.fm-only) .fm-pea,
-:root[data-theme="night"] .fm:not(.fm-only) .fm-iris {
+:root[data-theme="sage"] .fm:not(.fm-only) .fm-sage,
+:root[data-theme="night"] .fm:not(.fm-only) .fm-night {
   display: block;
 }
 

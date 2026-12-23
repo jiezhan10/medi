@@ -2,7 +2,10 @@
 
 The single source of truth for building Fieldnote: brand, tokens, components, motion, illustration, app icon, English and Simplified Chinese typography, tone of voice and wording. Keep this file in the repo (suggested path `docs/design-system.md`) and treat it as the contract with design.
 
-Source: boards E1 to E11 in the Fieldnote design file (E8 to E11 are the Practice screens, K12 to K24). The numbers were checked against the live boards (Exercises, Home, Splash) on 21 Dec 2026.
+Source: boards F1 to F11 in the Fieldnote design file (F8 to F11 are the Practice screens, K12 to K24). The F series replaces E1 to E11: same layouts, with the Morning and Noon scenes swapped.
+
+**Scene swap (decided 22 Dec 2026, boards F1 to F11).** Morning (6:00 to 11:00) is the **yellow** scene with the Sweet pea family. Noon (11:00 to 17:00) is the **green** scene with the Poppy family. Night is unchanged. The swap covers colours, hero flowers, the four-flower picker, the default flower, Practice flowers and flower heads, the splash, the app icon and the wordmark. Words stay with the hour (greetings, "Morning breath", "Midday reset", the Meditate top card suggestions). All tables in this file follow the new pairing. Implement it with **scene bundles**: one function maps the hour to a bundle (6 to 11 = honey, 11 to 17 = sage, else night), and nothing else may pick colours or flowers from the words "morning" or "noon". A planted flower keeps the flower id it was planted with.
+ The numbers were checked against the live boards (Exercises, Home, Splash) on 21 Dec 2026.
 
 **How to read it**
 - **Designed** = drawn on the boards. **Proposed** = a sensible default that is not drawn yet and needs a quick confirmation.
@@ -49,11 +52,11 @@ Fieldnote is a meditation app that keeps a field. Finish a breath or meditation 
 
 | Theme | Hours | Default flower |
 |---|---|---|
-| Morning | 6:00 to 11:00 | Poppy |
-| Noon | 11:00 to 17:00 | Sweet pea |
+| Morning | 6:00 to 11:00 | Sweet pea |
+| Noon | 11:00 to 17:00 | Poppy |
 | Night | 17:00 to 6:00 | Iris |
 
-The hour is taken from when the **session ends**. A session keeps its theme even if it crosses a boundary. The same theme drives Home, the session screens, the flower picker, the field and the app icon.
+The hour is taken from when the **session ends**. (After the 22 Dec swap, Morning is yellow and Noon is green; see the note at the top.) A session keeps its theme even if it crosses a boundary. The same theme drives Home, the session screens, the flower picker, the field and the app icon.
 
 ## F5. Design principles
 
@@ -89,21 +92,21 @@ The hour is taken from when the **session ends**. A session keeps its theme even
 
 ## T1. Colour
 
-Three themes share one token structure; a screen only swaps the values. Contrast is checked: ink on ground 7.9 : 1 (morning), 10.3 : 1 (noon), 12.9 : 1 (night); soft ink on ground at least 5.1 : 1; button text on button at least 5.5 : 1.
+Three themes share one token structure; a screen only swaps the values. Contrast is checked: ink on ground 10.3 : 1 (morning), 7.9 : 1 (noon), 12.9 : 1 (night); soft ink on ground at least 5.1 : 1; button text on button at least 5.5 : 1.
 
 | Token | Morning | Noon | Night | Use |
 |---|---|---|---|---|
-| `bg` Ground | `#BCCEAE` | `#F9D88A` | `#26293A` | Screen background |
-| `card` Card | `#E3EBD8` | `#FCEBC0` | `#33374D` | Cards, tiles, mood rows, picker tiles |
-| `hill` Hill | `#A9BDA0` | `#F0C566` | `#1F2233` | Hill ellipse at the bottom of session screens |
-| `track` Track | `#9DB38F` | `#E6BC62` | `#3C4058` | Progress track, alternate tile colour |
-| `line` Line | `#8FA682` | `#C99A4A` | `#4A4E63` | Hairlines, outlines, tab bar top border |
-| `soft` Soft ink | `#3F5230` | `#5A2A45` | `#A9B1E3` | Secondary text, hand notes, sub lines |
-| `ink` Ink | `#2B3224` | `#3A2336` | `#F5F2EA` | Primary text, icons, progress fill |
-| `cta` Button | `#B8401C` | `#3A2336` | `#A9B1E3` | Primary button fill, pause button |
+| `bg` Ground | `#F9D88A` | `#BCCEAE` | `#26293A` | Screen background |
+| `card` Card | `#FCEBC0` | `#E3EBD8` | `#33374D` | Cards, tiles, mood rows, picker tiles |
+| `hill` Hill | `#F0C566` | `#A9BDA0` | `#1F2233` | Hill ellipse at the bottom of session screens |
+| `track` Track | `#E6BC62` | `#9DB38F` | `#3C4058` | Progress track, alternate tile colour |
+| `line` Line | `#C99A4A` | `#8FA682` | `#4A4E63` | Hairlines, outlines, tab bar top border |
+| `soft` Soft ink | `#5A2A45` | `#3F5230` | `#A9B1E3` | Secondary text, hand notes, sub lines |
+| `ink` Ink | `#3A2336` | `#2B3224` | `#F5F2EA` | Primary text, icons, progress fill |
+| `cta` Button | `#3A2336` | `#B8401C` | `#A9B1E3` | Primary button fill, pause button |
 | `ctafg` Button text | `#FFFFFF` | `#FFFFFF` | `#26293A` | Text on the primary button |
-| `field` Field | `#CAD8B8` | `#F3CF7E` | `#1C1F30` | The field panel behind planted flowers |
-| `sun` Sun or moon | `#F3E7A8` | `#FCEFC4` | `#F5F2EA` | Sun (60 px) or moon (40 px) |
+| `field` Field | `#F3CF7E` | `#CAD8B8` | `#1C1F30` | The field panel behind planted flowers |
+| `sun` Sun or moon | `#FCEFC4` | `#F3E7A8` | `#F5F2EA` | Sun (60 px) or moon (40 px) |
 
 Neutrals outside the app themes: Paper `#F4EFE3` (documents, icon sheet, flower card), Dusk ink `#26293A`, Sheet `#ECE5D3`. Flower colours are in section 10.2 and are never changed by theme.
 
@@ -114,7 +117,7 @@ Neutrals outside the app themes: Paper `#F4EFE3` (documents, icon sheet, flower 
 | Display | Fraunces Light 300 | 56 / 60, tracking -0.03em | Fieldnote |
 | Title | Fraunces Light 300 | 38 / 42, -0.02em | Begin with one slow breath |
 | Home headline | Fraunces Light 300 | 32 / 35 | Take a steady pause |
-| Hero card title | Fraunces Light 300 | 28 / 31 | Open like a poppy |
+| Hero card title | Fraunces Light 300 | 28 / 31 | Grow like a sweet pea |
 | Heading | Fraunces Light 300 | 26 / 30 | Your field this week |
 | Breath instruction | Fraunces Light 300 | 44, -0.02em | Breathe in |
 | Meditation title | Fraunces Light 300 | 40, -0.02em | Body scan |
@@ -154,12 +157,12 @@ Load Fraunces (opsz 9..144, wght 300..600), DM Sans (400, 500, 600) and Caveat (
   --paper: #F4EFE3; --dusk: #26293A; --sheet: #ECE5D3;
 }
 [data-theme="morning"] {
-  --bg:#BCCEAE; --card:#E3EBD8; --hill:#A9BDA0; --track:#9DB38F; --line:#8FA682;
-  --soft:#3F5230; --ink:#2B3224; --cta:#B8401C; --ctafg:#FFFFFF; --field:#CAD8B8; --sun:#F3E7A8;
-}
-[data-theme="noon"] {
   --bg:#F9D88A; --card:#FCEBC0; --hill:#F0C566; --track:#E6BC62; --line:#C99A4A;
   --soft:#5A2A45; --ink:#3A2336; --cta:#3A2336; --ctafg:#FFFFFF; --field:#F3CF7E; --sun:#FCEFC4;
+}
+[data-theme="noon"] {
+  --bg:#BCCEAE; --card:#E3EBD8; --hill:#A9BDA0; --track:#9DB38F; --line:#8FA682;
+  --soft:#3F5230; --ink:#2B3224; --cta:#B8401C; --ctafg:#FFFFFF; --field:#CAD8B8; --sun:#F3E7A8;
 }
 [data-theme="night"] {
   --bg:#26293A; --card:#33374D; --hill:#1F2233; --track:#3C4058; --line:#4A4E63;
@@ -345,22 +348,21 @@ All three themes (Morning, Noon, Night) are drawn for every screen. The theme fo
 
 | Hour | Breathe | Meditate | Sleep |
 |---|---|---|---|
-| Morning | Poppy | Cornflower | Anemone |
-| Noon | Sweet pea | Scabious | Hollyhock |
+| Morning | Sweet pea | Scabious | Hollyhock |
+| Noon | Poppy | Cornflower | Anemone |
 | Night | Iris | Lavender | Moon lily |
 
 | Card | Description (EN) |
 |---|---|
-| Breathe | 4 breathing exercises |
+| Breathe | 5 breathing exercises |
 | Meditate | 5 guided programs |
 | Sleep | Falling asleep, or sounds |
 
-Note: the Breathe card says "4 breathing exercises" but Level 2 lists five (Slow breath, Calming, Box, 4-7-8, Coherent). **Open: align the number** (change the card to "5 breathing exercises" or confirm that one of the five is not counted).
 
 ## K14. Breathe (Level 2)
 
 - Top bar: back arrow on the left. On the right two icon buttons: **sound** (`sound-on` / `sound-off`) and **vibration** (`vibrate` / `vibrate-off`). Off state: the icon is dimmed to 50 % and carries a cross (sound) or a slash (vibration). The vibration button is **hidden** where the Vibration API is not supported (all iPhone browsers).
-- Title "Breathe". Under it the hour's flower on a short stem (Poppy / Sweet pea / Iris).
+- Title "Breathe". Under it the hour's flower on a short stem (Sweet pea / Poppy / Iris).
 - **Exercise pills**, one row, swipe sideways. The selected pill is filled `ink`. The next pill peeks at the right edge on purpose (clipped, not a bug).
 - Pattern line and purpose line under the pills (table below), one line each.
 - **Length chips:** 1, 3, 5, 10 min. One selected.
@@ -394,11 +396,11 @@ The timings drive the breathing animation in Part M (section 3).
 
 | Row | Line | Morning | Noon | Night |
 |---|---|---|---|---|
-| Turning gently | Gentle attention for late pregnancy | Poppy | Sweet pea | Iris |
-| Priming and manifesting | Picture what you want, feel it now | Cornflower | Scabious | Moon lily |
-| Body scan | Rest your attention from feet to head | Anemone | Lily | Scabious |
-| Focus and morning start | Begin the day clear and present | Scabious | Poppy | Anemone |
-| Silent timer | Sit in silence, at your own length | Lily | Iris | Cornflower |
+| Turning gently | Gentle attention for late pregnancy | Sweet pea | Poppy | Iris |
+| Priming and manifesting | Picture what you want, feel it now | Scabious | Cornflower | Moon lily |
+| Body scan | Rest your attention from feet to head | Lily | Anemone | Scabious |
+| Focus and morning start | Begin the day clear and present | Poppy | Scabious | Anemone |
+| Silent timer | Sit in silence, at your own length | Iris | Lily | Cornflower |
 
 - Tap a row to open its Level 3 (K18). Tab bar stays visible.
 
@@ -520,16 +522,16 @@ A small illustration, not a line icon. Only the **head** of a flower: no stem, n
 
 | Hour | Flower | `--p` | `--p2` | `--c` |
 |---|---|---|---|---|
-| Morning | Poppy | #C03C10 | | #E6C85C |
-| Morning | Cornflower | #5C74B8 | | #E6C85C |
-| Morning | Anemone | #FFFFFF | | #2B3224 |
-| Morning | Scabious | #8FA9E0 | | #E6C85C |
-| Morning | Lily | #E8A58A | | #C03C10 |
-| Noon | Sweet pea | #EE9A1A | | #D4561A |
-| Noon | Scabious | #F7D774 | | #E56F2C |
-| Noon | Lily | #F8C25A | | #E56F2C |
-| Noon | Poppy | #F29A2E | | #D4561A |
-| Noon | Iris | #C9742A | #E0A040 | #EBD27A |
+| Morning | Sweet pea | #EE9A1A | | #D4561A |
+| Morning | Scabious | #F7D774 | | #E56F2C |
+| Morning | Lily | #F8C25A | | #E56F2C |
+| Morning | Poppy | #F29A2E | | #D4561A |
+| Morning | Iris | #C9742A | #E0A040 | #EBD27A |
+| Noon | Poppy | #C03C10 | | #E6C85C |
+| Noon | Cornflower | #5C74B8 | | #E6C85C |
+| Noon | Anemone | #FFFFFF | | #2B3224 |
+| Noon | Scabious | #8FA9E0 | | #E6C85C |
+| Noon | Lily | #E8A58A | | #C03C10 |
 | Night | Iris | #6B5BA8 | #8A7AC8 | #EBD27A |
 | Night | Moon lily | #E8E4FA | | #EBD27A |
 | Night | Scabious | #A9B1E3 | | #EBD27A |
@@ -546,7 +548,7 @@ A small illustration, not a line icon. Only the **head** of a flower: no stem, n
 | 4 | Silent timer screen (not drawn) | Use K18 with length chips and no voice or music |
 | 5 | Falling asleep Level 3 (not drawn) | Use K18, eyebrow "Sleep", lengths 5, 10, 15, 20 |
 | 6 | Program content: exact text, lengths and voices for programs other than Body scan | To be supplied |
-| 7 | "4 breathing exercises" on the Breathe card versus five exercises | Align the number |
+| 7 | Breathe card text | Decided: "5 breathing exercises" |
 | 8 | Wide-screen layout | Not designed; centre a 390 px column |
 
 ## K24. Web notes for developers
@@ -583,7 +585,7 @@ Both screens share these elements (Designed):
 | Ground | theme background. A sun (60 x 60, right 38, top 100) in morning and noon; a small moon (40 x 40, right 42, top 104) and 5 tiny stars at night. Static. |
 | Hill | large ellipse at the bottom in the theme hill colour. Static. |
 
-Theme tokens (ink on ground): Morning ground `#BCCEAE`, ink `#2B3224`, soft `#3F5230`, track `#9DB38F`, button `#B8401C`. Noon ground `#F9D88A`, ink `#3A2336`, soft `#5A2A45`, track `#E6BC62`, button `#3A2336`. Night ground `#26293A`, ink `#F5F2EA`, soft `#A9B1E3`, track `#3C4058`, button `#A9B1E3` (text `#26293A`).
+Theme tokens (ink on ground): Morning ground `#F9D88A`, ink `#3A2336`, soft `#5A2A45`, track `#E6BC62`, button `#3A2336`. Noon ground `#BCCEAE`, ink `#2B3224`, soft `#3F5230`, track `#9DB38F`, button `#B8401C`. Night ground `#26293A`, ink `#F5F2EA`, soft `#A9B1E3`, track `#3C4058`, button `#A9B1E3` (text `#26293A`).
 
 ---
 
@@ -694,7 +696,7 @@ At 100% the flower reaches bloom (stage 5, 1.2 s). Hold 1 s, then cross-fade (40
 - Designed: with "reduce motion" on, **everything stops**. The flower shows a still frame (breath: scale 1.0; meditation: the current stage). The time bar still moves.
 - Proposed: in meditation, stage changes become a 300 ms cross-fade instead of a scale or morph. In breath, "Breathe in / Breathe out" still alternates every 6 s, so people can follow the rhythm by reading.
 - Every flower image has a label (for example "Poppy"). The pause, replay, sound and skip buttons need accessible names and are at least 48 x 48.
-- Contrast: ink on ground is 7.9:1 (morning), 10.3:1 (noon), 12.9:1 (night). Soft ink is at least 5.1:1.
+- Contrast: ink on ground is 10.3:1 (morning), 7.9:1 (noon), 12.9:1 (night). Soft ink is at least 5.1:1.
 
 ---
 
@@ -710,8 +712,8 @@ At 100% the flower reaches bloom (stage 5, 1.2 s). Hold 1 s, then cross-fade (40
 
 | | Morning | Noon | Night |
 |---|---|---|---|
-| Breath flower | Poppy 300, centre origin | Sweet pea 240 x 380, bottom origin | Iris 290, centre origin |
-| Meditation flower | Poppy 210 | Sweet pea 150 x 238 | Iris 210 |
+| Breath flower | Sweet pea 240 x 380, bottom origin | Poppy 300, centre origin | Iris 290, centre origin |
+| Meditation flower | Sweet pea 150 x 238 | Poppy 210 | Iris 210 |
 | Breath sub line | four slow counts | steady, open breaths | long, slow exhales |
 | Sample meditation | Body scan, 20 min | Midday reset, 20 min | Sleep wind-down, 30 min |
 | Breath loop | 6 s in, 6 s out | 6 s in, 6 s out | 6 s in, 6 s out (Proposed: longer exhale later) |
@@ -750,11 +752,11 @@ Sections 9 to 17. The app icon is **concept A** (section 14).
 
 | Time of day | 1 (default) | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Morning | Poppy | Cornflower | Anemone | Hollyhock |
-| Noon | Sweet pea | Scabious | Hollyhock | Lily |
+| Morning | Sweet pea | Scabious | Hollyhock | Lily |
+| Noon | Poppy | Cornflower | Anemone | Hollyhock |
 | Night | Iris | Lavender | Moon lily | Scabious |
 
-The first flower of each hour is its **default**: it appears on Home, on the splash screen, in the app icon and as the session flower. Noon and night reuse some shapes in different colours (see 10.2).
+The first flower of each hour is its **default**: it appears on Home, on the splash screen, in the app icon and as the session flower. Morning and night reuse some shapes in different colours (see 10.2).
 
 ### 10.2 Colours per flower (CSS variables on the symbol)
 
@@ -765,11 +767,11 @@ The first flower of each hour is its **default**: it appears on Home, on the spl
 | Poppy | `poppy` | p `#C03C10`, c `#E6C85C` | `#5E6F4F` |
 | Cornflower | `corn` | p `#5C74B8`, c `#E6C85C` | `#5E6F4F` |
 | Anemone | `anem` | p `#FFFFFF`, c `#2B3224` | `#5E6F4F` |
-| Hollyhock (morning) | `holly` | p `#F3C9A0`, c `#E6C85C`, s `#5E6F4F` | built in |
+| Hollyhock (noon) | `holly` | p `#F3C9A0`, c `#E6C85C`, s `#5E6F4F` | built in |
 | Sweet pea | `sweet` | p `#EE9A1A`, c `#D4561A` | `#5E8C5A` |
-| Scabious (noon) | `scab` | p `#F7D774`, c `#E56F2C` | `#5E8C5A` |
-| Hollyhock (noon) | `holly` | p `#F29A2E`, c `#FBE08A`, s `#5E8C5A` | built in |
-| Lily (noon) | `lily` | p `#F8C25A`, c `#E56F2C` | `#5E8C5A` |
+| Scabious (morning) | `scab` | p `#F7D774`, c `#E56F2C` | `#5E8C5A` |
+| Hollyhock (morning) | `holly` | p `#F29A2E`, c `#FBE08A`, s `#5E8C5A` | built in |
+| Lily (morning) | `lily` | p `#F8C25A`, c `#E56F2C` | `#5E8C5A` |
 | Iris | `iris` | p `#6B5BA8`, p2 `#8A7AC8`, c `#EBD27A` | `#7C9A78` |
 | Lavender | `lav` | p `#8A7AC8`, s `#7C9A78` | built in |
 | Moon lily | `lily` | p `#E8E4FA`, c `#EBD27A` | `#7C9A78` |
@@ -814,19 +816,19 @@ Card 342 x 364, radius 28, background = theme `card`. In the upper part (about 1
 
 | Flower | Height | Centre x | Tilt | Morning | Noon | Night |
 |---|---|---|---|---|---|---|
-| 1 | 290 | 285 | 5 | Cornflower | Scabious | Lavender |
-| 2 | 250 | 120 | -5 | Poppy | Sweet pea | Iris |
-| 3 | 200 | 205 | -2 | Anemone | Hollyhock | Moon lily |
-| 4 | 190 | 45 | 5 | Hollyhock | Lily | Scabious |
-| 5 | 170 | 345 | 9 | Poppy | Sweet pea | Iris |
+| 1 | 290 | 285 | 5 | Scabious | Cornflower | Lavender |
+| 2 | 250 | 120 | -5 | Sweet pea | Poppy | Iris |
+| 3 | 200 | 205 | -2 | Hollyhock | Anemone | Moon lily |
+| 4 | 190 | 45 | 5 | Lily | Hollyhock | Scabious |
+| 5 | 170 | 345 | 9 | Sweet pea | Poppy | Iris |
 
 Width is 0.62 x height for the stemmed flowers (60 / 200 x height for hollyhock, 60 / 160 x height for lavender).
 - Shown about one second. No spinner. Sound stays off.
 
 ## 14. App icon
 
-- **Chosen concept A: the hour's flower on the hour's ground.** On a 100 x 100 canvas the default flower head is drawn at x 10, y 8, 80 x 80 (80% of the canvas), centred, no outline, no extra shapes, no page and no ruled lines. Background = the theme ground for the hour (morning `#BCCEAE`, noon `#F9D88A`, night `#26293A`).
-- Flower per icon: poppy (morning), sweet pea (noon), iris (night). Colours come from section 10.2.
+- **Chosen concept A: the hour's flower on the hour's ground.** On a 100 x 100 canvas the default flower head is drawn at x 10, y 8, 80 x 80 (80% of the canvas), centred, no outline, no extra shapes, no page and no ruled lines. Background = the theme ground for the hour (morning `#F9D88A`, noon `#BCCEAE`, night `#26293A`).
+- Flower per icon: sweet pea (morning), poppy (noon), iris (night). Colours come from section 10.2.
 - **iOS:** deliver a square **1024 x 1024 PNG, no transparency and no rounded corners**. The system adds the mask (corner radius is about 22.4% of the width). Three alternate icons (morning, noon, night); the morning icon is the default. Changing the icon needs the alternate-icons setting, and iOS shows a confirmation when it changes.
 - **Android:** adaptive icon with a **108 x 108 dp** canvas. Keep the flower inside the central **66 x 66 dp** safe zone. Background layer = flat ground colour, foreground layer = the flower. Also supply a monochrome layer (the flower silhouette in one colour) for themed icons.
 - It must stay readable at 32 to 40 px: the flower is the whole icon, so nothing needs to disappear at small sizes.
@@ -835,9 +837,9 @@ Width is 0.62 x height for the stemmed flowers (60 / 200 x height for hollyhock,
 
 ```html
 <svg viewBox="0 0 100 100" width="1024" height="1024">
-  <rect width="100" height="100" fill="#BCCEAE"/>
-  <g style="--p:#C03C10;--c:#E6C85C">
-    <use href="#poppy" x="10" y="8" width="80" height="80"/>
+  <rect width="100" height="100" fill="#F9D88A"/>
+  <g style="--p:#EE9A1A;--c:#D4561A">
+    <use href="#sweet" x="10" y="8" width="80" height="80"/>
   </g>
 </svg>
 ```
@@ -912,7 +914,7 @@ Latin font first, so digits and Latin letters keep the brand look; only Chinese 
 1. **Main hand font: Jason Handwriting 7** (file `JasonHandwriting7.ttf`, from https://github.com/jasonhandwriting/JasonHandwriting, SIL OFL, commercial use free). Use it for greetings, mood captions and short notes only: never for body text, buttons or flower names in lists.
 2. **Size:** 30 / 40 minimum 28. Ink colour from the theme (high contrast). Tracking 0. The strokes are thin, so never go smaller.
 3. **Special line only: Beibei 贝贝氛围手写体** (brush-pen style). Allowed for exactly one line, the splash tagline 一片安静的花田, set at 40–48 px. It has no Latin letters, no 鸢, and lacks full-width colon, curly quotes, parentheses, ellipsis and middle dot, so **never use it anywhere else and never rely on fallback with it**.
-4. **Beibei delivery:** its licence is confirmed by the owner (free commercial use). Still do **not** bundle the full 10 MB font: it has only about 5,000 characters, no Latin letters and gaps in punctuation. Convert the 7 characters of the tagline to **SVG outlines** (fill = `currentColor`, so it follows the theme), or subset to those 7 characters. Keep the licence text with the font file in `design/fonts/`.
+4. **Beibei delivery:** its licence is confirmed by the owner (free commercial use). Still do **not** bundle the full 10 MB font: it has only about 5,000 characters, no Latin letters and gaps in punctuation. Convert the 7 characters of the tagline to **SVG outlines** (fill = `currentColor`, so it follows the theme), or subset to those 8 characters. Keep the licence text with the font file in `design/fonts/`.
 5. **Jason 7 gaps:** the middle dot (·) and, in 7 only, full-width parentheses （）are missing; they fall back to the body font. Avoid them in hand notes.
 6. **Subset** Jason 7 (9.3 MB) to the characters used in the app strings and regenerate when copy changes. Keep the unsubsetted OFL font in the repo's `design/fonts/` for regeneration, with the OFL text.
 7. **Fallback order** (Caveat first so digits stay in the brand hand): Caveat, Jason Handwriting 7, Xiaolai SC, LXGW WenKai, Kaiti SC.
@@ -1002,9 +1004,9 @@ Same personality as English Fieldnote: **a quiet field notebook, not a coach.** 
 | 正午 | steady, open | 下午好。给自己一个安稳的停顿。 |
 | 夜晚 | slow, soft, lowest energy | 晚上好。让这一天慢慢放下。 |
 
-At night use the softest, slowest wording and the fewest words.
-
 No user name yet: greetings are just 早上好 / 下午好 / 晚上好. Add the name after a comma only when the app has one.
+
+At night use the softest, slowest wording and the fewest words.
 
 ### Z2.4 Punctuation and style details
 
@@ -1080,8 +1082,8 @@ Per time of day (same as English): 早晨 虞美人 · 矢车菊 · 银莲花 ·
 
 | English | 简体中文 |
 |---|---|
-| Open like a poppy | 像虞美人一样绽开 |
 | Grow like a sweet pea | 像香豌豆一样生长 |
+| Open like a poppy | 像虞美人一样绽开 |
 | Close like an iris | 像鸢尾一样收拢 |
 | Breathe in / Breathe out | 吸气 / 呼气 |
 | four slow counts | 慢慢数四拍 |
@@ -1163,7 +1165,7 @@ For the Practice screens (boards E8 to E11, design system K12 to K24). Same voic
 | Breathe | 呼吸 |
 | Meditate | 冥想 |
 | Sleep | 睡眠 |
-| 4 breathing exercises (see open point 7 in K23) | 4 种呼吸练习 |
+| 5 breathing exercises | 5 种呼吸练习 |
 | 5 guided programs | 5 个引导课程 |
 | Falling asleep, or sounds | 入睡引导，或只听声音 |
 | Slow breath | 慢呼吸 |
@@ -1296,7 +1298,7 @@ A quiet field notebook, not a coach. Warm, short, unhurried. It invites; it neve
 3. **Invite, never command.** "Begin with one slow breath", not "Start now!".
 4. **No pressure, no loss.** Never mention days missed, streaks or goals. A quiet day is just a day.
 5. **No medical claims.** Say relax, settle, pause. Do not say treat, cure or heal anxiety or insomnia.
-6. **Name the flower.** "You grew a poppy."
+6. **Name the flower.** "You grew a sweet pea."
 7. **Use the hour.** Greetings and prompts follow the time of day: clear in the morning, steady at noon, slowest and softest at night.
 8. **Mood is a record.** Mood words are neutral and kind. Never rank them as good or bad.
 
@@ -1308,8 +1310,6 @@ A quiet field notebook, not a coach. Warm, short, unhurried. It invites; it neve
 | (say nothing about missed days) | You missed 3 days |
 | How are you blooming? | Rate your mood |
 
-No user name yet: greetings are just "good morning", "good afternoon", "good evening". Add the name after a comma only when the app has one.
-
 ## V2. Core strings
 
 | Key | English | 简体中文 |
@@ -1320,8 +1320,8 @@ No user name yet: greetings are just "good morning", "good afternoon", "good eve
 | home.headline.morning | Begin with one slow breath | 从一次慢慢的呼吸开始 |
 | home.headline.noon | Take a steady pause | 给自己一个安稳的停顿 |
 | home.headline.night | Let the day go | 让这一天慢慢放下 |
-| home.hero.morning | Open like a poppy | 像虞美人一样绽开 |
-| home.hero.noon | Grow like a sweet pea | 像香豌豆一样生长 |
+| home.hero.morning | Grow like a sweet pea | 像香豌豆一样生长 |
+| home.hero.noon | Open like a poppy | 像虞美人一样绽开 |
 | home.hero.night | Close like an iris | 像鸢尾一样收拢 |
 | home.begin | Begin | 开始 |
 | home.later | For later today | 今天稍后 |

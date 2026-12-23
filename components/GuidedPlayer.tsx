@@ -1,5 +1,6 @@
 "use client";
 
+import { sceneOfPart } from "@/lib/scenes";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { cues, type Voice } from "@/lib/guided";
 import type { GuidedSession } from "@/lib/session";
@@ -9,7 +10,7 @@ import { addSession, updateSettings } from "@/lib/store";
 import { partOfHour, type Part } from "@/lib/flowers";
 import PlantFlow from "./PlantFlow";
 import SessionFrame, { PauseButton, TimeBar } from "./SessionFrame";
-import { OpeningFlower, type SessionKind } from "./SessionFlowers";
+import { OpeningFlower, sessionKind, type SessionKind } from "./SessionFlowers";
 
 function readCaptionsPref() {
   try {
@@ -22,7 +23,7 @@ function readCaptionsPref() {
 // Meditation opens in five calm stages over the whole session and is completely still in between (spec 4.2).
 // Each change takes 1.2 s, ease-in-out. The start times are 0, 25, 50 and 75 percent; the full bloom comes at the end.
 export const STAGES = [0.12, 0.4, 0.7, 0.9, 1.0];
-const KIND: Record<Part, SessionKind> = { morning: "poppy", noon: "sweetpea", night: "iris" };
+const KIND: Record<Part, SessionKind> = { morning: sessionKind("morning"), noon: sessionKind("noon"), night: sessionKind("night") };
 const HAND: Record<Part, string> = { morning: "morning, guided", noon: "midday, guided", night: "evening, guided" };
 
 export function stageAt(progress: number) {
@@ -177,7 +178,7 @@ export default function GuidedPlayer({
 
   if (showPlant) {
     return (
-      <div className="player plain" data-theme={theme}>
+      <div className="player plain" data-theme={sceneOfPart(theme).theme}>
         <PlantFlow kind="meditate" title={`${topic.title} · ${minutes} min`} seconds={snap.ended ? Math.max(session.listenedSeconds, snap.duration * 0.9) : session.listenedSeconds} onDone={close} />
       </div>
     );

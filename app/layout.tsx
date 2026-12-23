@@ -17,6 +17,7 @@ import "./globals.css";
 import "./nasma.css";
 import "./fieldnote.css";
 import "./practice.css";
+import { SCENES, themeScript } from "@/lib/scenes";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
@@ -43,11 +44,11 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#bcceae",
+  themeColor: SCENES.honey.themeColor, // the morning scene; the head script updates it by hour
 };
 
-// Picks the palette from the clock before first paint: morning 6:00 to 11:00, noon 11:00 to 17:00, night 17:00 to 6:00.
-const THEME_SCRIPT = `(function(){try{var h=new Date().getHours();var t=h>=6&&h<11?"morning":h>=11&&h<17?"noon":"night";var d=document.documentElement;d.setAttribute("data-theme",t);var c={morning:"#bcceae",noon:"#f9d88a",night:"#26293a"}[t];var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",c);}catch(e){}})();`;
+// Picks the scene from the clock before first paint (built from lib/scenes.ts, so it follows `sceneOfHour`).
+const THEME_SCRIPT = themeScript();
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

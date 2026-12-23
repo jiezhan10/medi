@@ -1,5 +1,6 @@
 "use client";
 
+import { sceneOfPart } from "@/lib/scenes";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
@@ -19,7 +20,7 @@ import OfflineIcon from "./OfflineIcon";
 import PageBar from "./PageBar";
 import PlantFlow from "./PlantFlow";
 import SessionFrame, { PauseButton, TimeBar } from "./SessionFrame";
-import { OpeningFlower, type SessionKind } from "./SessionFlowers";
+import { OpeningFlower, sessionKind, type SessionKind } from "./SessionFlowers";
 import Sheet from "./Sheet";
 
 /**
@@ -166,7 +167,7 @@ export default function ProgramScreen({ programId }: { programId: string }) {
 // Silent timer session: no voice and no music. No bells, no ambient sound.
 // Same frame and the same opening flower as the guided meditation. Not designed yet: built from the K18 suggestion.
 
-const KIND: Record<Part, SessionKind> = { morning: "poppy", noon: "sweetpea", night: "iris" };
+const KIND: Record<Part, SessionKind> = { morning: sessionKind("morning"), noon: sessionKind("noon"), night: sessionKind("night") };
 const HAND: Record<Part, string> = { morning: "morning, silence", noon: "midday, silence", night: "evening, silence" };
 
 function SilentSession({ minutes, onClose }: { minutes: number; onClose: () => void }) {
@@ -231,7 +232,7 @@ function SilentSession({ minutes, onClose }: { minutes: number; onClose: () => v
 
   if (plant)
     return (
-      <div className="player plain" data-theme={theme}>
+      <div className="player plain" data-theme={sceneOfPart(theme).theme}>
         <PlantFlow kind="meditate" title={title} seconds={plant.seconds} onDone={onClose} />
       </div>
     );

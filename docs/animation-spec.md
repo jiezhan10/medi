@@ -1,5 +1,7 @@
 # Fieldnote: animation, illustration and picture spec
 
+**Scene swap (22 Dec 2026):** Morning (6:00 to 11:00) is the yellow scene with the Sweet pea; Noon (11:00 to 17:00) is the green scene with the Poppy. Night is unchanged. Boards F1 to F11 are the reference. All per-hour tables below follow the new pairing.
+
 For the developer (or Claude Code) building the app. Part A covers the breath and meditation animation. Part B covers illustrations, pictures and app assets. Source: boards E1 to E6 in the Fieldnote design file. Checked against the live boards (Exercises, Home, Splash) on 21 Dec 2026.
 
 **Part A: animation (sections 1 to 8). Part B: illustration and pictures (sections 9 to 17).**
@@ -32,7 +34,7 @@ Both screens share these elements (Designed):
 | Ground | theme background. A sun (60 x 60, right 38, top 100) in morning and noon; a small moon (40 x 40, right 42, top 104) and 5 tiny stars at night. Static. |
 | Hill | large ellipse at the bottom in the theme hill colour. Static. |
 
-Theme tokens (ink on ground): Morning ground `#BCCEAE`, ink `#2B3224`, soft `#3F5230`, track `#9DB38F`, button `#B8401C`. Noon ground `#F9D88A`, ink `#3A2336`, soft `#5A2A45`, track `#E6BC62`, button `#3A2336`. Night ground `#26293A`, ink `#F5F2EA`, soft `#A9B1E3`, track `#3C4058`, button `#A9B1E3` (text `#26293A`).
+Theme tokens (ink on ground): Morning ground `#F9D88A`, ink `#3A2336`, soft `#5A2A45`, track `#E6BC62`, button `#3A2336`. Noon ground `#BCCEAE`, ink `#2B3224`, soft `#3F5230`, track `#9DB38F`, button `#B8401C`. Night ground `#26293A`, ink `#F5F2EA`, soft `#A9B1E3`, track `#3C4058`, button `#A9B1E3` (text `#26293A`).
 
 ---
 
@@ -143,7 +145,7 @@ At 100% the flower reaches bloom (stage 5, 1.2 s). Hold 1 s, then cross-fade (40
 - Designed: with "reduce motion" on, **everything stops**. The flower shows a still frame (breath: scale 1.0; meditation: the current stage). The time bar still moves.
 - Proposed: in meditation, stage changes become a 300 ms cross-fade instead of a scale or morph. In breath, "Breathe in / Breathe out" still alternates every 6 s, so people can follow the rhythm by reading.
 - Every flower image has a label (for example "Poppy"). The pause, replay, sound and skip buttons need accessible names and are at least 48 x 48.
-- Contrast: ink on ground is 7.9:1 (morning), 10.3:1 (noon), 12.9:1 (night). Soft ink is at least 5.1:1.
+- Contrast: ink on ground is 10.3:1 (morning), 7.9:1 (noon), 12.9:1 (night). Soft ink is at least 5.1:1.
 
 ---
 
@@ -159,8 +161,8 @@ At 100% the flower reaches bloom (stage 5, 1.2 s). Hold 1 s, then cross-fade (40
 
 | | Morning | Noon | Night |
 |---|---|---|---|
-| Breath flower | Poppy 300, centre origin | Sweet pea 240 x 380, bottom origin | Iris 290, centre origin |
-| Meditation flower | Poppy 210 | Sweet pea 150 x 238 | Iris 210 |
+| Breath flower | Sweet pea 240 x 380, bottom origin | Poppy 300, centre origin | Iris 290, centre origin |
+| Meditation flower | Sweet pea 150 x 238 | Poppy 210 | Iris 210 |
 | Breath sub line | four slow counts | steady, open breaths | long, slow exhales |
 | Sample meditation | Body scan, 20 min | Midday reset, 20 min | Sleep wind-down, 30 min |
 | Breath loop | 6 s in, 6 s out | 6 s in, 6 s out | 6 s in, 6 s out (Proposed: longer exhale later) |
@@ -262,11 +264,11 @@ The timer counts down to the **start** of the final fade: with a 30 min timer th
 
 | Time of day | 1 (default) | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Morning | Poppy | Cornflower | Anemone | Hollyhock |
-| Noon | Sweet pea | Scabious | Hollyhock | Lily |
+| Morning | Sweet pea | Scabious | Hollyhock | Lily |
+| Noon | Poppy | Cornflower | Anemone | Hollyhock |
 | Night | Iris | Lavender | Moon lily | Scabious |
 
-The first flower of each hour is its **default**: it appears on Home, on the splash screen, in the app icon and as the session flower. Noon and night reuse some shapes in different colours (see 10.2).
+The first flower of each hour is its **default**: it appears on Home, on the splash screen, in the app icon and as the session flower. Morning and night reuse some shapes in different colours (see 10.2).
 
 ### 10.2 Colours per flower (CSS variables on the symbol)
 
@@ -277,11 +279,11 @@ The first flower of each hour is its **default**: it appears on Home, on the spl
 | Poppy | `poppy` | p `#C03C10`, c `#E6C85C` | `#5E6F4F` |
 | Cornflower | `corn` | p `#5C74B8`, c `#E6C85C` | `#5E6F4F` |
 | Anemone | `anem` | p `#FFFFFF`, c `#2B3224` | `#5E6F4F` |
-| Hollyhock (morning) | `holly` | p `#F3C9A0`, c `#E6C85C`, s `#5E6F4F` | built in |
+| Hollyhock (noon) | `holly` | p `#F3C9A0`, c `#E6C85C`, s `#5E6F4F` | built in |
 | Sweet pea | `sweet` | p `#EE9A1A`, c `#D4561A` | `#5E8C5A` |
-| Scabious (noon) | `scab` | p `#F7D774`, c `#E56F2C` | `#5E8C5A` |
-| Hollyhock (noon) | `holly` | p `#F29A2E`, c `#FBE08A`, s `#5E8C5A` | built in |
-| Lily (noon) | `lily` | p `#F8C25A`, c `#E56F2C` | `#5E8C5A` |
+| Scabious (morning) | `scab` | p `#F7D774`, c `#E56F2C` | `#5E8C5A` |
+| Hollyhock (morning) | `holly` | p `#F29A2E`, c `#FBE08A`, s `#5E8C5A` | built in |
+| Lily (morning) | `lily` | p `#F8C25A`, c `#E56F2C` | `#5E8C5A` |
 | Iris | `iris` | p `#6B5BA8`, p2 `#8A7AC8`, c `#EBD27A` | `#7C9A78` |
 | Lavender | `lav` | p `#8A7AC8`, s `#7C9A78` | built in |
 | Moon lily | `lily` | p `#E8E4FA`, c `#EBD27A` | `#7C9A78` |
@@ -326,11 +328,11 @@ Card 342 x 364, radius 28, background = theme `card`. In the upper part (about 1
 
 | Flower | Height | Centre x | Tilt | Morning | Noon | Night |
 |---|---|---|---|---|---|---|
-| 1 | 290 | 285 | 5 | Cornflower | Scabious | Lavender |
-| 2 | 250 | 120 | -5 | Poppy | Sweet pea | Iris |
-| 3 | 200 | 205 | -2 | Anemone | Hollyhock | Moon lily |
-| 4 | 190 | 45 | 5 | Hollyhock | Lily | Scabious |
-| 5 | 170 | 345 | 9 | Poppy | Sweet pea | Iris |
+| 1 | 290 | 285 | 5 | Scabious | Cornflower | Lavender |
+| 2 | 250 | 120 | -5 | Sweet pea | Poppy | Iris |
+| 3 | 200 | 205 | -2 | Hollyhock | Anemone | Moon lily |
+| 4 | 190 | 45 | 5 | Lily | Hollyhock | Scabious |
+| 5 | 170 | 345 | 9 | Sweet pea | Poppy | Iris |
 
 Width is 0.62 x height for the stemmed flowers (60 / 200 x height for hollyhock, 60 / 160 x height for lavender).
 - Shown about one second. No spinner. Sound stays off.
@@ -338,8 +340,8 @@ Width is 0.62 x height for the stemmed flowers (60 / 200 x height for hollyhock,
 ## 14. App icon
 
 - **Chosen concept A: the hour's flower on the hour's ground.** On a 100 x 100 canvas the default flower head is drawn at x 10, y 8, 80 x 80 (80% of the canvas), centred, no outline, no extra shapes, no page and no ruled lines.
-- The icon background is the theme ground for the hour (morning `#BCCEAE`, noon `#F9D88A`, night `#26293A`).
-- Flower: poppy (morning), sweet pea (noon), iris (night).
+- The icon background is the theme ground for the hour (morning `#F9D88A`, noon `#BCCEAE`, night `#26293A`).
+- Flower: sweet pea (morning), poppy (noon), iris (night).
 - **iOS:** deliver a square **1024 x 1024 PNG, no transparency and no rounded corners**. The system adds the mask (corner radius is about 22.4% of the width). Three alternate icons (morning, noon, night); the morning icon is the default. Changing the icon needs the alternate-icons setting, and iOS shows a confirmation when it changes.
 - **Android:** adaptive icon with a **108 x 108 dp** canvas. Keep the flower inside the central **66 x 66 dp** safe zone. Background layer = flat ground colour, foreground layer = the flower. Also supply a monochrome layer (the flower silhouette in one colour) for themed icons.
 - It must stay readable at 32 to 40 px: the flower is the whole icon.
@@ -474,8 +476,8 @@ Chinese characters fill the whole square of the font size, so they look larger t
 | Morning breath · 7 min | 晨间呼吸 · 7 分钟 |
 | Midday reset · 5 min | 午间调息 · 5 分钟 |
 | Wind down · 10 min | 睡前放松 · 10 分钟 |
-| Open like a poppy | 像虞美人一样绽开 |
 | Grow like a sweet pea | 像香豌豆一样生长 |
+| Open like a poppy | 像虞美人一样绽开 |
 | Close like an iris | 像鸢尾一样收拢 |
 | Begin | 开始 |
 | For later today | 今天稍后 |

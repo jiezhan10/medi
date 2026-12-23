@@ -11,7 +11,7 @@ import { useI18n } from "@/lib/i18n";
 import Flower from "@/components/Flower";
 import PlantFlow from "@/components/PlantFlow";
 import SessionFrame, { PauseButton, ReplayIcon, SoundIcon, TimeBar } from "@/components/SessionFrame";
-import { BreathFlower, type SessionKind } from "@/components/SessionFlowers";
+import { BreathFlower, sessionKind, type SessionKind } from "@/components/SessionFlowers";
 import { HERO, partOfHour, type Part } from "@/lib/flowers";
 
 
@@ -20,7 +20,7 @@ const OUT_SCALE = 0.84;
 const IN_SCALE = 1.05;
 const EASE = "cubic-bezier(0.42, 0, 0.58, 1)";
 
-const KIND: Record<Part, SessionKind> = { morning: "poppy", noon: "sweetpea", night: "iris" };
+const KIND: Record<Part, SessionKind> = { morning: sessionKind("morning"), noon: sessionKind("noon"), night: sessionKind("night") };
 const HAND: Record<Part, string> = { morning: "morning breath", noon: "midday light", night: "evening stillness" };
 const SUB: Record<Part, string> = { morning: "four slow counts", noon: "steady, open breaths", night: "long, slow exhales" };
 
