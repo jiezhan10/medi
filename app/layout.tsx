@@ -52,11 +52,16 @@ export const viewport: Viewport = {
 // Picks the scene from the clock before first paint (built from lib/scenes.ts, so it follows `sceneOfHour`).
 const THEME_SCRIPT = themeScript();
 
+// The exported pages are written in the default language (Chinese). For a visitor who chose English, hide the page
+// until React has switched it, so no Chinese frame shows first. LangSync removes the flag; the timer is a safety net.
+const BOOT_SCRIPT = `try{if(localStorage.getItem("nasma:lang")==="en"){var e=document.documentElement;e.lang="en";e.setAttribute("data-boot","en");setTimeout(function(){e.removeAttribute("data-boot")},2500)}}catch(_){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="zh-Hans" dir="ltr" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
       </head>
       <body>
         <FlowerDefs />

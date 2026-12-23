@@ -1,5 +1,5 @@
 // Offline support for Fieldnote. Paths are relative to this file, so it works under any base path.
-const CACHE = "nasma-v2";
+const CACHE = "nasma-v3"; // v3: route data is no longer served from the cache first (a stale copy made tab switches reload the page)
 const MEDIA_CACHE = "nasma-media-v1"; // filled on demand by the "save offline" button and by plays
 const SHELL = [
   "./",
@@ -92,6 +92,24 @@ self.addEventListener("fetch", (event) => {
           return res;
         })
         .catch(() => caches.match(req).then((hit) => hit || caches.match("./app/"))),
+    );
+    return;
+  }
+
+  // Route data of the app router (the .txt files behind a tab switch) changes with every build: network first.
+  // A copy left from an older build makes the router give up and reload the whole page, which flashes the unstyled,
+  // untranslated exported page (Chinese, empty store) between two screens.
+  if (url.pathname.endsWith(".txt") || url.searchParams.has("_rsc")) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req)),
     );
     return;
   }

@@ -2026,3 +2026,7 @@ html[dir="ltr"] .lp-brand {
 .auth-msg.ok {
   background: color-mix(in srgb, var(--sun) 60%, transparent);
 }
+
+/* Until the language is applied, an English visitor sees the ground colour, not a frame of Chinese (see BOOT_SCRIPT in the root layout). */
+html[data-boot] .shell,
+html[data-boot] .lp { visibility: hidden; }

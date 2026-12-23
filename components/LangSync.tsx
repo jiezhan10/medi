@@ -6,6 +6,9 @@ import { applyDocument, useLang } from "@/lib/i18n";
 /** Keeps <html lang dir> and the tab title in step with the chosen language. */
 export default function LangSync() {
   const lang = useLang();
-  useEffect(() => applyDocument(lang), [lang]);
+  useEffect(() => {
+    applyDocument(lang);
+    document.documentElement.removeAttribute("data-boot"); // the page is in the right language now
+  }, [lang]);
   return null;
 }
