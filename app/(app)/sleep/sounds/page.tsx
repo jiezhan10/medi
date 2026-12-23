@@ -5,6 +5,7 @@ import FlowerHead from "@/components/FlowerHead";
 import Icon from "@/components/Icon";
 import PageBar from "@/components/PageBar";
 import PlantFlow from "@/components/PlantFlow";
+import { usePart } from "@/lib/use-hour";
 import Sheet from "@/components/Sheet";
 import { resolveSleepTimer, useChoices } from "@/lib/choices";
 import { partOfHour, type Part } from "@/lib/flowers";
@@ -19,10 +20,9 @@ export default function SleepSoundsPage() {
   const choices = useChoices();
   const player = useSleepPlayer();
   const [group, setGroup] = useState<"nature" | "music">("nature");
-  const [part, setPart] = useState<Part>("morning");
+  const part = usePart();
   const [sheet, setSheet] = useState(false);
 
-  useEffect(() => setPart(partOfHour(new Date().getHours())), []);
   const savedTimer = resolveSleepTimer(choices);
   useEffect(() => initSleepTimer(savedTimer), [savedTimer]);
 

@@ -776,12 +776,6 @@ button.field-flower {
   cursor: pointer;
 }
 
-.session-mixer {
-  margin-top: 14px;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
 @media (max-height: 780px) {
   .breath-stage-flower { zoom: 0.78; }
   .med-flower { zoom: 0.85; }
@@ -883,8 +877,6 @@ button.field-flower {
   border-radius: 50%;
   background: var(--hill);
 }
-
-.session-mixer input { accent-color: var(--text); }
 
 /* =====================================================================
    Simplified Chinese (zh-Hans): typography

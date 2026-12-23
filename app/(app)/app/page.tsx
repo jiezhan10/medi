@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import Flower from "@/components/Flower";
 import HomeMeadow from "@/components/HomeMeadow";
@@ -11,6 +10,7 @@ import { suggestionOfHour } from "@/lib/home-clock";
 import { LOOKS, type Paint, type Symbol9 } from "@/lib/home-scene";
 import { sceneOfHour } from "@/lib/scenes";
 import { useI18n } from "@/lib/i18n";
+import { useHour } from "@/lib/use-hour";
 
 // Home (design system K4). Two clocks, never derived from each other (K4.2):
 //   the look      = sceneOfHour(hour)      06:00, 11:00, 17:00  (colours, meadow, sun or moon, title, cards)
@@ -50,8 +50,7 @@ const LETTERS = { en: ["M", "T", "W", "T", "F", "S", "S"], zh: ["一", "二", "�
 export default function Today() {
   const { t, brand, lang } = useI18n();
   const { plantings } = useStore();
-  const [hour, setHour] = useState<number | null>(null);
-  useEffect(() => setHour(new Date().getHours()), []);
+  const hour = useHour();
 
   const h = hour ?? 8;
   const look = sceneOfHour(h);

@@ -6,7 +6,7 @@ import { cues, type Voice } from "@/lib/guided";
 import type { GuidedSession } from "@/lib/session";
 import { formatClock } from "@/lib/content";
 import { useI18n } from "@/lib/i18n";
-import { addSession, updateSettings } from "@/lib/store";
+import { addSession } from "@/lib/store";
 import { partOfHour, type Part } from "@/lib/flowers";
 import PlantFlow from "./PlantFlow";
 import SessionFrame, { PauseButton, TimeBar } from "./SessionFrame";
@@ -61,18 +61,15 @@ export function useTween(target: number, ms: number) {
 export default function GuidedPlayer({
   session,
   voice,
-  musicVolume,
   onClose,
 }: {
   session: GuidedSession;
   voice: Voice;
-  musicVolume: number;
   onClose: () => void;
 }) {
   const { t } = useI18n();
   const snap = useSyncExternalStore(session.subscribe, () => session.snapshot, () => session.snapshot);
   const [captions, setCaptions] = useState(true);
-  const [vol, setVol] = useState(musicVolume);
   const [reduce, setReduce] = useState(false);
   // The theme is the one in force when the session starts, and stays for the whole session.
   const [theme] = useState<Part>(() => partOfHour(new Date().getHours()));
@@ -145,12 +142,6 @@ export default function GuidedPlayer({
     }
   }
 
-  function changeVol(v: number) {
-    setVol(v);
-    session.setMusicVolume(v);
-    updateSettings({ musicVolume: v });
-  }
-
   const progress = snap.duration ? Math.min(1, snap.time / snap.duration) : 0;
   const stage = stageAt(progress);
   // Reduced motion: the stage still changes, but in a quick 300 ms step instead of a slow opening.
@@ -210,12 +201,6 @@ export default function GuidedPlayer({
               +15
             </button>
           </div>
-          {session.hasMusic && (
-            <label className="mixer session-mixer">
-              <span>{t("Music")}</span>
-              <input type="range" min={0} max={1} step={0.05} value={vol} onChange={(e) => changeVol(Number(e.target.value))} aria-label={t("Music volume")} />
-            </label>
-          )}
         </>
       }
     >
