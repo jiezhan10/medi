@@ -8,6 +8,7 @@
     "build": "next build",
     "preview": "python3 -m http.server -d out 3000",
     "lint": "tsc --noEmit",
+    "test:home": "node scripts/test-home-clock.mts",
     "icons": "python3 -I scripts/make_icons.py",
     "icon-symbols": "python3 -I scripts/build_icons_ts.py",
     "audio": "python3 -I scripts/build_audio.py",

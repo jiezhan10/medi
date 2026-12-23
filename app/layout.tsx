@@ -17,6 +17,8 @@ import "./globals.css";
 import "./nasma.css";
 import "./fieldnote.css";
 import "./practice.css";
+import "./home.css";
+import "./you.css";
 import { SCENES, themeScript } from "@/lib/scenes";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
