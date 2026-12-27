@@ -183,10 +183,10 @@ export default function ProgressPage() {
           <button
             className="btn secondary block"
             onClick={() => {
-              if (window.confirm(t("Delete all history from this device?"))) clearAll();
+              if (window.confirm(t("Delete all history, on this device and in your account?"))) clearAll();
             }}
           >
-            {t("Delete history from this device")}
+            {t("Delete all my history")}
           </button>
         </p>
       )}

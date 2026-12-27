@@ -10,7 +10,8 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   // Lets a phone on the same Wi-Fi load the dev server (dev only, ignored in the static build).
-  allowedDevOrigins: ["192.168.2.167", "*.local"],
+  // Home Wi-Fi addresses change when the router hands out a new one, so the whole 192.168.x.x range is allowed.
+  allowedDevOrigins: ["192.168.2.198", "192.168.*.*", "*.local"],
 };
 
 export default nextConfig;

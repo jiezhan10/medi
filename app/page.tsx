@@ -20,7 +20,7 @@ const FEATURES = [
   { title: "Synced captions", text: "The sentence being spoken appears on screen, so you can follow even without headphones." },
   { title: "Keeps playing with the screen locked", text: "Put the phone down and close your eyes. Full control from the lock screen." },
   { title: "Works offline", text: "Save a meditation to your device with one tap and listen on a flight or anywhere without signal." },
-  { title: "No account, no ads", text: "Open the app and start. Your progress stays on your device. No sign-in, no ads and no selling your data." },
+  { title: "Your progress is kept", text: "Make a free account and your sessions and flowers follow you to any phone, even if you remove the app and add it again. No ads and no selling your data." },
   { title: "Original music", text: "Eight pieces made for the moment, in a clean continuous loop, with no licensing worries." },
 ];
 

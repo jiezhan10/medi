@@ -97,6 +97,9 @@ export interface Syncer {
   session(r: SessionRecord): void;
   mood(r: MoodRecord): void;
   settings(s: Settings): void;
+  planting(r: Planting): void;
+  /** Delete the cloud copy too, otherwise the next sync would bring the history back. */
+  clear(): void;
 }
 let syncer: Syncer | null = null;
 export function setSyncer(s: Syncer | null) {
@@ -169,11 +172,12 @@ export function addMood(mood: MoodRecord["mood"]) {
   syncer?.mood(record);
 }
 
-/** Plant one flower for a finished session. Local only for now (see README). */
+/** Plant one flower for a finished session. */
 export function addPlanting(p: Omit<Planting, "id" | "at"> & { at?: string }): Planting {
   const s = read();
   const record: Planting = { ...p, id: newId(), at: p.at ?? new Date().toISOString() };
   write({ ...s, plantings: [record, ...s.plantings] });
+  syncer?.planting(record);
   return record;
 }
 
@@ -204,17 +208,31 @@ export function updateSettings(patch: Partial<Settings>) {
 }
 
 /** Merge records from the cloud into the local copy (union by id). Returns what the cloud is missing. */
-export function mergeRemote(remote: { sessions: SessionRecord[]; moods: MoodRecord[]; settings?: Partial<Settings> | null }) {
+export function mergeRemote(remote: {
+  sessions: SessionRecord[];
+  moods: MoodRecord[];
+  /** null = the cloud could not be asked for flowers (e.g. the table is not set up yet): leave them alone. */
+  plantings: Planting[] | null;
+  settings?: Partial<Settings> | null;
+}) {
   const s = read();
   const sIds = new Set(s.sessions.map((x) => x.id));
   const mIds = new Set(s.moods.map((x) => x.id));
+  const pIds = new Set(s.plantings.map((x) => x.id));
   const sessions = [...s.sessions, ...remote.sessions.filter((x) => !sIds.has(x.id))].sort((a, b) => b.endedAt.localeCompare(a.endedAt)).slice(0, 1000);
   const moods = [...s.moods, ...remote.moods.filter((x) => !mIds.has(x.id))].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 500);
+  const plantings = remote.plantings ? [...s.plantings, ...remote.plantings.filter((x) => !pIds.has(x.id))].sort((a, b) => b.at.localeCompare(a.at)) : s.plantings;
   const settings = remote.settings ? { ...s.settings, ...remote.settings } : s.settings;
-  write({ ...s, sessions, moods, settings });
+  write({ ...s, sessions, moods, plantings, settings });
   const remoteSIds = new Set(remote.sessions.map((x) => x.id));
   const remoteMIds = new Set(remote.moods.map((x) => x.id));
-  return { sessions: sessions.filter((x) => !remoteSIds.has(x.id)), moods: moods.filter((x) => !remoteMIds.has(x.id)), settings };
+  const remotePIds = new Set((remote.plantings ?? []).map((x) => x.id));
+  return {
+    sessions: sessions.filter((x) => !remoteSIds.has(x.id)),
+    moods: moods.filter((x) => !remoteMIds.has(x.id)),
+    plantings: remote.plantings ? plantings.filter((x) => !remotePIds.has(x.id)) : [],
+    settings,
+  };
 }
 
 /** Wipe local history (used when a different person signs in on this device). */
@@ -224,6 +242,7 @@ export function resetLocal() {
 
 export function clearAll() {
   write({ ...EMPTY, settings: read().settings });
+  syncer?.clear();
 }
 
 // ---------- derived stats ----------

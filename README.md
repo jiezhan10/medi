@@ -39,7 +39,9 @@ Fieldnote is "practice that grows": a meditation app that keeps a field. The bra
 - Nature sounds are still generated in the browser (Web Audio).
 - The raw files (one voice clip per sentence, music segments and original images) live in the `assets-raw` branch. To rebuild after a script change: `npm run audio -- <raw folder>`. The script stretches the silences so each meditation comes out at exactly its target length, and generates the timing file for the captions.
 
-All user data is stored on the device only (localStorage). A meditation can be saved to the device and used offline.
+Sign-in is required (`REQUIRE_LOGIN` in `lib/brand.ts`). Sessions, moods, the flower field and settings are saved on the device (localStorage) and mirrored to the signed-in user's Supabase account by `lib/sync.ts`. This matters on iPhone: removing a home-screen app deletes its local storage, so after adding it again you sign in and everything is restored from the account. A meditation can be saved to the device and used offline.
+
+**Supabase setup (once per project):** run `supabase/schema.sql` in the Supabase SQL Editor. It creates every table, the row level security policies and the two functions the app calls. Then put the project URL and publishable key into `lib/brand.ts`, and add your site URL under Authentication, URL Configuration.
 
 ## Installing on your phone
 

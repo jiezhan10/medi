@@ -30,11 +30,27 @@ export function useAuth(): AuthValue {
   return v;
 }
 
+/**
+ * The signed-in user as last saved on this device. Used when the access token has run out while there is no network:
+ * Supabase then cannot renew it and reports no session, which would lock a signed-in person out of an app that is meant to work offline.
+ * A token the server really rejected is removed from storage, so this only finds a user who is still signed in.
+ */
+function storedUser(): User | null {
+  try {
+    const raw = window.localStorage.getItem("nasma:auth");
+    const parsed = raw ? (JSON.parse(raw) as { user?: User; refresh_token?: string }) : null;
+    return parsed?.user && parsed.refresh_token ? parsed.user : null;
+  } catch {
+    return null;
+  }
+}
+
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const origin = () => (typeof window === "undefined" ? SITE : window.location.origin + base);
 
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
+  const [offlineUser, setOfflineUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [sync, setSync] = useState<SyncState>("off");
 
@@ -50,19 +66,28 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     supabase.auth.getSession().then(({ data }) => {
       if (!alive) return;
       setSession(data.session);
+      setOfflineUser(data.session ? null : storedUser());
       setLoading(false);
       if (data.session) void run(data.session.user.id);
     });
     const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
       setSession(s);
+      if (s) setOfflineUser(null);
       if (event === "SIGNED_IN" && s) void run(s.user.id);
       if (event === "SIGNED_OUT") {
+        setOfflineUser(null);
         stopSync();
         setSync("off");
       }
     });
     // Come back online or return to the tab: push anything written while offline.
-    const onOnline = () => supabase.auth.getSession().then(({ data }) => data.session && void run(data.session.user.id));
+    const onOnline = () =>
+      supabase.auth.getSession().then(({ data }) => {
+        if (!data.session) return;
+        setSession(data.session);
+        setOfflineUser(null);
+        void run(data.session.user.id);
+      });
     window.addEventListener("online", onOnline);
     return () => {
       alive = false;
@@ -73,7 +98,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
 
   const value = useMemo<AuthValue>(
     () => ({
-      user: session?.user ?? null,
+      user: session?.user ?? offlineUser,
       loading,
       sync,
       async signIn(email, password) {
@@ -118,7 +143,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
         if (session) await run(session.user.id);
       },
     }),
-    [session, loading, sync, run],
+    [session, offlineUser, loading, sync, run],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

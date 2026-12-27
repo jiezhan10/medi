@@ -1,5 +1,5 @@
 import { supabase } from "./supabase";
-import { mergeRemote, resetLocal, setSyncer, type MoodRecord, type SessionRecord, type Settings } from "./store";
+import { mergeRemote, resetLocal, setSyncer, type MoodRecord, type Planting, type SessionKind, type SessionRecord, type Settings } from "./store";
 
 const OWNER_KEY = "nasma:owner";
 
@@ -12,6 +12,10 @@ function toMoodRow(userId: string, r: MoodRecord) {
   return { user_id: userId, client_id: r.id, mood: r.mood, at: r.at };
 }
 
+function toPlantingRow(userId: string, r: Planting) {
+  return { user_id: userId, client_id: r.id, flower: r.flower, x: r.x, y: r.y, kind: r.kind, title: r.title, seconds: Math.max(1, Math.round(r.seconds)), planted_at: r.at };
+}
+
 /** Start mirroring local writes to the cloud for this user. */
 export function startSync(userId: string) {
   setSyncer({
@@ -19,6 +23,10 @@ export function startSync(userId: string) {
     mood: (r) => void supabase.from("nasma_moods").upsert(toMoodRow(userId, r), { onConflict: "user_id,client_id" }).then(() => {}),
     settings: (s) =>
       void supabase.from("nasma_settings").upsert({ user_id: userId, data: s, updated_at: new Date().toISOString() }, { onConflict: "user_id" }).then(() => {}),
+    planting: (r) => void supabase.from("nasma_plantings").upsert(toPlantingRow(userId, r), { onConflict: "user_id,client_id" }).then(() => {}),
+    clear: () => {
+      for (const table of ["nasma_sessions", "nasma_moods", "nasma_plantings"]) void supabase.from(table).delete().eq("user_id", userId).then(() => {});
+    },
   });
 }
 
@@ -34,10 +42,11 @@ export async function reconcile(userId: string): Promise<{ ok: boolean }> {
     if (owner && owner !== userId) resetLocal();
     window.localStorage.setItem(OWNER_KEY, userId);
 
-    const [s, m, st] = await Promise.all([
+    const [s, m, st, pl] = await Promise.all([
       supabase.from("nasma_sessions").select("client_id,kind,title,seconds,ended_at").order("ended_at", { ascending: false }).limit(1000),
       supabase.from("nasma_moods").select("client_id,mood,at").order("at", { ascending: false }).limit(500),
       supabase.from("nasma_settings").select("data").eq("user_id", userId).maybeSingle(),
+      supabase.from("nasma_plantings").select("client_id,flower,x,y,kind,title,seconds,planted_at").order("planted_at", { ascending: false }).limit(2000),
     ]);
     if (s.error || m.error || st.error) return { ok: false };
 
@@ -51,11 +60,28 @@ export async function reconcile(userId: string): Promise<{ ok: boolean }> {
     const moods: MoodRecord[] = (m.data as Row<{ mood: MoodRecord["mood"]; at: string }>[]).map((r) => ({ id: r.client_id, mood: r.mood, at: r.at }));
     const remoteSettings = (st.data?.data ?? null) as Partial<Settings> | null;
 
-    const missing = mergeRemote({ sessions, moods, settings: remoteSettings });
+    // The flower field is best effort: if its table is not set up (supabase/plantings.sql), the rest still syncs.
+    const plantings: Planting[] | null = pl.error
+      ? null
+      : (pl.data as Row<{ flower: string; x: number; y: number; kind: SessionKind; title: string; seconds: number; planted_at: string }>[]).map((r) => ({
+          id: r.client_id,
+          flower: r.flower,
+          x: r.x,
+          y: r.y,
+          at: r.planted_at,
+          kind: r.kind,
+          title: r.title,
+          seconds: r.seconds,
+        }));
+
+    const missing = mergeRemote({ sessions, moods, plantings, settings: remoteSettings });
 
     const jobs: PromiseLike<unknown>[] = [];
     for (let i = 0; i < missing.sessions.length; i += 200) {
       jobs.push(supabase.from("nasma_sessions").upsert(missing.sessions.slice(i, i + 200).map((r) => toSessionRow(userId, r)), { onConflict: "user_id,client_id" }));
+    }
+    for (let i = 0; i < missing.plantings.length; i += 200) {
+      jobs.push(supabase.from("nasma_plantings").upsert(missing.plantings.slice(i, i + 200).map((r) => toPlantingRow(userId, r)), { onConflict: "user_id,client_id" }));
     }
     if (missing.moods.length) jobs.push(supabase.from("nasma_moods").upsert(missing.moods.map((r) => toMoodRow(userId, r)), { onConflict: "user_id,client_id" }));
     jobs.push(supabase.from("nasma_settings").upsert({ user_id: userId, data: missing.settings, updated_at: new Date().toISOString() }, { onConflict: "user_id" }));
