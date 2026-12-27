@@ -4,7 +4,7 @@ Start here. Updated 22 Dec 2026. Phone layout only (390 px). **The wide-screen l
 
 ## Scene swap (decided 22 Dec 2026)
 
-Morning (06:00 to 11:00) is now the **yellow scene with the Sweet pea family** and Noon (11:00 to 17:00) is the **green scene with the Poppy family**. Night is unchanged. Colours, components, flowers, app icon, wordmark and splash all swap together. Words stay with the hour (greetings, "Morning breath", "Midday reset", Meditate suggestions). The F boards and every md file already show the new pairing. Saved flowers keep their flower id, so history does not change.
+Morning (06:00 to 11:00) is now the **yellow scene with the Sweet pea family** and Noon (11:00 to 17:00) is the **green scene with the Poppy family**. Night is unchanged. Colours, components, flowers, wordmark and splash all swap together. The app icon does not change: it is always the poppy on sage. Words stay with the hour (greetings, "Morning breath", "Midday reset", Meditate suggestions). The F boards and every md file already show the new pairing. Saved flowers keep their flower id, so history does not change.
 
 Suggested order for code: job 1, the swap (scene bundles `honey` / `sage` / `night`, one hour to bundle function, tests at 05:59, 06:00, 10:59, 11:00, 16:59, 17:00). Job 2, the Practice redesign.
 

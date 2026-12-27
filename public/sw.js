@@ -1,5 +1,5 @@
 // Offline support for Fieldnote. Paths are relative to this file, so it works under any base path.
-const CACHE = "nasma-v3"; // v3: route data is no longer served from the cache first (a stale copy made tab switches reload the page)
+const CACHE = "nasma-v4"; // v4: new app icon. v3: route data is no longer served from the cache first (a stale copy made tab switches reload the page)
 const MEDIA_CACHE = "nasma-media-v1"; // filled on demand by the "save offline" button and by plays
 const SHELL = [
   "./",

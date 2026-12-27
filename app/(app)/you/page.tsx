@@ -75,20 +75,20 @@ export default function YouPage() {
       )}
 
       <div className="you-privacy">
-        <p>{t("Your field and mood stay on this device.")}</p>
+        <p>{t("Your field and mood are saved to your account.")}</p>
         {sessions.length + moods.length + plantings.length > 0 && (
           <button className="you-delete" onClick={() => setConfirm(true)}>
             {/* The icon set has no bin, so the board's small line bin is drawn here. */}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" />
             </svg>
-            {t("Delete history from this device")}
+            {t("Delete all my history")}
           </button>
         )}
       </div>
 
       <Sheet open={confirm} onClose={() => setConfirm(false)} title={t("Delete history")}>
-        <p className="you-confirm-text">{t("Delete all flowers and moods from this device? This can't be undone.")}</p>
+        <p className="you-confirm-text">{t("Delete all flowers and moods, on this device and in your account? This can't be undone.")}</p>
         <div className="you-confirm-actions">
           {/* Cancel comes first, so it is the focused, default action. */}
           <button className="btn block" onClick={() => setConfirm(false)}>{t("Cancel")}</button>

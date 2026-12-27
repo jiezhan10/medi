@@ -2,8 +2,8 @@
 //
 // Three looks: honey (yellow), sage (green) and night. The clock decides which one is shown, through ONE
 // function, `sceneOfHour`. Everything that changes with the look lives in the bundle below:
-// the CSS theme name, the theme colour of the browser bar, the hero flower, the flower family, the splash meadow,
-// the app icon. No other file chooses a colour or a flower family by hour name.
+// the CSS theme name, the theme colour of the browser bar, the hero flower, the flower family, the splash meadow.
+// The app icon does not change with the scene (scripts/make_icons.py). No other file chooses a colour or a flower family by hour name.
 //
 // Words stay with the hour (greetings, "Morning breath", "Midday reset", Meditate suggestions), so the
 // hour names `Part` still exist for text. A scene is only the look.
@@ -20,14 +20,12 @@ export interface Scene {
   theme: SceneId;
   /** Browser bar colour, equal to the ground token. */
   themeColor: string;
-  /** The default flower: Home, splash, app icon, session flower. */
+  /** The default flower: Home, splash, session flower. */
   hero: FlowerId;
   /** The four flowers offered at the end of a session, default first. */
   family: [FlowerId, FlowerId, FlowerId, FlowerId];
   /** Splash meadow, tall to short (K11). */
   meadow: [FlowerId, FlowerId, FlowerId, FlowerId, FlowerId];
-  /** App icon (concept A): the hero head on the ground. */
-  icon: { ground: string; symbol: string; vars: string };
 }
 
 export const SCENES: Record<SceneId, Scene> = {
@@ -36,21 +34,18 @@ export const SCENES: Record<SceneId, Scene> = {
     hero: "sweetpea",
     family: ["sweetpea", "scabious-n", "hollyhock-n", "lily"],
     meadow: ["scabious-n", "sweetpea", "hollyhock-n", "lily", "sweetpea"],
-    icon: { ground: "#F9D88A", symbol: "sweet", vars: "--p:#EE9A1A;--c:#D4561A" },
   },
   sage: {
     id: "sage", theme: "sage", themeColor: "#bcceae",
     hero: "poppy",
     family: ["poppy", "cornflower", "anemone", "hollyhock-m"],
     meadow: ["cornflower", "poppy", "anemone", "hollyhock-m", "poppy"],
-    icon: { ground: "#BCCEAE", symbol: "poppy", vars: "--p:#C03C10;--c:#E6C85C" },
   },
   night: {
     id: "night", theme: "night", themeColor: "#26293a",
     hero: "iris",
     family: ["iris", "lavender", "moonlily", "scabious-e"],
     meadow: ["lavender", "iris", "moonlily", "scabious-e", "iris"],
-    icon: { ground: "#26293A", symbol: "iris", vars: "--p:#6B5BA8;--p2:#8A7AC8;--c:#EBD27A" },
   },
 };
 

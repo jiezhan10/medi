@@ -268,7 +268,7 @@ The timer counts down to the **start** of the final fade: with a 30 min timer th
 | Noon | Poppy | Cornflower | Anemone | Hollyhock |
 | Night | Iris | Lavender | Moon lily | Scabious |
 
-The first flower of each hour is its **default**: it appears on Home, on the splash screen, in the app icon and as the session flower. Morning and night reuse some shapes in different colours (see 10.2).
+The first flower of each hour is its **default**: it appears on Home, on the splash screen and as the session flower. The app icon is always the poppy (section 14). Morning and night reuse some shapes in different colours (see 10.2).
 
 ### 10.2 Colours per flower (CSS variables on the symbol)
 
@@ -339,10 +339,10 @@ Width is 0.62 x height for the stemmed flowers (60 / 200 x height for hollyhock,
 
 ## 14. App icon
 
-- **Chosen concept A: the hour's flower on the hour's ground.** On a 100 x 100 canvas the default flower head is drawn at x 10, y 8, 80 x 80 (80% of the canvas), centred, no outline, no extra shapes, no page and no ruled lines.
-- The icon background is the theme ground for the hour (morning `#F9D88A`, noon `#BCCEAE`, night `#26293A`).
-- Flower: sweet pea (morning), poppy (noon), iris (night).
-- **iOS:** deliver a square **1024 x 1024 PNG, no transparency and no rounded corners**. The system adds the mask (corner radius is about 22.4% of the width). Three alternate icons (morning, noon, night); the morning icon is the default. Changing the icon needs the alternate-icons setting, and iOS shows a confirmation when it changes.
+- **Chosen concept A: a flower on a flat ground.** There is one app icon, the poppy on sage (the noon scene), and it does not change with the hour. On a 100 x 100 canvas the flower head is drawn at x 10, y 8, 80 x 80 (80% of the canvas), centred, no outline, no extra shapes, no page and no ruled lines.
+- The icon background is the sage ground `#BCCEAE`.
+- Flower: poppy.
+- **iOS:** deliver a square **1024 x 1024 PNG, no transparency and no rounded corners**. The system adds the mask (corner radius is about 22.4% of the width). There are no alternate icons.
 - **Android:** adaptive icon with a **108 x 108 dp** canvas. Keep the flower inside the central **66 x 66 dp** safe zone. Background layer = flat ground colour, foreground layer = the flower. Also supply a monochrome layer (the flower silhouette in one colour) for themed icons.
 - It must stay readable at 32 to 40 px: the flower is the whole icon.
 - Concepts B (a flower pressed on a notebook page) and C (three flowers on a hill) were drawn on the E6 board and are **not chosen**. Do not build them.
@@ -364,7 +364,7 @@ Width is 0.62 x height for the stemmed flowers (60 / 200 x height for hollyhock,
 | Leaf, hill, sun, moon, stars | SVG | SVG |
 | Home hero meadow x 3 hours | SVG scene | SVG (or PNG 684 x 380 at 2x) |
 | Splash meadow x 3 hours | SVG scene | SVG, full width |
-| App icons x 3 hours | SVG | iOS 1024 PNG; Android adaptive layers |
+| App icon (one) | SVG | iOS 1024 PNG; Android adaptive layers |
 | Wordmark (colour, on dark, mono) | SVG | SVG |
 
 - File names: lowercase, words joined with underscores, no spaces (for example `flower_poppy_head.svg`, `meadow_home_noon.svg`).
@@ -376,7 +376,7 @@ Width is 0.62 x height for the stemmed flowers (60 / 200 x height for hollyhock,
 
 1. Final shapes for lavender, hollyhock and moon lily at the large breath sizes. They are drawn small so far.
 2. Whether the app draws the meadow in code from the stem and leaf parts, or ships it as one SVG per hour.
-3. Alternate icons: confirm that both stores allow the changing icon for this app.
+3. Alternate icons: closed. There is one app icon (section 14).
 
 ---
 

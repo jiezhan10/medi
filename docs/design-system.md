@@ -4,7 +4,7 @@ The single source of truth for building Fieldnote: brand, tokens, components, mo
 
 Source: boards F1 to F11 in the Fieldnote design file (F8 to F11 are the Practice screens, K12 to K24). The F series replaces E1 to E11: same layouts, with the Morning and Noon scenes swapped.
 
-**Scene swap (decided 22 Dec 2026, boards F1 to F11).** Morning (6:00 to 11:00) is the **yellow** scene with the Sweet pea family. Noon (11:00 to 17:00) is the **green** scene with the Poppy family. Night is unchanged. The swap covers colours, hero flowers, the four-flower picker, the default flower, Practice flowers and flower heads, the splash, the app icon and the wordmark. Words stay with the hour (greetings, "Morning breath", "Midday reset", the Meditate top card suggestions). All tables in this file follow the new pairing. Implement it with **scene bundles**: one function maps the hour to a bundle (6 to 11 = honey, 11 to 17 = sage, else night), and nothing else may pick colours or flowers from the words "morning" or "noon". A planted flower keeps the flower id it was planted with.
+**Scene swap (decided 22 Dec 2026, boards F1 to F11).** Morning (6:00 to 11:00) is the **yellow** scene with the Sweet pea family. Noon (11:00 to 17:00) is the **green** scene with the Poppy family. Night is unchanged. The swap covers colours, hero flowers, the four-flower picker, the default flower, Practice flowers and flower heads, the splash and the wordmark. The app icon does not change by hour (section 14). Words stay with the hour (greetings, "Morning breath", "Midday reset", the Meditate top card suggestions). All tables in this file follow the new pairing. Implement it with **scene bundles**: one function maps the hour to a bundle (6 to 11 = honey, 11 to 17 = sage, else night), and nothing else may pick colours or flowers from the words "morning" or "noon". A planted flower keeps the flower id it was planted with.
  The numbers were checked against the live boards (Exercises, Home, Splash) on 21 Dec 2026.
 
 **How to read it**
@@ -56,7 +56,7 @@ Fieldnote is a meditation app that keeps a field. Finish a breath or meditation 
 | Noon | 11:00 to 17:00 | Poppy |
 | Night | 17:00 to 6:00 | Iris |
 
-The hour is taken from when the **session ends**. (After the 22 Dec swap, Morning is yellow and Noon is green; see the note at the top.) A session keeps its theme even if it crosses a boundary. The same theme drives Home, the session screens, the flower picker, the field and the app icon.
+The hour is taken from when the **session ends**. (After the 22 Dec swap, Morning is yellow and Noon is green; see the note at the top.) A session keeps its theme even if it crosses a boundary. The same theme drives Home, the session screens, the flower picker and the field.
 
 ## F5. Design principles
 
@@ -756,7 +756,7 @@ Sections 9 to 17. The app icon is **concept A** (section 14).
 | Noon | Poppy | Cornflower | Anemone | Hollyhock |
 | Night | Iris | Lavender | Moon lily | Scabious |
 
-The first flower of each hour is its **default**: it appears on Home, on the splash screen, in the app icon and as the session flower. Morning and night reuse some shapes in different colours (see 10.2).
+The first flower of each hour is its **default**: it appears on Home, on the splash screen and as the session flower. The app icon is always the poppy (section 14). Morning and night reuse some shapes in different colours (see 10.2).
 
 ### 10.2 Colours per flower (CSS variables on the symbol)
 
@@ -827,19 +827,19 @@ Width is 0.62 x height for the stemmed flowers (60 / 200 x height for hollyhock,
 
 ## 14. App icon
 
-- **Chosen concept A: the hour's flower on the hour's ground.** On a 100 x 100 canvas the default flower head is drawn at x 10, y 8, 80 x 80 (80% of the canvas), centred, no outline, no extra shapes, no page and no ruled lines. Background = the theme ground for the hour (morning `#F9D88A`, noon `#BCCEAE`, night `#26293A`).
-- Flower per icon: sweet pea (morning), poppy (noon), iris (night). Colours come from section 10.2.
-- **iOS:** deliver a square **1024 x 1024 PNG, no transparency and no rounded corners**. The system adds the mask (corner radius is about 22.4% of the width). Three alternate icons (morning, noon, night); the morning icon is the default. Changing the icon needs the alternate-icons setting, and iOS shows a confirmation when it changes.
+- **Chosen concept A: a flower on a flat ground.** There is one app icon, the poppy on sage (the noon scene), and it does not change with the hour. On a 100 x 100 canvas the flower head is drawn at x 10, y 8, 80 x 80 (80% of the canvas), centred, no outline, no extra shapes, no page and no ruled lines. Background = the sage ground `#BCCEAE`.
+- Flower: poppy. Colours come from section 10.2.
+- **iOS:** deliver a square **1024 x 1024 PNG, no transparency and no rounded corners**. The system adds the mask (corner radius is about 22.4% of the width). There are no alternate icons.
 - **Android:** adaptive icon with a **108 x 108 dp** canvas. Keep the flower inside the central **66 x 66 dp** safe zone. Background layer = flat ground colour, foreground layer = the flower. Also supply a monochrome layer (the flower silhouette in one colour) for themed icons.
 - It must stay readable at 32 to 40 px: the flower is the whole icon, so nothing needs to disappear at small sizes.
 - Concepts B (a flower pressed on a notebook page) and C (three flowers on a hill) were drawn on the E6 board and **not chosen**. Do not build them.
-- Reference SVG (morning). Swap the symbol and the colour variables for noon and night:
+- Reference SVG:
 
 ```html
 <svg viewBox="0 0 100 100" width="1024" height="1024">
-  <rect width="100" height="100" fill="#F9D88A"/>
-  <g style="--p:#EE9A1A;--c:#D4561A">
-    <use href="#sweet" x="10" y="8" width="80" height="80"/>
+  <rect width="100" height="100" fill="#BCCEAE"/>
+  <g style="--p:#C03C10;--c:#E6C85C">
+    <use href="#poppy" x="10" y="8" width="80" height="80"/>
   </g>
 </svg>
 ```
@@ -861,7 +861,7 @@ Width is 0.62 x height for the stemmed flowers (60 / 200 x height for hollyhock,
 | Leaf, hill, sun, moon, stars | SVG | SVG |
 | Home hero meadow x 3 hours | SVG scene | SVG (or PNG 684 x 380 at 2x) |
 | Splash meadow x 3 hours | SVG scene | SVG, full width |
-| App icons x 3 hours | SVG | iOS 1024 PNG; Android adaptive layers |
+| App icon (one) | SVG | iOS 1024 PNG; Android adaptive layers |
 | Wordmark (colour, on dark, mono) | SVG | SVG |
 
 - File names: lowercase, words joined with underscores, no spaces (for example `flower_poppy_head.svg`, `meadow_home_noon.svg`).
@@ -873,7 +873,7 @@ Width is 0.62 x height for the stemmed flowers (60 / 200 x height for hollyhock,
 
 1. Final shapes for lavender, hollyhock and moon lily at the large breath sizes. They are drawn small so far.
 2. Whether the app draws the meadow in code from the stem and leaf parts, or ships it as one SVG per hour.
-3. Alternate icons: confirm that both stores allow the changing icon for this app.
+3. Alternate icons: closed. There is one app icon (section 14).
 
 
 
